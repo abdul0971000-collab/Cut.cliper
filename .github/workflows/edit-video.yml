@@ -1,0 +1,211 @@
+name: Edit Video 9x16 & 16x9
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_url:
+        description: "Link direct download video mentah .mp4 (kosongkan jika upload input.mp4 ke repo)"
+        required: false
+        type: string
+      potong_jeda:
+        description: "Potong jeda hening panjang otomatis (aman audio-video sinkron)"
+        required: false
+        type: boolean
+        default: true
+      zoom_halus:
+        description: "Zoom bernapas halus ease-in-out (anti patah/jitter)"
+        required: false
+        type: boolean
+        default: true
+      mode_9x16:
+        description: "Format 9:16: crop tengah atau blur background (utuh)"
+        required: false
+        type: choice
+        default: crop
+        options:
+          - crop
+          - blur
+
+permissions:
+  contents: read
+
+jobs:
+  render-dual:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil isi repo
+        uses: actions/checkout@v7
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt update
+          sudo apt install -y ffmpeg
+
+      - name: Siapkan video mentah
+        env:
+          VIDEO_URL: ${{ inputs.video_url }}
+        run: |
+          if [ -n "$VIDEO_URL" ]; then
+            curl -L --fail "$VIDEO_URL" -o input.mp4
+          elif [ -f "input.mp4" ]; then
+            echo "Memakai input.mp4 dari repositori"
+          else
+            echo "Error: Upload input.mp4 ke halaman utama repo atau isi video_url."
+            exit 1
+          fi
+
+      - name: Render 9x16 & 16x9 (Potong Jeda, Zoom Halus, B-roll, SFX, Subtitle)
+        env:
+          POTONG_JEDA: ${{ inputs.potong_jeda }}
+          ZOOM_HALUS: ${{ inputs.zoom_halus }} MODE_9X16:${{ inputs.mode_9x16 }}
+        run: |
+          cat << 'PYEOF' > pipeline.py
+          import json
+          import os
+          import re
+          import subprocess
+
+          SRC = "input.mp4"
+          BASE = "base.mp4"
+          POTONG_JEDA = os.getenv("POTONG_JEDA", "true") == "true"
+          ZOOM_HALUS = os.getenv("ZOOM_HALUS", "true") == "true"
+          MODE_9X16 = os.getenv("MODE_9X16", "crop")
+
+          def run(cmd):
+              print("CMD:", " ".join(cmd), flush=True)
+              subprocess.run(cmd, check=True)
+
+          def has_audio_stream(path):
+              r = subprocess.run(
+                  ["ffprobe", "-v", "error", "-select_streams", "a:0",
+                   "-show_entries", "stream=codec_type", "-of", "csv=p=0", path],
+                  capture_output=True, text=True
+              )
+              return bool(r.stdout.strip())
+
+          def prepare_base():
+              has_a = has_audio_stream(SRC)
+              if POTONG_JEDA and has_a:
+                  det = subprocess.run(
+                      ["ffmpeg", "-hide_banner", "-nostats", "-vn", "-i", SRC,
+                       "-af", "silencedetect=noise=-32dB:d=0.45", "-f", "null", "-"],
+                      stderr=subprocess.PIPE, text=True
+                  ).stderr
+                  starts = [max(0.0, float(x)) for x in re.findall(r"silence_start: (-?[\d.]+)", det)]
+                  ends = [float(x) for x in re.findall(r"silence_end: (-?[\d.]+)", det)]
+                  ends += [None] * (len(starts) - len(ends))
+
+                  pad = 0.06
+                  keep = []
+                  cursor = 0.0
+                  for s, e in zip(starts, ends):
+                      if s + pad > cursor:
+                          keep.append((cursor, s + pad))
+                      if e is None:
+                          cursor = None
+                          break
+                      cursor = max(0.0, e - pad)
+
+                  parts = [f"between(t,{a:.3f},{b:.3f})" for a, b in keep if b - a >= 0.05]
+                  if cursor is not None:
+                      parts.append(f"gte(t,{cursor:.3f})")
+
+                  if parts and starts:
+                      expr = "+".join(parts)
+                      print(f"Memotong {len(starts)} jeda panjang...", flush=True)
+                      run([
+                          "ffmpeg", "-y", "-i", SRC,
+                          "-vf", f"fps=30,select='{expr}',setpts=N/FRAME_RATE/TB,setsar=1",
+                          "-af", f"aresample=48000:async=1000:first_pts=0,aselect='{expr}',asetpts=N/SR/TB",
+                          "-fps_mode", "cfr", "-r", "30", "-ar", "48000", "-ac", "2",
+                          "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
+                          "-c:a", "aac", "-b:a", "192k", BASE
+                      ])
+                      return True
+
+              cmd = [
+                  "ffmpeg", "-y", "-i", SRC,
+                  "-vf", "fps=30,setsar=1",
+                  "-fps_mode", "cfr", "-r", "30",
+                  "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
+              ]
+              if has_a:
+                  cmd += ["-af", "aresample=48000:async=1000:first_pts=0", "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "192k"]
+              cmd.append(BASE)
+              run(cmd)
+              return has_a
+
+          def load_plan(path):
+              if not os.path.isfile(path):
+                  return []
+              with open(path, "r", encoding="utf-8") as f:
+                  data = json.load(f)
+              return data if isinstance(data, list) else []
+
+          def render_variant(out_file, w, h, layout_mode, has_a):
+              inputs = ["-i", BASE]
+              broll_items = [
+                  x for x in load_plan("broll_plan.json")
+                  if isinstance(x, dict) and os.path.isfile(x.get("file", "")) and float(x.get("duration", 0)) > 0
+              ]
+              sfx_items = []
+              if os.path.isfile("sfx/hook.mp3"):
+                  sfx_items.append({"file": "sfx/hook.mp3", "time": 0.0, "volume": 0.55})
+              elif os.path.isfile("sfx/hook.wav"):
+                  sfx_items.append({"file": "sfx/hook.wav", "time": 0.0, "volume": 0.55})
+              sfx_items += [
+                  x for x in load_plan("sfx_plan.json")
+                  if isinstance(x, dict) and os.path.isfile(x.get("file", ""))
+              ]
+
+              fc = []
+              if layout_mode == "crop":
+                  fc.append(f"[0:v]scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h},setsar=1[lay]")
+              else:
+                  fc.append("[0:v]split=2[bg0][fg0]")
+                  fc.append(f"[bg0]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},boxblur=25:5,setsar=1[bg]")
+                  fc.append(f"[fg0]scale={w}:{h}:force_original_aspect_ratio=decrease:flags=lanczos,setsar=1[fg]")
+                  fc.append("[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1[lay]")
+
+              cur_v = "lay"
+              if ZOOM_HALUS:
+                  uw, uh = w * 2, h * 2
+                  fc.append(
+                      f"[{cur_v}]scale={uw}:{uh}:flags=lanczos,"
+                      f"zoompan=z='1+0.06*(1-cos(2*PI*(on-1)/180))/2':"
+                      f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+                      f"d=1:s={w}x{h}:fps=30,setsar=1[zm]"
+                  )
+                  cur_v = "zm"
+
+              idx = 1
+              for k, br in enumerate(broll_items):
+                  st = max(0.0, float(br.get("start", 0.0)))
+                  dur = float(br["duration"])
+                  en = st + dur
+                  inputs += ["-stream_loop", "-1", "-i", br["file"]]
+                  fc.append(
+                      f"[{idx}:v]trim=0:{dur:.3f},setpts=PTS-STARTPTS+{st:.3f}/TB,"
+                      f"scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,"
+                      f"crop={w}:{h},fps=30,setsar=1[br{k}]"
+                  )
+                  fc.append(
+                      f"[{cur_v}][br{k}]overlay=0:0:enable='between(t,{st:.3f},{en:.3f})':eof_action=pass[ov{k}]"
+                  )
+                  cur_v = f"ov{k}"
+                  idx += 1
+
+              if os.path.isfile("subtitle.ass"):
+                  fc.append(f"[{cur_v}]subtitles=subtitle.ass[sub]")
+                  cur_v = "sub"
+              elif os.path.isfile("subtitle.srt"):
+                  if h > w:
+                      style = "FontSize=14,Bold=1,Outline=2,MarginV=100,Alignment=2"
+                  else:
+                      style = "FontSize=18,Bold=1,Outline=2,MarginV=24,Alignment=2"
+                  fc.append(f"[{cur_v}]subtitles=subtitle.srt:force_style='{style}'[sub]")
+                  cur_v = "sub"
+
+              fc.append(f"[{cur_v}]format=yuv420p[vout]")
+
+              maps = ["-map", "[vout
