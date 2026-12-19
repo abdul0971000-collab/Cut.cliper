@@ -1,0 +1,73 @@
+# YouTube Shorts & Instagram Reels Preset (`9:16` Native)
+
+> **Separation Note:** This preset is **SEPARATE** from the **Timothy Ronald style (TikTok `3:2`)**.
+>
+> * **TikTok** → use `TIMOTHY_RONALD_MASTER_STYLE_V2.md` (`1080×720`, `3:2`).
+> * **YouTube Shorts & Instagram Reels** → use this file (`1080×1920`, `9:16` full screen).
+
+## 1. Mandatory Technical Specs (`9:16` Full Screen)
+
+* **Resolution**: **`1080×1920`** (full `9:16` — **no top/bottom black bars**).
+* **Frame Rate & Codec**: constant `30 fps`, `H.264 (yuv420p)`, `AAC 192kbps 48kHz stereo`, `-movflags +faststart`.
+* **Audio Loudness**: **`-14 LUFS`** (`loudnorm=I=-14:TP=-1.5:LRA=11`).
+* **Zero Watermarks**: **No TikTok watermark** or third-party app logos.
+* **Sweet Spot Duration**: **`32–52 seconds`**.
+
+## 2. Editing Style: Diary of a CEO + Modern Wisdom
+
+1. **`0.00–2.50s` (First-Frame Hook)**:
+   * Frame `0:00` opens immediately on an expressive close-up face + a **2–5 word bold title** (`ALL CAPS`, pure white `#FFFFFF` + glowing red keyword `#FF1F1F`).
+   * Start directly on the **sharpest statement**, not the host's question.
+
+2. **`2.50s–End` (1 Complete Idea per Clip)**:
+   * Auto-trim fillers (`"uh"`, `"um"`, `"eh"`, `"er"`) and silences `> 0.20s` with a `20ms` micro-crossfade.
+   * **`Anton`** subtitles placed inside the **lower-middle safe zone (`y=1380–1520`)** so they never collide with Like/Share/Title UI on YouTube Shorts or Instagram Reels.
+   * Unique real moving HD/4K B-roll (never repeated across videos), matching the topic mood (dark high-contrast B&W for intense/serious stories; clean bright white B&W for calm/mindset topics), entering/exiting with a smooth **`0.22s` alpha fade** right on the spoken keyword.
+   * Soft text pop animation: `\fscx105\fscy105\t(0,260,\fscx100\fscy100)`.
+
+3. **Ending CTA (`2.30s` Frozen Blur Loop)**:
+   * Freeze **1 clean final frame** (no source camera jump cut), transitioning via `xfade=transition=fade:duration=0.35` into a darkened Gaussian blur (`gblur=sigma=14, brightness=-0.25`) with high-contrast CTA text (**text only, no voice-over**).
+
+## 3. Ready-to-Copy Code (`yt_ig_9x16_preset.py`)
+
+```python
+import subprocess
+
+YT_IG_PRESET = {
+    "platform": ["youtube_shorts", "instagram_reels"],
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect": "9:16",
+    "broll_alpha_fade": 0.22,
+    "cta_xfade": 0.35,
+    "cta_hold": 2.30,
+    "text_pop_tag": r"\fscx105\fscy105\t(0,260,\fscx100\fscy100)",
+    "loudnorm": "I=-14:TP=-1.5:LRA=11",
+    "safe_sub_y": 1440,
+}
+
+def crop_to_vertical_9x16(src: str, out_mp4: str, x_offset: int = 420):
+    """Crop horizontal 1920x1080 to full vertical 1080x1920 with zero black bars."""
+    vf = (
+        f"fps={YT_IG_PRESET['fps']},"
+        f"crop=490:872:{x_offset}:0,"
+        f"scale={YT_IG_PRESET['width']}:{YT_IG_PRESET['height']}:flags=lanczos,"
+        f"setsar=1"
+    )
+    subprocess.run([
+        "ffmpeg", "-y", "-i", src, "-vf", vf,
+        "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+        "-af", f"loudnorm={YT_IG_PRESET['loudnorm']}",
+        "-movflags", "+faststart", out_mp4
+    ], check=True)
+```
+
+## 4. Pre-Upload Checklist (YouTube Shorts & IG Reels)
+
+* [ ] Full **`1080×1920` (`9:16`)** with zero black bars?
+* [ ] Zero TikTok / third-party watermarks?
+* [ ] Frame `0:00` shows **face + 2–5 word bold title**?
+* [ ] Subtitles sit cleanly inside **`y=1380–1520`**?
+* [ ] Smooth **`0.22s`** B-roll fades, soft **`105% → 100%`** text pop, and single-frame frozen blur ending?
