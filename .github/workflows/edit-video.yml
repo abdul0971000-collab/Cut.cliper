@@ -25,6 +25,14 @@ on:
         options:
           - crop
           - blur
+      mulai:
+        description: "Motong YouTube: mulai detik/jam (contoh 00:12:30 atau 750). Kosongkan = dari awal"
+        required: false
+        type: string
+      selesai:
+        description: "Motong YouTube: selesai (contoh 00:13:10). Kosongkan = sampai akhir"
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -41,11 +49,28 @@ jobs:
           sudo apt update
           sudo apt install -y ffmpeg
 
+      - name: Install yt-dlp (untuk link YouTube)
+        run: |
+          sudo curl -L --fail https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp
+          sudo chmod a+rx /usr/local/bin/yt-dlp
+          yt-dlp --version
+
       - name: Siapkan video mentah
         env:
           VIDEO_URL: ${{ inputs.video_url }}
+          MULAI: ${{ inputs.mulai }}
+          SELESAI: ${{ inputs.selesai }}
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
         run: |
-          if [ -n "$VIDEO_URL" ]; then
+          if echo "$VIDEO_URL" | grep -qE '(youtube\.com|youtu\.be)'; then
+            OPSI=""
+            if [ -n "$YT_COOKIES" ]; then printf '%s' "$YT_COOKIES" > cookies.txt; OPSI="--cookies cookies.txt"; fi
+            if [ -n "$MULAI" ] || [ -n "$SELESAI" ]; then
+              OPSI="$OPSI --download-sections *${MULAI:-0}-${SELESAI:-inf} --force-keyframes-at-cuts"
+            fi
+            yt-dlp --js-runtimes node $OPSI -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080]/b" \
+              --merge-output-format mp4 -o input.mp4 "$VIDEO_URL"
+          elif [ -n "$VIDEO_URL" ]; then
             curl -L --fail "$VIDEO_URL" -o input.mp4
           elif [ -f "input.mp4" ]; then
             echo "Memakai input.mp4 dari repositori"
@@ -57,7 +82,8 @@ jobs:
       - name: Render 9x16 & 16x9 (Potong Jeda, Zoom Halus, B-roll, SFX, Subtitle)
         env:
           POTONG_JEDA: ${{ inputs.potong_jeda }}
-          ZOOM_HALUS: ${{ inputs.zoom_halus }} MODE_9X16:${{ inputs.mode_9x16 }}
+          ZOOM_HALUS: ${{ inputs.zoom_halus }}
+          MODE_9X16: ${{ inputs.mode_9x16 }}
         run: |
           cat << 'PYEOF' > pipeline.py
           import json
@@ -208,4 +234,51 @@ jobs:
 
               fc.append(f"[{cur_v}]format=yuv420p[vout]")
 
-              maps = ["-map", "[vout
+              maps = ["-map", "[vout]"]
+              if has_a:
+                  mix = "[0:a]"
+                  for j, sx in enumerate(sfx_items):
+                      inputs += ["-i", sx["file"]]
+                      ms = int(max(0.0, float(sx.get("time", 0.0))) * 1000)
+                      vol = float(sx.get("volume", 0.5))
+                      fc.append(f"[{idx}:a]aresample=48000,aformat=channel_layouts=stereo,volume={vol},adelay={ms}|{ms}[sx{j}]")
+                      mix += f"[sx{j}]"
+                      idx += 1
+                  if sfx_items:
+                      fc.append(f"{mix}amix=inputs={len(sfx_items) + 1}:duration=first:normalize=0,"
+                                f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]")
+                  else:
+                      fc.append("[0:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]")
+                  maps += ["-map", "[aout]"]
+
+              dur = subprocess.run(
+                  ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", BASE],
+                  capture_output=True, text=True
+              ).stdout.strip()
+              cmd = ["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(fc), *maps,
+                     "-r", "30", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p"]
+              if has_a:
+                  cmd += ["-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2"]
+              if dur:
+                  cmd += ["-t", dur]
+              cmd += ["-movflags", "+faststart", out_file]
+              run(cmd)
+
+          def main():
+              has_a = prepare_base()
+              os.makedirs("hasil", exist_ok=True)
+              render_variant("hasil/video_9x16.mp4", 1080, 1920, MODE_9X16, has_a)
+              render_variant("hasil/video_16x9.mp4", 1920, 1080, "crop", has_a)
+              print("Selesai: hasil/video_9x16.mp4 & hasil/video_16x9.mp4", flush=True)
+
+          if __name__ == "__main__":
+              main()
+          PYEOF
+          python3 pipeline.py
+
+      - name: Simpan hasil video (unduh di tab Actions > Artifacts)
+        uses: actions/upload-artifact@v7
+        with:
+          name: hasil-video
+          path: hasil/*.mp4
+          if-no-files-found: error
