@@ -57,7 +57,8 @@ jobs:
       - name: Render 9x16 & 16x9 (Potong Jeda, Zoom Halus, B-roll, SFX, Subtitle)
         env:
           POTONG_JEDA: ${{ inputs.potong_jeda }}
-          ZOOM_HALUS: ${{ inputs.zoom_halus }} MODE_9X16:${{ inputs.mode_9x16 }}
+          ZOOM_HALUS: ${{ inputs.zoom_halus }}
+          MODE_9X16: ${{ inputs.mode_9x16 }}
         run: |
           cat << 'PYEOF' > pipeline.py
           import json
@@ -208,4 +209,52 @@ jobs:
 
               fc.append(f"[{cur_v}]format=yuv420p[vout]")
 
-              maps = ["-map", "[vout
+              maps = ["-map", "[vout]"]
+              audio = []
+              if has_a:
+                  audio.append("[0:a]")
+              for k, fx in enumerate(sfx_items):
+                  delay = int(max(0.0, float(fx.get("time", 0.0))) * 1000)
+                  vol = float(fx.get("volume", 0.6))
+                  inputs += ["-i", fx["file"]]
+                  fc.append(f"[{idx}:a]aresample=48000,adelay={delay}:all=1,volume={vol}[fx{k}]")
+                  audio.append(f"[fx{k}]")
+                  idx += 1
+
+              if audio:
+                  mix = "".join(audio)
+                  if len(audio) > 1:
+                      dur_mode = "first" if has_a else "longest"
+                      mix += f"amix=inputs={len(audio)}:duration={dur_mode}:normalize=0,"
+                  fc.append(f"{mix}apad,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]")
+                  maps += ["-map", "[aout]", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2"]
+
+              run([
+                  "ffmpeg", "-y", *inputs,
+                  "-filter_complex", ";".join(fc),
+                  *maps,
+                  "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                  "-r", "30", "-t", f"{duration_of(BASE):.3f}", "-movflags", "+faststart", out_file,
+              ])
+
+          def duration_of(path):
+              r = subprocess.run(
+                  ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                  capture_output=True, text=True, check=True
+              )
+              return float(r.stdout.strip())
+
+          has_audio = prepare_base()
+          render_variant("hasil_9x16.mp4", 1080, 1920, MODE_9X16, has_audio)
+          render_variant("hasil_16x9.mp4", 1920, 1080, "blur", has_audio)
+          PYEOF
+          python3 pipeline.py
+
+      - name: Simpan hasil video
+        uses: actions/upload-artifact@v7
+        with:
+          name: hasil-video
+          path: |
+            hasil_9x16.mp4
+            hasil_16x9.mp4
+          if-no-files-found: error
