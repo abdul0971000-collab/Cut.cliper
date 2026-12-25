@@ -82,7 +82,8 @@ Semua waktu memakai detik **video mentah**.
 3. `banding` pakai `"turun": 205`, supaya kartunya tidak menutup rambut.
 4. Orangnya merem lebih dari setengah detik: taruh b-roll di situ, asal ucapannya nyambung.
 5. Kata pendek yang tampil kurang dari 0,3 detik ("oke", "gitu"): gabung dengan kata sebelahnya dengan menghapus koma atau titik di file katanya.
-6. **Cek tiap detik di `sambung` satu per satu**, 0,2 detik sebelum sampai sesudahnya. Kalau tangannya sedang bergerak, tangannya bisa terlihat dobel dan QC mesin tidak menangkapnya. Tutup dengan b-roll yang mulai minimal 0,5 detik sebelumnya.
+6. **Potongan yang posenya jauh berbeda jangan dilebur**, wajahnya jadi dobel (QC `Wajah tidak dobel di sambungan`). Mulai `adegan` baru tepat di potongan itu dengan `area` sekitar 8% lebih sempit, bergantian. Kalau matanya merem di gambar pertama, tutup dengan b-roll pendek.
+7. **Cek tiap detik di `sambung` satu per satu**, 0,2 detik sebelum sampai sesudahnya. Kalau tangannya sedang bergerak, tangannya bisa terlihat dobel dan QC mesin tidak menangkapnya. Tutup dengan b-roll yang mulai minimal 0,5 detik sebelumnya.
 
 ### Video lebar yang subtitlenya sudah menempel
 

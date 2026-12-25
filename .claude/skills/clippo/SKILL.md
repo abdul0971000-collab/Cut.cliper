@@ -90,7 +90,9 @@ Pemilik minta tangan kanannya yang memposting ke TikTok lewat Metricool (25 Dese
 3. Cek `getBrandSettings`: akun yang tersambung harus akun yang dimaksud. Cek `getScheduledPosts` supaya tidak dobel.
 4. Buat jadwalnya, lalu baca lagi `getScheduledPosts` untuk memastikan. Link Drive yang dibuka untuk posting ditutup lagi setelah tayang.
 
-Klip campaign berbayar: tanda konten berbayar dinyalakan. Paket gratis terbatas jumlah postingnya, jadi hitung sisanya. Jadwal otomatis harian tidak pernah memposting.
+Label "Kemitraan berbayar": pemilik tidak mau, karena takut dikira bot atau beli viewer (25 Desember 2026). Jangan menyalakannya tanpa okenya. Tapi TikTok mewajibkannya untuk konten yang dibayar, jadi klip campaign berbayar juga tidak diposting diam-diam tanpa label: jelaskan, lalu tunggu keputusannya untuk video itu. Jangan pernah membeli atau menawarkan viewer, like, atau follower.
+
+Paket gratis terbatas jumlah postingnya, jadi hitung sisanya. Jadwal otomatis harian tidak pernah memposting.
 
 ## Batas
 

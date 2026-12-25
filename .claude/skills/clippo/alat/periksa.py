@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from inti import H, W, Wajah, batas_pejam, beda, info, pembaca
 from rakit import HOOK, Rakit
 
+DOBEL = 60
 if len(sys.argv) < 4: sys.exit(__doc__)
 r = Rakit(sys.argv[1], sys.argv[2]); C, V = r.C, sys.argv[3]; i = info(V); F = float(r.fps); baris = []
 cek = lambda nama, ok, ket, saran='': baris.append(('LULUS' if ok else 'GAGAL', nama, ket, '' if ok else saran))
@@ -55,6 +56,16 @@ p = np.stack([np.array([r.kotak(k)[0], r.kotak(k)[2]]) for k in range(r.N)]); ge
 kasar = [k for k in range(len(z2)) if k not in potong and max(gerak[k], z2[k]) > 9 * 30 / F]; cek('Zoom dan geser halus', not kasar, f'sentakan terbesar {max([max(gerak[k], z2[k]) for k in range(len(z2)) if k not in potong] or [0]):.1f} titik', f"kasar di detik {', '.join(det(k) for k in kasar[:5])}. Perpanjang lamanya zoom")
 loncat = [k for k in range(1, min(n, r.n0 - 3)) if k not in potong and d[k] > 14 and d[k] > 5 * np.median(d[max(1, k - 8):k + 9]) and not any(abs(k - m) <= F * .15 for m, _ in r.tr) and not any(min(abs(k / F - b['a']), abs(k / F - b['z'])) < .45 for b in r.broll) and not any(min(abs(k / F - b['a']), abs(k / F - b['z'])) < .35 for b in r.besar) and abs(k / F - HOOK) > .1]
 cek('Tidak ada loncatan aneh', not loncat, ', '.join(det(k) for k in loncat[:5]) or 'tidak ada', 'lihat gambar di detik itu')
+# wajah dobel: potongan mentah yang posenya jauh berbeda tidak bisa dilebur. Diukur di wajahnya: seberapa gagal gambar sesudah potongan digeser menjadi gambar sebelumnya
+tampak = {m for m in r.sambung if not any(b['bentuk'] != 'belah' and (b['a'] + .24) * F <= m <= (b['z'] - .55) * F for b in r.broll)}; sisa, lalu, cari = {}, None, Wajah()
+for k, im in enumerate(pembaca(os.path.join(sys.argv[2], C['sumber']), r.i, r.m0, r.n0 / F, 960) if tampak else ()):
+    if k in tampak and lalu is not None:
+        w = max(cari(im) or cari(lalu) or [dict(x=.5, y=.35, w=.3, h=.4)], key=lambda v: v['w']); hh, ww = im.shape[:2]; x0, x1, y0, y1 = (int(np.clip(v, 0, m)) for v, m in (((w['x'] - .8 * w['w']) * ww, ww), ((w['x'] + .8 * w['w']) * ww, ww), ((w['y'] - .8 * w['h']) * hh, hh), ((w['y'] + .7 * w['h']) * hh, hh)))
+        p, q = (cv2.cvtColor(cv2.resize(v[y0:y1, x0:x1], (200, round(200 * (y1 - y0) / (x1 - x0))), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY) for v in (lalu, im)); f = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST).calc(p, q, None)
+        yy, xx = np.mgrid[:p.shape[0], :p.shape[1]].astype(np.float32); e = np.abs(cv2.remap(q, xx + f[..., 0], yy + f[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32) - p); sisa[k] = float(np.percentile(cv2.GaussianBlur(e, (0, 0), 3), 99))
+    lalu = im.copy()
+cari.tutup(); ganda = [k for k, v in sisa.items() if v > DOBEL]
+cek('Wajah tidak dobel di sambungan', not ganda, ', '.join(f'{det(k)} ({v:.0f})' for k, v in sisa.items()) or 'tidak ada sambungan terlihat', f"detik {', '.join(det(k) for k in ganda)}: mulai adegan baru tepat di potongan itu dengan area sedikit beda, atau tutup dengan b-roll")
 
 # 4. mata
 def besar(fs): return max(fs, key=lambda f: f['w'] * f['h']) if fs else None

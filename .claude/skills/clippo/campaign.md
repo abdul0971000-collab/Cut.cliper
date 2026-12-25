@@ -37,4 +37,4 @@ Dari foto brief pemilik, 25 Desember 2026. Judul bagiannya terpotong di foto (".
 
 Kata pemilik: Leo Giovanni dan SOHONEY JR hanya untuk TikTok.
 
-Konten berbayar di TikTok sebaiknya menyalakan pilihan pengungkapan konten komersial saat mengunggah. Ingatkan pemilik.
+TikTok mewajibkan pilihan pengungkapan konten komersial untuk konten yang dibayar, dan menyatakan labelnya tidak mengurangi penyebaran. Pemilik belum mau memakainya, lihat Posting di `SKILL.md`.
