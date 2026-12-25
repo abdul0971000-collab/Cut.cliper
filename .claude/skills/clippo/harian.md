@@ -6,7 +6,21 @@ Pemilik minta dicek tiap 24 jam, dan yang salah langsung diperbaiki. Singkat: ba
    Pemilik punya lebih dari satu akun dan Metricool hanya berisi satu. Akun lain: dari foto yang ia kirim. Jangan membuka TikTok otomatis: robots.txt-nya melarang AI. Tidak ada angka: katakan belum ada data, jangan mengarang.
 2. **Bandingkan dengan catatan kemarin** di percakapan dan `scratchpad/view/TANGGAL.json`, bukan di repo. Simpan angka hari ini di sana juga. Bandingkan video yang sama lewat nomor videonya, karena video lama keluar dari jendela 30 hari: naik berapa, video mana yang paling naik, mana yang diam. Video dinilai setelah umurnya 24 jam, dengan video lain di umur yang mirip.
 3. **Cari sebab** yang sepi: gambar pertama, hook, topik, panjang, jam unggah. Pisahkan fakta dari dugaan.
+   **Grafik bertahan dibaca lebih dulu** kalau ada (papan pantau pemilik, dari screenshot Analitik TikTok). Cari detik orang paling banyak pergi, lihat apa yang diucapkan dan terlihat di detik itu, lalu pakai tabel "Dari grafik ke perbaikan". Belum ada: katakan belum ada, jangan menebak detiknya.
 4. **Langsung ubah satu hal** untuk video berikutnya, tulis di "Hari ke hari" di `pelajaran.md` tanpa nama akun, jumlah view, atau penghasilan, lalu simpan ke `main`. Hasil perubahan kemarin belum kelihatan: tunggu, jangan menumpuk perubahan baru. Permintaan pemilik yang tetap tidak boleh diubah.
 5. Video yang sudah tayang tidak bisa diubah dan tidak dihapus. Yang diperbaiki adalah video berikutnya.
+
+6. **Teruskan ke anak buah** yang mengerjakannya: penulis (hook, caption), editor (gambar, potongan jeda, b-roll), pemeriksa (memastikan perubahannya benar ada). Caranya lewat "Hari ke hari" di `pelajaran.md`, yang mereka baca sebelum bekerja.
+
+## Dari grafik ke perbaikan
+
+| Orang banyak pergi di | Biasanya karena | Yang diubah |
+|---|---|---|
+| Detik 0 sampai 3 | Gambar pertama atau hook tidak menarik | Penulis: hook lain. Editor: `mulai` dari kalimat yang paling bikin penasaran, mata terbuka |
+| Tengah, turun tajam di satu titik | Jeda, kalimat berputar, atau b-roll tidak nyambung | Editor: rapatkan jeda, ganti atau pindahkan b-roll di detik itu |
+| Tengah, turun pelan terus | Gambar terlalu lama sama | Editor: tambah satu perubahan gambar yang nyambung dengan ucapan |
+| Beberapa detik terakhir | Isinya sudah selesai tapi video masih jalan | Editor: `selesai` tepat setelah kata penting terakhir |
+
+Bagian yang garisnya datar berarti orang betah: catat apa isinya, lalu tiru di video berikutnya. Satu video belum cukup jadi aturan; tunggu pola yang sama di 3 video.
 
 Laporan paling banyak 6 baris: total naik berapa, paling ramai, paling sepi, sebabnya, dan apa yang diubah. Riset viral dan rencana 15 video tetap di `mingguan.md`.

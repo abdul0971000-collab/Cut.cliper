@@ -12,6 +12,7 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 
 ## Permintaan pemilik yang tetap berlaku
 
+- **Tujuan utama: penonton betah sampai habis.** Lihat grafik dan "Hari ke hari" di bawah sebelum mulai mengerjakan video.
 - Tidak ada garis hijau di tepi gambar.
 - Begitu kata terakhir selesai diucapkan, langsung tutup hitam.
 - **Jangan membandingkan negara, bangsa, atau kelompok orang** di hook, kartu, caption, maupun kalimat penutup. Pemilik takut akunnya diblokir. Kalau ucapannya sendiri membandingkan, bagian itu dibuang dan pemilik diberi tahu.
@@ -27,6 +28,13 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 - Tidak suka video yang matanya merem, buram, atau patah-patah.
 
 ## Hari ke hari
+
+**25 Desember 2026, akun kedua, cek pertama (11 video).** Grafik bertahan per detik belum ada, jadi ini dari view dan suka.
+
+- Fakta: dua video paling ramai adalah yang paling pendek, sekitar 20 detik. Yang paling banyak disukai dibanding penontonnya bercerita soal keadaan sehari-hari: ditanya kerja di mana, uang, keluarga, merasa kurang. Yang paling sedikit disukai: kabar AI, bahasan kontroversi, dan tips clipping.
+- Dugaan: orang bertahan kalau merasa itu keadaan mereka sendiri. Datanya masih sedikit.
+- Untuk penulis: di antara 3 hook, pilih yang menyentuh keadaan penonton kalau memang diucapkan di klipnya. Ini cara memilih, bukan perubahan baru; perubahan hook di bawah masih dinilai.
+- Panjang klip **belum diubah**: pemilik mengirim klip yang sudah dipotong. Memendekkan ke 20 sampai 30 detik menunggu jawabannya dan durasi minimal di campaign.
 
 **25 Desember 2026, cek pertama (45 video, 30 hari).**
 
