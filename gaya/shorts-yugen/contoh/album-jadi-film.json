@@ -1,0 +1,43 @@
+{
+ "sumber": "YUGEN_Hindia_03_AlbumJadiFilm_MENTAH.mp4",
+ "label": "YUGEN PODCAST  •  HINDIA",
+ "ajakan": "TONTON FULL EPISODE DI @YUGEN_GLOBAL",
+ "hook": ["ALBUM PERTAMA HINDIA", "DIJADIIN FILM!"],
+ "potong": {
+  "dekat": [300, 0, 405, 720],
+  "lebar": [[40, 130, 400, 356], [620, 150, 620, 551]],
+  "host": [[740, 36, 540, 480], [100, 90, 540, 480]],
+  "dekat_zoom": [325, 40, 369, 656]
+ },
+ "adegan": [
+  [7.28, 8.583, "dekat"],
+  [8.583, 13.25, "lebar"],
+  [13.72, 18.167, "lebar"],
+  [18.167, 23.375, "host"],
+  [23.375, 27.45, "dekat"],
+  [27.45, 30.25, "dekat_zoom"],
+  [30.25, 34.5, "dekat"],
+  [34.5, 38.55, "dekat_zoom"],
+  [38.55, 40.0, "dekat"],
+  [40.0, 41.75, "host"]
+ ],
+ "ekor": [41.25, 38.1],
+ "subtitle": [
+  [7.33, 8.9, "tamu", "KITA LAGI SIAPIN", "SEBUAH FILM"],
+  [9.36, 10.75, "host", "FILM?! WOW!", ""],
+  [10.94, 13.2, "tamu", "ALBUM PERTAMA GUE", "DIJADIIN FILM"],
+  [13.88, 15.42, "host", "SEBAGAI HINDIA,", "ATAU...?"],
+  [15.48, 16.95, "tamu", "IYA,", "SEBAGAI HINDIA"],
+  [17.1, 18.1, "tamu", "JADI FILM", ""],
+  [18.42, 20.98, "host", "ALBUMNYA", "JADI FILM?"],
+  [21.02, 21.83, "tamu", "IYA, JADI FILM", ""],
+  [21.85, 23.37, "host", "GILA, ITU KAYAK", "OASIS!"],
+  [24.7, 27.45, "tamu", "KITA REKAM ULANG", "ALBUM PERTAMANYA"],
+  [27.6, 30.2, "tamu", "DIBAWAIN LAGI", ""],
+  [30.5, 34.45, "tamu", "BIAR BARENGAN SAMA", "RILIS FILMNYA"],
+  [34.72, 35.75, "tamu", "TAHUN DEPAN", ""],
+  [36.05, 38.3, "tamu", "KIRA-KIRA SEKITAR...", ""],
+  [38.75, 40.0, "tamu", "DUH,", "GAK BOLEH BILANG!"],
+  [40.03, 41.4, "host", "OH, GAK BOLEH BILANG!", ""]
+ ]
+}
