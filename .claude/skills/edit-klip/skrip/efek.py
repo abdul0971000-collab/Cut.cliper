@@ -208,7 +208,17 @@ def buat_hook():
     return im
 
 
+def buat_pita(teks, uk, tebal, y1, y2, sisi, bulat, warna):       # sama dengan label dan ajakan di gaya Shorts yang sudah disetujui
+    f = font(OSWALD, uk); f.set_variation_by_axes([tebal]); w = f.getlength(teks); y = C.get('hook_y', 0) if TEGAK else -96; im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im)
+    if w + 2 * sisi > W * .94: sys.exit('Terlalu panjang: ' + teks)
+    d.rounded_rectangle((W / 2 - w / 2 - sisi, y1 + y, W / 2 + w / 2 + sisi, y2 + y), bulat, fill=warna); d.text((W / 2, (y1 + y2) / 2 + y), teks, font=f, fill='white', anchor='mm'); return im
+
+
+OSWALD = os.path.expanduser('~/.cache/klip-alat/Oswald.ttf')
+if ('label' in C or 'ajakan' in C) and not os.path.exists(OSWALD): subprocess.run(['curl', '-fsSL', '-o', OSWALD, 'https://raw.githubusercontent.com/google/fonts/main/ofl/oswald/Oswald%5Bwght%5D.ttf'], check=True)
 JUDUL = buat_hook() if 'hook' in C else None
+LABEL = buat_pita(C['label'], 34, 600, 128, 184, 22, 14, (0, 0, 0, 150)) if 'label' in C else None
+AJAKAN = buat_pita(C['ajakan'], 40, 700, 204, 274, 24, 16, (215, 25, 25, 240)) if 'ajakan' in C else None
 CAHAYA = {-4: (.3, (150, 20, 10)), -3: (.55, (200, 45, 15)), -2: (.75, (255, 120, 10)), -1: (.85, (255, 160, 30)), 0: (1, (255, 252, 235)), 1: (.85, (255, 190, 60)), 2: (.7, (255, 130, 20)), 3: (.5, (215, 60, 15)), 4: (.28, (150, 25, 10))}
 
 
@@ -228,6 +238,9 @@ def gambar(k, b):
     for c in KILAT:
         if k - c in CAHAYA: p, w = CAHAYA[k - c]; im = Image.blend(im, Image.new('RGB', im.size, w), p)
     if JUDUL and t < HOOK - 1e-6: im.paste(JUDUL, (0, 0), JUDUL)
+    elif not TEGAK and any(a <= t + 1e-6 < z for a, z, *_ in POSTER): return im      # mendatar: label menutupi judul poster
+    elif LABEL: im.paste(LABEL, (0, 0), LABEL)
+    if AJAKAN and t >= max(HOOK, T - 3.5): im.paste(AJAKAN, (0, 0), AJAKAN)
     return im
 
 

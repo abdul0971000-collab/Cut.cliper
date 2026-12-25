@@ -1,8 +1,23 @@
-# Efek
+# Gaya Gelap
 
-Kemampuan tambahan milik kita sendiri untuk TikTok, Instagram, dan Shorts. Alatnya `skrip/efek.py`.
+Gaya milik kita sendiri: warna gelap hangat, zoom bergerak, kata besar, b-roll, dan efek. Alatnya `skrip/efek.py`.
 
-**Belum disetujui pemilik.** Pakai hanya kalau pemilik meminta efek atau gaya "gelap sinematik", dan kirim **satu contoh pendek** dulu. Kalau sudah disetujui, tulis keputusannya di sini. Tanpa permintaan itu, tetap pakai gaya di file platform.
+| Platform | Status |
+|---|---|
+| Shorts | **Disetujui pemilik pada 25 Desember 2026**, lewat `contoh/efek-tegak.json`. Langsung kerjakan, jangan tanya soal gaya |
+| TikTok, Instagram | belum pernah dilihat pemilik. Kirim satu contoh dulu, lalu tulis keputusannya di sini |
+
+Pakai kalau pemilik menyebut gaya gelap, efek, atau b-roll. Tanpa itu, tetap pakai gaya di file platform.
+
+## Susunan yang disetujui
+
+1. Detik 0: wajah, mata terbuka, zoom keluar cepat, hook 2 detik.
+2. Setiap frasa punya satu kata besar dan kata kecil di atas atau bawahnya. Satu frasa terpenting merah, sisanya putih.
+3. B-roll 0.7 sampai 1.6 detik tepat saat bendanya disebut, lalu kembali ke wajah.
+4. Zoom mendadak di kata yang ditekan.
+5. Satu poster putih untuk istilah atau angka, keluar dengan kilat oranye.
+6. Penutup: layar buram dan kutipan pendek yang diketik.
+7. `warna` `"hangat"`, `pinggir` 0.8, suara asli tanpa efek suara dan tanpa musik.
 
 ## Pilih efek dari ucapannya
 
@@ -17,7 +32,7 @@ Kemampuan tambahan milik kita sendiri untuk TikTok, Instagram, dan Shorts. Alatn
 | Benda atau tempat yang disebut | B-roll: potongan video atau gambar, 0.7 sampai 2 detik | `sisip` |
 | Kalimat penutup | Layar buram, kutipan diketik | `kutipan` |
 
-Pilih 2 sampai 4 efek untuk satu klip. Kilat paling banyak satu kali, poster satu kali, kata besar sekitar satu per kalimat.
+Pakai hanya efek yang cocok dengan ucapannya, jangan dipaksakan. Kilat paling banyak satu kali, poster satu kali, kutipan hanya di akhir.
 
 ## Cocok atau tidak
 
@@ -39,6 +54,7 @@ Contoh lengkap: `contoh/efek-tegak.json`. Semua waktu memakai detik video mentah
 | `pinggir` | seberapa gelap pinggir dan bawah, 0 sampai 1 |
 | `jaga` | `[kiri, atas, kanan, bawah]` di video mentah, selalu terlihat utuh |
 | `hook`, `hook_y` | dua baris, hilang tepat 2 detik. Tegak: `hook_y` menurunkan teks (Reels 100). Mendatar: tinggi tengah kotak, biasanya 418 |
+| `label`, `ajakan` | teks kecil di atas setelah hook hilang, dan pita merah di 3,5 detik terakhir. Isi sesuai campaign. Yugen wajib memakai keduanya, teksnya sama seperti di `gaya/shorts-yugen/GAYA.md` |
 | `kata` | `dari`, `sampai`, `besar`, `atas` dan `bawah` `[[detik, "KATA"]]`, `masuk` (`naik`, `acak`, `robek`, `kedip`), `merah`, `y` (letak, 0 atas sampai 1 bawah) |
 | `poster` | `dari`, `sampai`, `judul`, `kecil`, dan `angka` atau `gambar` (PNG tanpa latar) |
 | `sisip` | `dari`, `sampai`, lalu salah satu: `gambar`; `video` dengan `ambil` (detik mulai); atau hanya `ambil` untuk mengambil dari video mentah yang sama. Boleh ditambah `area` `[x, y, lebar, tinggi]` dan `kuat` (zoom pelan, misalnya 0.06). Suara b-roll tidak pernah dipakai |

@@ -1,6 +1,6 @@
 ---
 name: edit-klip
-description: Use when pemilik mengirim video mentah, potongan podcast, atau link Google Drive untuk dijadikan klip, atau menyebut tiktok, ig, instagram, reels, shorts, potong video, edit, rapikan subtitle, hook, caption, hashtag, atau campaign Clippo.
+description: Use when pemilik mengirim video mentah, potongan podcast, atau link Google Drive untuk dijadikan klip, atau menyebut tiktok, ig, instagram, reels, shorts, potong video, edit, rapikan subtitle, hook, caption, hashtag, gaya gelap, efek, b-roll, atau campaign Clippo.
 ---
 
 # Edit klip
@@ -17,7 +17,7 @@ Pemilik cukup mengirim video dan satu kata: **tiktok**, **ig**, atau **shorts**.
 
 Baca **satu** file saja, dan jangan campur gayanya. Lalu cari campaign-nya di `campaign.md`. Kalau campaign melarang platform yang diminta, katakan sebelum mengedit.
 
-Kalau pemilik minta efek (zoom bergerak, kata besar, kilat, poster, kutipan) atau gaya "gelap sinematik", baca juga `efek.md`.
+Kalau pemilik menyebut **gaya gelap**, efek, atau b-roll, baca juga `efek.md` dan pakai gaya di sana. Untuk Shorts gaya itu sudah disetujui.
 
 Kalau aturan bertabrakan: aturan campaign, lalu permintaan terbaru pemilik, lalu skill ini, lalu file gaya lama di repo.
 
