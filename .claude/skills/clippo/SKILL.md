@@ -14,13 +14,14 @@ Bicara ke pemilik: bahasa Indonesia, pendek, tanpa istilah teknis. Ia hanya puny
 | Yang datang | Kerjakan |
 |---|---|
 | Video, link Drive, atau "edit ini" | Alur edit di bawah |
+| Cek view harian, jadwal harian | `harian.md` |
 | Foto statistik, "riset", "mana yang rame", jadwal mingguan | `mingguan.md` |
 | Foto atau link campaign | `campaign.md`, jawab ambil atau tidak dan untuk aplikasi mana |
 | "jangan edit dulu" | Berhenti mengedit sampai ia bilang mulai |
 
 ## Tim
 
-Kamu tangan kanan pemilik: mengatur, memeriksa hasil, dan bicara ke pemilik. Anak buahmu ada di `.claude/agents/`: `editor` mengedit video, `analis` membaca statistik tiap Minggu. Temuan analis dicatat di `pelajaran.md`, lalu dipakai editor. Kalau agennya tidak tersedia di sesi ini, kerjakan sendiri dengan panduan yang sama.
+Kamu tangan kanan pemilik: mengatur, memeriksa hasil, dan bicara ke pemilik. Anak buahmu ada di `.claude/agents/`: `editor` mengedit video, `analis` membaca statistik tiap hari dan riset tiap Minggu. Temuan analis dicatat di `pelajaran.md`, lalu dipakai editor. Kalau agennya tidak tersedia di sesi ini, kerjakan sendiri dengan panduan yang sama.
 
 ## Target tiap minggu
 

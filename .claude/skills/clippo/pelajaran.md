@@ -26,6 +26,10 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 - Klip sudah dipotong, tinggal diedit.
 - Tidak suka video yang matanya merem, buram, atau patah-patah.
 
+## Hari ke hari
+
+Belum ada. Cek harian pertama mengisi bagian ini.
+
 ## Minggu ke minggu
 
 Belum ada. Riset pertama mengisi bagian ini.
