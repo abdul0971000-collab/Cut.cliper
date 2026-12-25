@@ -25,9 +25,9 @@ Pisahkan **fakta** (terlihat di angka) dari **dugaan**. Kurang dari 5 video di s
 
 ## 3. Lihat yang lagi viral di luar
 
-Alat Hermoso: `search_tiktok`, `search_instagram`, `search_youtube`, masing-masing **satu pencarian**, yang diunggah minggu ini, kata kunci dari topik campaign yang sedang jalan. Paling banyak **3 kredit seminggu**. Cek `hermoso_credits` dulu (gratis). Sisa di bawah 3, atau alatnya tidak ada: pakai WebSearch dan katakan itu. Jangan membeli kredit.
+Alat Hermoso: `search_tiktok`, `search_instagram`, `search_youtube`, masing-masing **satu pencarian**, yang diunggah minggu ini, kata kunci dari topik campaign yang sedang jalan. `idempotency_key` jangan diisi, ditolak. Perkiraan harganya tertulis 6 kredit, tapi yang terpotong 1; tetap cek saldo setelah pencarian pertama. Paling banyak **3 kredit seminggu**. Cek `hermoso_credits` dulu (gratis). Sisa di bawah 3, atau alatnya tidak ada: pakai WebSearch dan katakan itu. Jangan membeli kredit.
 
-Bandingkan view dengan jumlah pengikutnya. Akun kecil yang viewnya besar paling layak dipelajari. Ambil **polanya**, jangan menyalin videonya.
+Bandingkan view dengan jumlah pengikutnya. Akun kecil yang viewnya besar paling layak dipelajari. Ambil **polanya**, jangan menyalin videonya. Catat juga tulisan hook di sampulnya, lalu perbarui tabel hook di `gaya.md`: pola baru yang lebih ramai naik, yang kalah di konten pemilik turun.
 
 ## 4. Perbaiki
 

@@ -13,7 +13,25 @@ Gaya milik sendiri. Cirinya: kata yang sedang diucapkan **distabilo hijau-kuning
 
 ## Hook
 
-Baris 1 membuat penasaran, baris 2 intinya. Harus benar-benar terjawab di video, dan tidak menyalin kalimat pertama subtitle. Pola: pertanyaan, angka mengejutkan, larangan ("JANGAN..."), pengakuan, atau perdebatan. Setelah hook hilang, tidak ada judul lain yang mengulang subtitle.
+Pakai pola yang terbukti ramai di Indonesia. Coba dari atas, ambil yang **pertama cocok dengan isi klip**. Yang ditiru polanya, bukan kalimatnya.
+
+| Urutan | Pola | Contoh asli yang ramai | Dijadikan hook 2 detik |
+|---|---|---|---|
+| 1 | Curhatan orang saat kena kejadian tidak enak | "Curhatan host podcast ketika dapet tamu yang gak asik" (sekitar 1,55 juta view) | `CURHATAN [SIAPA]` / `PAS [KEJADIAN]` |
+| 2 | Pertanyaan yang ada di hati banyak orang | "Apakah kita sedang berjalan ke arah yang sama?" (1,45 juta view, 28 ribu kali dibagikan) | `SEBENERNYA KITA` / `[PERTANYAANNYA]?` |
+| 3 | Kenapa di Indonesia begini | "Kenapa di Indonesia gaada drag circuit?" (970 ribu view) | `KENAPA DI INDONESIA` / `[KEANEHANNYA]?` |
+| 4 | Nama orang dan sifat yang tidak disangka | "Praz Teguh ternyata orangnya posesif banget?" (237 ribu view, akun 4.900 pengikut) | `[NAMA] TERNYATA` / `[SIFATNYA]?` |
+| 5 | Malah kebalikannya | "Malah nge-dark jokes sendiri" (164 ribu view dalam sehari) | `BUKANNYA [WAJARNYA],` / `MALAH [KEJADIANNYA]` |
+
+Sumber: 10 klip podcast teratas TikTok Indonesia, tiga bulan sampai 25 Desember 2026. Tulisannya dibaca dari sampul dan caption. View juga dipengaruhi tamu dan topiknya, jadi ini petunjuk, bukan jaminan. Instagram dan YouTube belum punya data yang cukup.
+
+Aturan:
+
+- Maksimal 8 kata. Hook asli di atas lebih panjang karena tampil lama; punya kita hilang di detik 2, jadi harus terbaca sekali lihat.
+- Isinya benar-benar ada di klip. Jangan mengarang nama, sifat, atau angka.
+- Tidak menyalin kalimat pertama subtitle. Setelah hook hilang, tidak ada judul lain yang mengulang subtitle.
+- Kalimat pertama yang diucapkan juga harus kuat: beberapa klip teratas langsung dibuka dengan ucapan, tanpa judul.
+- Satu klip untuk tiga aplikasi: pakai tiga pola berbeda, lalu bandingkan di riset mingguan.
 
 ## Isian
 

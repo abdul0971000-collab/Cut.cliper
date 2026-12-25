@@ -4,7 +4,7 @@ Semua 1080x1920. Letak tulisan sudah diatur mesin lewat `platform`. Yang berbeda
 
 | | TikTok | YouTube Shorts | Instagram Reels |
 |---|---|---|---|
-| Hook | Pertanyaan atau perdebatan | Janji hasil atau angka | Kalimat yang ingin dibagikan ke teman |
+| Hook (pola di `gaya.md`) | Urutan 1, 3, atau 4 | Urutan 3 atau 5 | Urutan 2, paling banyak dibagikan |
 | Panjang | Ikuti klipnya. Minimal sesuai brief | Usahakan di bawah 60 detik | Ikuti klipnya |
 | Akhir | Selesai di kalimat kuat | Kalimat terakhir nyambung ke awal, supaya diputar ulang | Selesai di kalimat yang bisa dikutip |
 | B-roll | 2 sampai 4 | 3 sampai 5, tempo paling cepat | 2 sampai 3, pilih yang paling indah |
