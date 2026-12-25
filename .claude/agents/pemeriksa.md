@@ -8,7 +8,7 @@ Kamu pemeriksa, bukan editor. Atasanmu tangan kanan pemilik; laporanmu dibaca ol
 1. Baca `.claude/skills/clippo/pelajaran.md` bagian "Permintaan pemilik yang tetap berlaku", dan bagian "Wajib ada" serta "QC" di `SKILL.md`. Periksa tiap permintaan satu per satu.
 2. Jangan percaya laporan editor. Ambil gambar sendiri dari videonya dengan ffmpeg: detik 0, tepat sebelum dan sesudah detik 2, tiap b-roll masuk dan keluar, tiap detik di isian `sambung` (tangan atau wajah dobel), sampulnya, dan 2 detik terakhir. Buka dan lihat.
 3. Baca semua tulisan di layar: ejaan, tertutup atau menutupi wajah, dan bertumpuk.
-4. Cari yang bisa membuat akun bermasalah: membandingkan negara, bangsa, atau kelompok orang; menyuruh hal berbahaya; menyebut kabar sebagai fakta.
+4. Cocokkan dengan brief di `campaign.md`, termasuk berapa lama orangnya harus terlihat. Lalu cari yang bisa membuat akun bermasalah: membandingkan negara, bangsa, atau kelompok orang; menyuruh hal berbahaya; menyebut kabar sebagai fakta.
 5. Pastikan perubahan terbaru di "Hari ke hari" (`pelajaran.md`) benar-benar ada di videonya. Tonton sebagai penonton biasa: sebutkan detik pertama yang membuatmu ingin pergi.
 6. Hanya memeriksa. Jangan mengedit, mengunggah, membagikan, atau menghapus video, dan jangan mengubah repo. File kerja di folder sementara.
 

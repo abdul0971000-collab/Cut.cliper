@@ -104,6 +104,7 @@ if not C.get('punya_subtitle'):
 # 6. isi editing lengkap, jangan ada yang ketinggalan
 asli = C.get('punya_subtitle'); z = r.zoom; cek('Ada zoom', np.ptp(z) > .03, f'{z.min():.2f}-{z.max():.2f}', 'isi "zoom" atau biarkan otomatis')
 cek('Ada b-roll', bool(r.broll) or 'broll' in C.get('catatan', ''), f'{len(r.broll)} potong', 'tambah b-roll. Kalau brief melarang, tulis alasannya di "catatan" dengan kata broll'); cek('Ada warna', 'warna' in C, C.get('warna', 'belum dipilih'), 'pilih "warna"'); cek('Ada transisi', bool(r.tr) or len(r.broll) > 0, f'{len(r.tr)} transisi', 'isi "transisi"')
+if C.get('orang_min'): tampak = 1 - sum(b['z'] - b['a'] for b in r.broll if b['bentuk'] != 'belah') / r.T; cek('Orangnya cukup lama terlihat', tampak >= C['orang_min'], f"{tampak:.0%} dari video, minimal {C['orang_min']:.0%}", 'kurangi atau pendekkan b-roll, atau pakai bentuk "belah" supaya orangnya tetap terlihat')
 cek('Ada kata besar atau angka', bool(r.besar) or asli, f'{len(r.besar)}', 'tambah satu "besar" atau "angka" di kalimat terkuat')
 celah = sorted([0.] + [x for b in r.broll + r.besar for x in (b['a'], b['z'])] + [m / F for m, _ in r.tr] + [c / F for c in r.potong] + [k / F for k in range(1, r.N - 1) if abs(z[k + 1] - z[k]) > .0004] + [r.T]); sepi = [(a, b) for a, b in zip(celah, celah[1:]) if b - a > 5]; cek('Tidak ada bagian sepi', not sepi, ', '.join(f'{a:.1f}-{b:.1f}' for a, b in sepi) or 'selalu ada gerak', 'tambah zoom atau b-roll di situ')
 

@@ -24,6 +24,17 @@ Dirangkum 25 Desember 2026 dari hasil pencarian halaman [aturan](https://app.cli
 
 Brief belum terlihat: minta satu foto halaman campaign, sekali saja.
 
+## Campaign Leo Giovanni
+
+Dari foto brief pemilik, 25 Desember 2026. Judul bagiannya terpotong di foto ("... GIOVANNI 80%-100%"); dibaca sebagai fokus ke wajah Leo 80 sampai 100% video sampai ada foto yang lengkap.
+
+- **Leo terlihat minimal 80%.** Isi `"orang_min": 0.85`. B-roll tetap ada karena pemilik memintanya, tapi totalnya di bawah 15%, dan utamakan bentuk `belah` supaya wajah Leo tetap terlihat.
+- Boleh: Leo sebagai **narasumber** podcast, live Leo, jedag-jedug, dan quotes cinematic, asal fokusnya wajah Leo. **Tidak boleh: Leo sebagai host.**
+- Kesan yang dibangun: FYP Specialist, pendiri Clippo, pembuka lapangan kerja untuk clipper. Tidak memilih potongan yang merendahkan clipper atau Leo.
+- Tujuannya orang kenal nama Leo Giovanni. Ajakan di akhir: tidak ada, `ajakan` dikosongkan.
+- Belum diketahui: panjang minimal, views minimal, sisa budget.
+- Akun khusus Leo hanya diisi klip Leo. Topik umum dicari dari ucapan Leo sendiri (uang, keluarga, kerja, gagal), bukan dari orang lain.
+
 Kata pemilik: Leo Giovanni dan SOHONEY JR hanya untuk TikTok.
 
 Konten berbayar di TikTok sebaiknya menyalakan pilihan pengungkapan konten komersial saat mengunggah. Ingatkan pemilik.

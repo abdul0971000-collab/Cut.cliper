@@ -67,6 +67,7 @@ Semua waktu memakai detik **video mentah**.
 | `sub_y`, `hook_y` | tinggi tulisan, hanya kalau letak otomatisnya kurang pas |
 | `efek_suara` | mati. Nyalakan hanya kalau pemilik minta |
 | `catatan` | alasan kalau ada bagian yang sengaja dikosongkan |
+| `orang_min` | bagian video yang harus memperlihatkan orangnya, 0 sampai 1, kalau brief memintanya. Contoh `0.85`. B-roll `penuh` dan `jauh` menguranginya, `belah` tidak |
 
 ## Bentuk adegan
 

@@ -29,6 +29,8 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 
 ## Hari ke hari
 
+**25 Desember 2026, dari brief.** Tiga video Leo pertama memakai b-roll sekitar 30%, jadi Leo hanya terlihat sekitar 70%, di bawah permintaan brief. Penyebabnya brief tidak dibaca sebelum mengedit. Mulai sekarang: **brief dulu, baru edit**, dan `orang_min` diisi.
+
 **25 Desember 2026, akun kedua, cek pertama (11 video).** Grafik bertahan per detik belum ada, jadi ini dari view dan suka.
 
 - Fakta: dua video paling ramai adalah yang paling pendek, sekitar 20 detik. Yang paling banyak disukai dibanding penontonnya bercerita soal keadaan sehari-hari: ditanya kerja di mana, uang, keluarga, merasa kurang. Yang paling sedikit disukai: kabar AI, bahasan kontroversi, dan tips clipping.
