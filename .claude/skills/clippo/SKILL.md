@@ -69,6 +69,17 @@ B-roll dilarang oleh campaign: kosongkan dan tulis alasannya di `catatan` dengan
 
 Satu baris saja `GAGAL` = perbaiki, buat ulang, QC ulang. Ulangi sampai `SEMUA LULUS`. Jangan kirim video yang masih gagal dengan alasan "cuma sedikit" atau "nanti dibetulkan". QC mesin tidak melihat semuanya, jadi gambar QC tetap harus dibuka: cek ejaan, b-roll nyambung atau tidak, tulisan kena wajah atau tidak.
 
+## Posting
+
+Pemilik minta tangan kanannya yang memposting ke TikTok lewat Metricool (25 Desember 2026). Urutannya tetap:
+
+1. Video sudah lulus QC dan **sudah dilihat pemilik**.
+2. Tunjukkan caption, akun, dan jam tayangnya. Tunggu pemilik bilang oke **untuk video itu**. Oke untuk satu video tidak berlaku untuk video lain.
+3. Cek `getBrandSettings`: akun yang tersambung harus akun yang dimaksud. Cek `getScheduledPosts` supaya tidak dobel.
+4. Buat jadwalnya, lalu baca lagi `getScheduledPosts` untuk memastikan. Link Drive yang dibuka untuk posting ditutup lagi setelah tayang.
+
+Klip campaign berbayar: tanda konten berbayar dinyalakan. Paket gratis terbatas jumlah postingnya, jadi hitung sisanya. Jadwal otomatis harian tidak pernah memposting.
+
 ## Batas
 
 - Repo ini **publik**. Jangan simpan video, nama akun, jumlah penghasilan, email, atau kunci di sini.
