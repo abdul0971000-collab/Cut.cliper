@@ -26,6 +26,8 @@ for path, url in ((FA, 'ofl/anton/Anton-Regular.ttf'), (FO, 'ofl/oswald/Oswald%5
 PUTIH, MERAH, KUNING = (255, 255, 255), (255, 38, 38), (255, 214, 64)
 HOOK = 2.0      # hook hilang tepat setelah 2 detik
 AJAKAN = 3.5    # ajakan muncul 3,5 detik terakhir
+ATAS = C.get('geser_atas', 0)         # turunkan teks atas (dipakai Instagram)
+Y_SUB = C.get('tinggi_subtitle', 1300)  # letak subtitle di layar penuh
 
 # --- waktu: detik video mentah -> detik video jadi ---
 fps = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=r_frame_rate', '-of', 'csv=p=0', SUMBER], capture_output=True, text=True, check=True).stdout.strip()
@@ -73,14 +75,14 @@ def pita(d, teks, uk, tebal, y1, y2, yt, sisi, bulat, warna):
 def gambar(t, berkas):
     im = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     if t < HOOK:
-        tulis(im, 540, 205, C['hook'][0], 112, PUTIH, maks=900)
-        tulis(im, 540, 350, C['hook'][1], 140, MERAH, MERAH, maks=900)
+        tulis(im, 540, 205 + ATAS, C['hook'][0], 112, PUTIH, maks=900)
+        tulis(im, 540, 350 + ATAS, C['hook'][1], 140, MERAH, MERAH, maks=900)
     else:
-        pita(d, C['label'], 34, 600, 128, 184, 156, 22, 14, (0, 0, 0, 150))
-        if t >= T - AJAKAN: pita(d, C['ajakan'], 40, 700, 204, 274, 238, 24, 16, (215, 25, 25, 240))
+        pita(d, C['label'], 34, 600, 128 + ATAS, 184 + ATAS, 156 + ATAS, 22, 14, (0, 0, 0, 150))
+        if t >= T - AJAKAN: pita(d, C['ajakan'], 40, 700, 204 + ATAS, 274 + ATAS, 238 + ATAS, 24, 16, (215, 25, 25, 240))
     for a, b, p, s1, s2 in CUE:
         if a <= t < b:
-            y = 1000 if layar_dua(t) else 1300
+            y = 1000 if layar_dua(t) else Y_SUB
             host = p == 'host'
             if s2:
                 tulis(im, 540, y - 62, s1, 84, KUNING if host else PUTIH)

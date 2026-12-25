@@ -45,6 +45,7 @@ Gambar dipotong, tidak ditarik. Wajah tidak boleh terpotong.
 | `potong` | area gambar `[x, y, lebar, tinggi]`; dua area berarti dua kotak atas dan bawah |
 | `adegan` | `[mulai, selesai, nama potong]`, berurutan |
 | `subtitle` | `[mulai, selesai, "tamu" atau "host", baris 1, baris 2]` |
+| `geser_atas`, `tinggi_subtitle` | kosongkan untuk Shorts. Hanya dipakai Instagram, lihat skill `edit-klip` |
 | `ekor` | boleh kosong. `[detik suara berhenti, detik awal bagian hening]`, dipakai kalau kalimat berikutnya keburu masuk di akhir |
 
    Semua waktu memakai detik video mentah. Angka `potong` di contoh cocok untuk video 1280×720 dengan posisi kamera yang sama. Kalau kameranya beda, ukur ulang: 405×720 untuk satu layar, perbandingan 9:8 untuk tiap kotak.
