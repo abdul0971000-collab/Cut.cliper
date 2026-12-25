@@ -36,10 +36,11 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 - Fakta: dua video paling ramai adalah yang paling pendek, sekitar 20 detik. Yang paling banyak disukai dibanding penontonnya bercerita soal keadaan sehari-hari: ditanya kerja di mana, uang, keluarga, merasa kurang. Yang paling sedikit disukai: kabar AI, bahasan kontroversi, dan tips clipping.
 - Dugaan: orang bertahan kalau merasa itu keadaan mereka sendiri. Datanya masih sedikit.
 - Untuk penulis: di antara 3 hook, pilih yang menyentuh keadaan penonton kalau memang diucapkan di klipnya. Ini cara memilih, bukan perubahan baru; perubahan hook di bawah masih dinilai.
-- **Percobaan yang diizinkan pemilik: 3 klip berikutnya dipendekkan jadi 20 sampai 30 detik.** Sudah dipakai: 0 dari 3 (tambah tiap kali ada yang jadi). Setelah 3, bandingkan hasilnya dan tanya pemilik lagi; sebelum itu jangan dianggap aturan tetap.
+- **Percobaan yang diizinkan pemilik: 3 klip berikutnya dipendekkan jadi 20 sampai 30 detik.** Sudah dipakai: 1 dari 3 (tambah tiap kali ada yang jadi). Setelah 3, bandingkan hasilnya dan tanya pemilik lagi; sebelum itu jangan dianggap aturan tetap.
   - Durasi minimal campaign menang. Belum diketahui: tanyakan sebelum memendekkan, jangan ditebak.
   - Ambil satu cerita yang utuh: mulai dari kalimat yang paling bikin penasaran, selesai di jawabannya. Jangan memotong di tengah kalimat atau membuat arti ucapannya berubah.
   - Beri tahu pemilik bagian mana yang dibuang.
+  - **Judul file tidak cukup untuk memilih klip.** Dari 3 klip yang dipilih lewat judul, 1 membandingkan negara dan 1 isinya sama dengan video yang sudah naik. Dengarkan dulu, cocokkan dengan video yang sudah tayang, baru janjikan ke pemilik.
 
 **25 Desember 2026, cek pertama (45 video, 30 hari).**
 

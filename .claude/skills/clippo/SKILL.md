@@ -44,6 +44,7 @@ Namanya tidak muncul di daftar agen sesi ini: jalankan agen umum dengan perintah
 2. **Tentukan campaign dan aplikasi.** Baca `campaign.md`. Aplikasi belum jelas = tanya satu pertanyaan saja.
 3. **Dengarkan:** `$P alat/dengar.py VIDEO kata.json`. Baca hasilnya. Betulkan nama orang dan angka lewat `ganti_kata`.
    Kalau banyak jeda kosong: `$P alat/rapat.py VIDEO kata.json DASAR`. Yang dirapatkan hanya jedanya, tidak ada kata yang dibuang. Selanjutnya pakai `DASAR.mov`, `DASAR.json`, dan isian `sambung` yang dicetaknya. Beri tahu pemilik.
+   QC menemukan `gambar dobel` yang jaraknya teratur (tiap 5 gambar): mentahnya 24 gambar per detik yang dipaksa jadi 30, dan itu terlihat patah. Buang ulangannya sebelum `rapat.py`: `ffmpeg -i VIDEO -vf decimate=cycle=5 -c:v libx264 -crf 12 -c:a copy VIDEO24.mp4`. Waktu katanya tidak berubah.
 4. **Lihat videonya** (ambil beberapa gambar). Catat: sudah ada subtitle atau belum, berapa orang, wajah sedekat apa, resolusi.
 5. **Tulis isian JSON.** Mulai dari `contoh/contoh.json`, arti tiap isian ada di `gaya.md`. Tiap video wajib punya semua bagian di daftar bawah.
 6. **Lihat dulu:** `$P alat/rakit.py isian.json uji FOLDER`, buka gambarnya, betulkan yang jelek.
