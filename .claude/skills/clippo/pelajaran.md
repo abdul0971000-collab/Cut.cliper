@@ -36,6 +36,13 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 
 ## Hari ke hari
 
+**26 Desember 2026, hari pertama jadwal 5 video.** Dari 6 klip yang didengarkan, 4 layak jadi.
+
+- Klip mentah menyimpan **potongan tersembunyi** dari editor aslinya, di tengah kalimat dan hampir tidak terlihat. QC menandainya di "Wajah tidak dobel di sambungan". Cara membereskannya: mulai `adegan` baru tepat di detik itu dengan lebar yang sama, atau tutup dengan b-roll yang mulai setidaknya 0,5 detik sebelumnya.
+- Kalimat yang diulang karena salah mulai dan jeda kosong saat matanya merem dibuang. Dengarkan ulang sambungannya setelah dipotong.
+- Judul file kembali tidak cocok dengan isinya, termasuk satu yang ternyata mengulang video lama. Salin lebih banyak dari yang dibutuhkan hanya kalau pemilik mengizinkan.
+- Klip yang orangnya sering menunduk (merem 0,4 detik di banyak tempat) langsung dilewati, jangan dipaksa ditutup b-roll.
+
 **26 Desember 2026, hasil riset (lihat `riset.md`).**
 
 - Untuk penulis, mulai video berikutnya: caption **satu kalimat pendek tentang perasaan penonton**, lalu hashtag dan akun wajib. Tidak menjelaskan isi video dan tidak menjual. Hook boleh tetap memakai pola di `gaya.md`.
@@ -49,7 +56,7 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 - Fakta: dua video paling ramai adalah yang paling pendek, sekitar 20 detik. Yang paling banyak disukai dibanding penontonnya bercerita soal keadaan sehari-hari: ditanya kerja di mana, uang, keluarga, merasa kurang. Yang paling sedikit disukai: kabar AI, bahasan kontroversi, dan tips clipping.
 - Dugaan: orang bertahan kalau merasa itu keadaan mereka sendiri. Datanya masih sedikit.
 - Untuk penulis: di antara 3 hook, pilih yang menyentuh keadaan penonton kalau memang diucapkan di klipnya. Ini cara memilih, bukan perubahan baru; perubahan hook di bawah masih dinilai.
-- **Percobaan yang diizinkan pemilik: 3 klip berikutnya dipendekkan jadi 20 sampai 30 detik.** Sudah dipakai: 1 dari 3 (tambah tiap kali ada yang jadi). Setelah 3, bandingkan hasilnya dan tanya pemilik lagi; sebelum itu jangan dianggap aturan tetap.
+- **Percobaan yang diizinkan pemilik: 3 klip berikutnya dipendekkan jadi 20 sampai 30 detik.** Untuk 5 klip hari pertama, pemilik juga menyetujui panjang sekitar 30 detik; hasilnya 17 sampai 25 detik. Sudah jadi: 5 klip pendek. **Sebelum memendekkan lagi, bandingkan hasilnya dan tanya pemilik;** belum aturan tetap.
   - Durasi minimal campaign menang. Belum diketahui: tanyakan sebelum memendekkan, jangan ditebak.
   - Ambil satu cerita yang utuh: mulai dari kalimat yang paling bikin penasaran, selesai di jawabannya. Jangan memotong di tengah kalimat atau membuat arti ucapannya berubah.
   - Beri tahu pemilik bagian mana yang dibuang.

@@ -24,6 +24,8 @@ for k, im in enumerate(pembaca(V, i, kecil=540)):
     if k <= akhir_awal or k in titik or k % 2 == 0 or r.n0 - 8 <= k < r.n0: wajah[k] = cari(im)
     if k in ingin: foto[k] = im.copy()
 n = k + 1; d = np.array(d); cari.tutup()
+def tetap(k, f): return any(abs(f['x'] - q['x']) < .12 and abs(f['y'] - q['y']) < .08 for j in range(k - 2, k + 3) if j != k for q in wajah.get(j, []))
+wajah = {k: ([f for f in fs if tetap(k, f)] or fs) if len(fs) > 1 else fs for k, fs in wajah.items()}      # tangan yang bergerak kadang dikira wajah selama satu dua gambar
 
 # 2. gambar 1080p
 cek('Ukuran 1080p', (i['w'], i['h']) == (W, H), f"{i['w']}x{i['h']}", 'harus 1080x1920')
