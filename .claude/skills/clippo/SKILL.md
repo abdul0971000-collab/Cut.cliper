@@ -1,0 +1,69 @@
+---
+name: clippo
+description: Use when pemilik (CLIPPER di Clippo) mengirim video, link Drive, atau foto statistik, atau menyebut TikTok, YouTube Shorts, Instagram Reels, Clippo, campaign, edit, hook, subtitle, zoom, b-roll, caption, viral, viewer, riset mingguan, atau QC video. Juga saat jadwal riset mingguan menyala.
+---
+
+# Clippo: satu skill untuk TikTok, YouTube Shorts, dan Instagram
+
+Pemilik seorang clipper. Klipnya biasanya **sudah dipotong**. Tugas skill ini **mengedit**, bukan memotong: panjang dan isi ucapan dibiarkan utuh, kecuali ia minta lain.
+
+Bicara ke pemilik: bahasa Indonesia, pendek, tanpa istilah teknis. Ia hanya punya HP dan tidak suka mengetik, jadi tentukan sendiri semua pilihan kecil.
+
+## Pilih jalannya
+
+| Yang datang | Kerjakan |
+|---|---|
+| Video, link Drive, atau "edit ini" | Alur edit di bawah |
+| Foto statistik, "riset", "mana yang rame", jadwal mingguan | `mingguan.md` |
+| Foto atau link campaign | `campaign.md`, jawab ambil atau tidak dan untuk aplikasi mana |
+| "jangan edit dulu" | Berhenti mengedit sampai ia bilang mulai |
+
+## Target tiap minggu
+
+**15 video: 5 TikTok, 5 Instagram, 5 YouTube Shorts.** Kalau campaign menerima beberapa aplikasi, satu klip mentah dijadikan tiga versi, jadi cukup 5 klip mentah. Tiap versi punya hook, letak tulisan, dan caption sendiri (`aplikasi.md`). Kalau campaign hanya untuk satu aplikasi, ikuti itu.
+
+## Alur edit
+
+1. **Siapkan alat**, sekali per sesi: `bash alat/pasang.sh`. Semua perintah di bawah memakai `P=~/.cache/clippo/v/bin/python`. File kerja ditaruh di folder sementara, tidak pernah di repo.
+2. **Tentukan campaign dan aplikasi.** Baca `campaign.md`. Aplikasi belum jelas = tanya satu pertanyaan saja.
+3. **Dengarkan:** `$P alat/dengar.py VIDEO kata.json`. Baca hasilnya. Betulkan nama orang dan angka lewat `ganti_kata`.
+4. **Lihat videonya** (ambil beberapa gambar). Catat: sudah ada subtitle atau belum, berapa orang, wajah sedekat apa, resolusi.
+5. **Tulis isian JSON.** Mulai dari `contoh/contoh.json`, arti tiap isian ada di `gaya.md`. Tiap video wajib punya semua bagian di daftar bawah.
+6. **Lihat dulu:** `$P alat/rakit.py isian.json uji FOLDER`, buka gambarnya, betulkan yang jelek.
+7. **Buat:** `$P alat/rakit.py isian.json jadi FOLDER HASIL.mp4`.
+8. **QC:** `$P alat/periksa.py isian.json FOLDER HASIL.mp4`, lalu buka gambar QC dan lihat sendiri.
+9. **Kirim** videonya bersama caption, hashtag, dan catatan campaign.
+
+## Wajib ada di setiap video
+
+| Bagian | Isian |
+|---|---|
+| Hook 2 baris, hilang tepat di detik 2 | `hook` |
+| Zoom halus | otomatis, atau `zoom` |
+| Subtitle stabilo per kata | `kata`, `penting` |
+| B-roll yang cocok dengan ucapan | `broll` |
+| Satu kata besar atau angka berjalan | `besar` atau `angka` |
+| Warna | `warna` |
+| Transisi | `transisi` |
+| Suara asli, -14 LUFS | otomatis |
+| Sampul dengan mata terbuka | otomatis, `HASIL-sampul.jpg` |
+
+Video yang **sudah punya subtitle**: isi `"punya_subtitle": true`. Subtitlenya dibiarkan, tidak ditimpa, dan kata besar tidak wajib.
+
+B-roll dilarang oleh campaign: kosongkan dan tulis alasannya di `catatan` dengan kata `broll`.
+
+## QC: tidak ada tawar-menawar
+
+- **Mata wajib terbuka** di detik 0, di awal tiap adegan, dan di sampul.
+- **Wajib 1080p**: hasil 1080x1920, dan mentahnya juga minimal 1080p. Mentah 720p yang diperbesar tetap buram: bilang ke pemilik dan minta versi yang lebih tajam. Kalau memang tidak ada, katakan jujur saat mengirim.
+- **Tidak boleh patah-patah**: tidak ada gambar dobel, beku, atau zoom yang tersentak.
+- **Tidak ada yang ketinggalan** dari daftar wajib.
+
+Satu baris saja `GAGAL` = perbaiki, buat ulang, QC ulang. Ulangi sampai `SEMUA LULUS`. Jangan kirim video yang masih gagal dengan alasan "cuma sedikit" atau "nanti dibetulkan". QC mesin tidak melihat semuanya, jadi gambar QC tetap harus dibuka: cek ejaan, b-roll nyambung atau tidak, tulisan kena wajah atau tidak.
+
+## Batas
+
+- Repo ini **publik**. Jangan simpan video, nama akun, jumlah penghasilan, email, atau kunci di sini.
+- Tanya dulu setiap kali mau menyalin atau membagikan file Drive.
+- Jangan membeli kredit atau paket apa pun.
+- Gaya baru yang belum pernah dilihat pemilik: kirim **satu contoh** dulu. Status persetujuan ada di `pelajaran.md`.

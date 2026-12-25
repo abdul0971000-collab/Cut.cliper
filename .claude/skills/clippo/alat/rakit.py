@@ -1,0 +1,400 @@
+"""Mesin edit Gaya Stabilo. Satu isian JSON = satu video 1080x1920.
+
+  PYTHON rakit.py ISIAN.json uji  FOLDER             -> lembar gambar, cepat, untuk dilihat dulu
+  PYTHON rakit.py ISIAN.json jadi FOLDER HASIL.mp4   -> video jadi + HASIL-sampul.jpg
+
+Semua waktu memakai detik video mentah. Arti tiap isian ada di gaya.md.
+"""
+import json, os, re, subprocess, sys, tempfile
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
+from fractions import Fraction
+import cv2, numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from inti import ALAT, H, W, batas_pejam, beda, info, pembaca, periksa_mentah, utama
+
+HOOK, R = 2.0, 48000                                    # hook hilang tepat di detik 2
+STABILO, HITAM, PUTIH = (214, 255, 58), (13, 16, 10), (255, 255, 255)
+# tempat aman tiap aplikasi: hook & subtitle (titik tengah), batas atas-bawah yang tidak tertutup tombol
+ZONA = {'tiktok': dict(hook=330, sub=1330, atas=150, bawah=1490), 'shorts': dict(hook=350, sub=1310, atas=170, bawah=1450), 'instagram': dict(hook=390, sub=1140, atas=270, bawah=1240)}
+LEBAR = 800                                             # lebar tulisan, supaya tidak kena tombol di kanan
+halus = lambda u: (lambda u: u * u * u * (u * (6 * u - 15) + 10))(np.clip(u, 0, 1))      # mulai pelan, berhenti pelan
+keluar = lambda u: 1 - (1 - np.clip(u, 0, 1)) ** 3
+
+
+def huruf(uk, tebal=800):
+    f = ImageFont.truetype(f'{ALAT}/PlusJakarta.ttf', uk); f.set_variation_by_axes([tebal]); return f
+
+
+def pra(im):            # gambar Pillow -> BGR yang sudah dikali beningnya
+    a = np.asarray(im.convert('RGBA')).astype(np.float32); a[..., :3] *= a[..., 3:] / 255; return a[..., [2, 1, 0, 3]].round().astype(np.uint8)
+
+
+def coret(w, h, warna=STABILO, benih=0):      # goresan stabilo: sedikit miring, ujung tidak rata
+    s, r = 3, np.random.default_rng(benih); im = Image.new('RGBA', (w * s, h * s)); d = ImageDraw.Draw(im); m = h * .10
+    n = 5; kiri = [(m * r.uniform(.1, .9), h * (.06 + .88 * j / (n - 1))) for j in range(n)]; kanan = [(w - m * r.uniform(.1, .9), h * (.94 - .88 * j / (n - 1))) for j in range(n)]
+    d.polygon([(x * s, y * s) for x, y in kiri + kanan], fill=warna + (255,)); return im.filter(ImageFilter.GaussianBlur(s * .8)).resize((w, h), Image.LANCZOS)
+
+
+def tulis(teks, uk, warna, bayang=True, tebal=800):      # kotak setinggi 1,5 huruf, tulisan di tengah
+    f = huruf(uk, tebal); L = int(f.getlength(teks)) + 1; p = uk // 3; im = Image.new('RGBA', (L + 2 * p, int(uk * 1.5) + 2 * p)); pos = (p, im.height / 2)
+    if bayang:
+        b = Image.new('RGBA', im.size); ImageDraw.Draw(b).text((pos[0], pos[1] + uk * .04), teks, font=f, fill=(0, 0, 0, 255), anchor='lm', stroke_width=max(2, uk // 22), stroke_fill=(0, 0, 0, 255))
+        g = b.filter(ImageFilter.GaussianBlur(uk * .09)); im.alpha_composite(g); im.alpha_composite(b.filter(ImageFilter.GaussianBlur(uk * .03)))
+    ImageDraw.Draw(im).text(pos, teks, font=f, fill=warna + (255,), anchor='lm'); return im, L, p
+
+
+def tempel(im, spr, cx, cy, a=1., s=1.):       # tempel di titik tengah, boleh pecahan titik supaya geraknya tidak patah
+    if a <= .003: return
+    h, w = spr.shape[:2]; x, y = cx - w * s / 2, cy - h * s / 2; x0, y0, x1, y1 = max(0, int(np.floor(x))), max(0, int(np.floor(y))), min(W, int(np.ceil(x + w * s)) + 1), min(H, int(np.ceil(y + h * s)) + 1)
+    if x1 <= x0 or y1 <= y0: return
+    if s != 1 or x % 1 or y % 1: spr = cv2.warpAffine(spr, np.float32([[s, 0, x - x0 + (s - 1) / 2], [0, s, y - y0 + (s - 1) / 2]]), (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR)
+    else: spr = spr[y0 - int(y):y1 - int(y), x0 - int(x):x1 - int(x)]
+    x1, y1 = x0 + spr.shape[1], y0 + spr.shape[0]; r = im[y0:y1, x0:x1].astype(np.float32); r *= 1 - spr[..., 3:].astype(np.float32) * (a / 255); r += spr[..., :3].astype(np.float32) * a
+    im[y0:y1, x0:x1] = np.clip(r + .5, 0, 255).astype(np.uint8)
+
+
+def ambil(src, x, y, w, h, ow, oh):     # potongan pecahan titik -> ukuran jadi. Digeser halus, tidak meloncat satu titik
+    while w / ow > 1.9: src = cv2.resize(src, (src.shape[1] // 2, src.shape[0] // 2), interpolation=cv2.INTER_AREA); x, y, w, h = x / 2, y / 2, w / 2, h / 2
+    a, b = w / ow, h / oh; return cv2.warpAffine(src, np.float32([[a, 0, x + a / 2 - .5], [0, b, y + b / 2 - .5]]), (ow, oh), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
+
+
+def gauss(v, s):
+    r = max(1, int(3 * s)); k = np.exp(-.5 * (np.arange(-r, r + 1) / s) ** 2); return np.convolve(np.pad(v, r, mode='reflect', reflect_type='odd') if len(v) > r else np.pad(v, r, mode='edge'), k / k.sum(), 'valid')
+
+
+def op_lebar(C): return 4 / 3 if C.get('punya_subtitle') else 1.      # perbandingan kotak "utuh": 4:3 supaya subtitle bawaan muat, selain itu 1:1
+
+
+class Rakit:
+    def __init__(s, berkas, folder):
+        C = s.C = json.load(open(berkas, encoding='utf-8')); s.D = folder; kenal = {'platform', 'sumber', 'mulai', 'selesai', 'hook', 'hook_y', 'kata', 'penting', 'ganti_kata', 'punya_subtitle', 'adegan', 'wajah', 'zoom', 'broll', 'besar', 'angka', 'transisi', 'warna', 'label', 'ajakan', 'sub_y', 'efek_suara', 'ekor', 'catatan'}
+        if set(C) - kenal: sys.exit(f'Isian tidak dikenal: {sorted(set(C) - kenal)}')
+        if C.get('platform') not in ZONA: sys.exit('platform harus tiktok, shorts, atau instagram')
+        s.z = ZONA[C['platform']]; s.S = os.path.join(folder, C['sumber']); s.i = i = info(s.S); s.fps = i['fps']; F = float(s.fps)
+        s.m0 = C.get('mulai', 0); habis = min(i['lama'], C.get('selesai') or 1e9); s.baca = periksa_mentah(s.S, s.m0, habis - s.m0 if C.get('selesai') else None)
+        s.n0 = s.baca['jumlah']; s.ekor = round(C.get('ekor', 0) * F); s.N = s.n0 + s.ekor; s.T = s.N / F; s.t = np.arange(s.N) / F
+        s._wajah(); s._adegan(); s._zoom(); s._tulisan(); s._sisipan()
+
+    def det(s, x, nama='waktu'):        # detik video mentah -> detik video jadi
+        t = x - s.m0
+        if not -.02 <= t <= s.T + .05: sys.exit(f'{nama} {x} ada di luar video ({s.m0:.2f}-{s.m0 + s.T:.2f})')
+        return float(np.clip(t, 0, s.T))
+
+    # --- wajah dan mata ---
+    def _wajah(s):
+        pil = sorted((s.det(t), p) for t, p in s.C.get('wajah', [])); F = float(s.fps)
+        s.muka = utama(s.baca, (lambda k: next((p for t, p in reversed(pil) if t <= k / F + 1e-6), None)) if pil else None); s.pejam = batas_pejam(s.muka)
+        s.buka = 0      # kalau mata masih merem di awal, gambar terbuka pertama yang ditampilkan dulu
+        if 0 in s.muka and s.muka[0]['pejam'] > s.pejam - .06:
+            s.buka = next((k for k in sorted(s.muka) if 0 < k <= 1.2 * F and s.muka[k]['pejam'] <= s.pejam - .06), 0)
+
+    def jejak(s, nilai, a, b, batas):       # garis gerak halus di satu bidikan kamera, tanpa goyang
+        ks = [k for k in sorted(s.muka) if a <= k < b]
+        if not ks: return None
+        v = np.interp(np.arange(a, b), ks, [nilai(s.muka[k]) for k in ks]); L = max(3, int(float(s.fps) * .5) | 1)
+        v = np.array([np.median(v[max(0, j - L // 2):j + L // 2 + 1]) for j in range(len(v))])
+        return np.full(b - a, np.median(v)) if np.ptp(v) < batas else gauss(v, float(s.fps) * .55)
+
+    # --- bentuk gambar ---
+    def _adegan(s):
+        W0, H0, F = s.i['w'], s.i['h'], float(s.fps); wide = W0 / H0 > .6; s.cw = min(W0, H0 * W / H); s.ch = s.cw * H / W; s.lebar = float(np.median([f['w'] for f in s.muka.values()])) * W0 / s.cw if s.muka else 0
+        daftar = s.C.get('adegan') or [[s.m0, 'utuh' if wide and (s.C.get('punya_subtitle') or s.lebar > .6) else 'penuh']]      # wajah yang sudah sangat dekat jangan dipotong tegak
+        s.adegan = [(round(s.det(a[0]) * F), a[1], a[2] if len(a) > 2 else {}) for a in daftar]; s.adegan[0] = (0, *s.adegan[0][1:])
+        if any(a[1] not in ('penuh', 'utuh', 'dua') for a in s.adegan) or [a[0] for a in s.adegan] != sorted({a[0] for a in s.adegan}): sys.exit('adegan: [detik, "penuh"|"utuh"|"dua"], urut waktu')
+        if s.adegan[0][1] == 'dua' and 'hook' in s.C: sys.exit('Jangan buka dengan "dua": hook akan menutup wajah. Mulai "penuh" pada yang bicara, baru "dua" setelah detik 2')
+        if any(a[1] == 'dua' and a[0] < HOOK * F for a in s.adegan) and 'hook' in s.C: sys.exit('"dua" baru boleh setelah detik 2')
+        s.potong = sorted(set(s.baca['ganti']) | {a[0] for a in s.adegan}); s.utuhkan = min(W0, H0 * op_lebar(s.C))
+        s.fx, s.fy, s.ux = np.full(s.n0, W0 / 2.), np.full(s.n0, .36), np.full(s.n0, W0 / 2.)
+        for a, b in zip(s.potong, s.potong[1:] + [s.n0]):
+            x = s.jejak(lambda f: np.clip(f['x'] * W0, s.cw / 2, W0 - s.cw / 2), a, b, .09 * s.cw); y = s.jejak(lambda f: np.clip((f['mata'] * H0 - (H0 - s.ch) / 2) / s.ch, .12, .7), a, b, 9)
+            if x is not None: s.fx[a:b], s.fy[a:b] = x, y
+            x = s.jejak(lambda f: np.clip(f['x'] * W0, s.utuhkan / 2, W0 - s.utuhkan / 2), a, b, .12 * s.utuhkan); s.ux[a:b] = W0 / 2 if x is None or s.C.get('punya_subtitle') else x      # subtitle bawaan ada di tengah gambar
+
+    def bentuk(s, k): return next(a for a in reversed(s.adegan) if a[0] <= k)
+
+    # --- zoom ---
+    def _zoom(s):
+        C, F = s.C, float(s.fps); s.maks = 1.10 if C.get('punya_subtitle') else 1.32 if s.lebar < .55 else 1.08; kunci = C.get('zoom', 'otomatis'); s.zoom_awal = 1.
+        if kunci == 'otomatis':
+            p = [] if C.get('punya_subtitle') else [(s.det(a), s.det(b)) for a, b in s._penting()]; kecil = min(.06, (s.maks - 1) * .6); s.zoom_awal = 1 + min(.12, s.maks - 1); kunci = [[0, 1., 1.3]]; akhir = 1.3; naik = True
+            for a, b in p + [(s.T, s.T)]:
+                a = max(akhir, a - .12)
+                while a - akhir > 1.6:      # jeda panjang: dorong pelan masuk, lalu pelan keluar
+                    d = min(3.4, a - akhir) if a - akhir < 5 else 3.4; kunci.append([akhir, 1 + kecil if naik else 1., d]); akhir += d; naik = not naik
+                if b > a and b + .7 < s.T: kunci += [[a, min(1.18, s.maks), .42], [max(b, a + .42) + .2, 1., .6]]; akhir = max(b, a + .42) + .8; naik = True
+        else: kunci = [[s.det(t, 'zoom'), z, d] for t, z, d in kunci]
+        z = np.full(s.N, float(s.zoom_awal)); kini, lepas = s.zoom_awal, 0
+        for t, ke, d in sorted(kunci):
+            if t < lepas - 1e-6: sys.exit(f'Zoom di detik {t + s.m0:.2f} mulai sebelum zoom sebelumnya selesai')
+            if not 1 <= ke <= s.maks: sys.exit(f'Zoom {ke} harus antara 1 dan {s.maks}')
+            if abs(ke - kini) / max(d, .01) > .62: sys.exit(f'Zoom di detik {t + s.m0:.2f} terlalu cepat, nanti terasa patah. Lamanya minimal {abs(ke - kini) / .6:.2f} detik')
+            z = np.where(s.t >= t, kini + (ke - kini) * halus((s.t - t) / d), z); kini, lepas = ke, t + d
+        s.zoom = z
+
+    def _penting(s):
+        P = [str(x) for x in s.C.get('penting', [])]; out = []
+        for w in s._kata():
+            if w[2].strip('.,!?…"').lower() in {p.lower() for p in P}:
+                if out and w[0] - out[-1][1] < .8: out[-1][1] = w[1]
+                else: out.append([w[0], w[1]])
+        return out
+
+    # --- tulisan ---
+    def _kata(s):
+        if hasattr(s, '_k'): return s._k
+        k = s.C.get('kata', []); k = json.load(open(os.path.join(s.D, k), encoding='utf-8')) if isinstance(k, str) else k; g = {a.lower(): b for a, b in s.C.get('ganti_kata', {}).items()}
+        s._k = sorted([max(a, s.m0), min(b, s.m0 + s.T), g.get(x.strip('.,!?…"').lower(), x)] for a, b, x in k if s.m0 - .05 <= a < s.m0 + s.T - .1); s._k = [w for w in s._k if w[2]]; return s._k
+
+    def _tulisan(s):
+        C = s.C; m = [q[3] for q in (s.muka_jadi(k) for k in range(0, s.n0, 5)) if q]; s.sub_y = C.get('sub_y') or (float(np.clip(np.percentile(m, 97) + 172, s.z['sub'], s.z['bawah'] - 120)) if m else s.z['sub']); s.besar = []; s.frasa = []; UK = 84
+        for b in C.get('besar', []) + [dict(a, angka=True) for a in C.get('angka', [])]:
+            a, z = s.det(b['dari']), s.det(b['sampai']); teks = b.get('teks') or b.get('awalan', '') + f"{b['ke']:,}".replace(',', '.') + b.get('akhiran', ''); uk = 250
+            while huruf(uk).getlength(teks) > 900: uk -= 4
+            if z - a < .5: sys.exit(f'Kata besar "{teks}" terlalu sebentar, minimal 0,5 detik')
+            s.besar.append(dict(b, a=a, z=z, teks=teks, uk=uk, y=b.get('y', s.sub_y - 40)))
+        for b in s.besar:
+            if b.get('belakang'):       # butuh ruang kosong di atas rambut, kalau tidak hurufnya hilang tertutup kepala
+                q = [v for v in (s.muka_jadi(k) for k in range(round(b['a'] * float(s.fps)), min(s.n0, round(b['z'] * float(s.fps))), 4)) if v]; rambut = min((v[0] - .22 * (v[2] - v[0]) for v in q), default=0); y = rambut - .16 * b['uk']
+                if y - b['uk'] * .45 < s.z['atas'] - 50: b['belakang'] = False
+                else: b['y'] = float(y)
+        s.besar.sort(key=lambda b: b['a'])
+        if not C.get('punya_subtitle'):
+            P = {str(p).lower() for p in C.get('penting', [])}; kel = []
+            for a, b, x in s._kata():
+                baru = not kel or a - kel[-1][-1][1] > .38 or re.search(r'[.!?…,]"?$', kel[-1][-1][2]) or len(kel[-1]) >= 5 or sum(len(q[2]) + 1 for q in kel[-1]) + len(x) > 24
+                if baru: kel.append([])
+                kel[-1].append((a, b, x))
+            for j in range(len(kel) - 1, 0, -1):        # kata sendirian yang sangat pendek ikut kelompok sebelumnya
+                if len(kel[j]) == 1 and len(kel[j][0][2]) <= 5 and kel[j][0][0] - kel[j - 1][-1][1] < .3 and sum(len(q[2]) + 1 for q in kel[j - 1]) < 24 and not re.search(r'[.!?…]"?$', kel[j - 1][-1][2]): kel[j - 1] += kel.pop(j)
+            for j, g in enumerate(kel):
+                g = [(s.det(a), s.det(b), x.rstrip('.,…')) for a, b, x in g]; mulai = max(0, g[0][0] - .05); batas = s.det(kel[j + 1][0][0]) - .05 if j + 1 < len(kel) else s.T; selesai = min(batas, g[-1][1] + .4) if batas - g[-1][1] > .45 else batas
+                uk, sela = UK, .30; baris = [[]]; f = huruf(uk)
+                for w in g:
+                    if baris[-1] and sum(f.getlength(q[2]) + sela * uk for q in baris[-1]) + f.getlength(w[2]) > LEBAR: baris.append([])
+                    baris[-1].append(w)
+                if len(baris) == 2 and len(baris[0]) > 1 and sum(len(q[2]) for q in baris[1]) < 5: baris[1].insert(0, baris[0].pop())
+                while max(sum(huruf(uk).getlength(q[2]) + sela * uk for q in b) - sela * uk for b in baris) > LEBAR + 40: uk -= 2
+                f = huruf(uk); isi = []; tinggi = uk * 1.32
+                for v, b in enumerate(baris):
+                    L = sum(f.getlength(q[2]) for q in b) + sela * uk * (len(b) - 1); x = W / 2 - L / 2; y = s.sub_y + (v - (len(baris) - 1) / 2) * tinggi
+                    for a, z, teks in b:
+                        l = f.getlength(teks); p1 = tulis(teks, uk, PUTIH)[0]; k = coret(int(l + uk * .36), int(uk * 1.18), benih=len(isi) + j); p2 = Image.new('RGBA', k.size); p2.alpha_composite(k); ImageDraw.Draw(p2).text((k.width / 2, k.height / 2), teks, font=f, fill=HITAM + (255,), anchor='mm')
+                        isi.append(dict(a=a, x=x + l / 2, y=y, putih=pra(p1), stabilo=pra(p2), penting=teks.strip('!?"').lower() in P)); x += l + sela * uk
+                s.frasa.append(dict(a=mulai, z=selesai, kata=isi, teks=' '.join(q[2] for q in g), y1=s.sub_y - len(baris) * tinggi / 2, y2=s.sub_y + len(baris) * tinggi / 2))
+        s._hook(); s.pita = {}
+        for nama, uk in (('label', 34), ('ajakan', 46)):
+            if nama in C:
+                f = huruf(uk, 700); w = int(f.getlength(C[nama]) + uk * 1.3); h = int(uk * 1.8); im = coret(w, h) if nama == 'ajakan' else Image.new('RGBA', (w, h)); d = ImageDraw.Draw(im)
+                if w > 960: sys.exit(f'{nama} terlalu panjang')
+                if nama == 'label': d.rounded_rectangle((0, 0, w - 1, h - 1), h // 2, fill=(0, 0, 0, 120))
+                d.text((w / 2, h / 2), C[nama], font=f, fill=(HITAM if nama == 'ajakan' else PUTIH) + (255,), anchor='mm'); s.pita[nama] = pra(im)
+
+    def muka_jadi(s, k):        # letak wajah di layar jadi: atas, mata, dagu, mulut
+        dekat = [q for q in s.muka if abs(q - k) <= 6]
+        if not dekat or s.bentuk(k)[1] != 'penuh': return None
+        f = s.muka[min(dekat, key=lambda q: abs(q - k))]; x, y, w, h = s.kotak(k); g = lambda v: (v * s.i['h'] - y) / h * H; return g(f['atas']), g(f['mata']), g(f['bawah']), g(f['mulut'])
+
+    def _hook(s):
+        s.hook = None
+        if 'hook' not in s.C: return
+        a, b = s.C['hook']; L = 900; u1, u2 = 74, 104
+        while huruf(u1).getlength(a) > L: u1 -= 2
+        while huruf(u2).getlength(b) > L - u2 * .5: u2 -= 2
+        s.hook_h = u1 * 1.35 + u2 * 1.45; m = [q for q in (s.muka_jadi(k) for k in range(0, min(s.n0, round(HOOK * float(s.fps))), 6)) if q]; y = s.C.get('hook_y')
+        if y is None:           # di atas rambut kalau muat, kalau tidak di dahi. Tidak pernah menutup mata
+            y = s.z['hook']
+            if s.bentuk(0)[1] == 'utuh': y = s.z['atas'] + s.hook_h / 2      # tepat di atas kotak video
+            elif m:
+                rambut, mata = min(q[0] for q in m) - 50, min(q[1] for q in m) - 75; t0, h2 = s.z['atas'], s.hook_h / 2
+                y = min(y, rambut - h2) if rambut - t0 >= s.hook_h else mata - h2 if mata - t0 >= s.hook_h - 40 else s.sub_y - 170 - h2
+        s.hook_y = float(y); p1 = tulis(a, u1, PUTIH)[0]; f = huruf(u2); w = int(f.getlength(b) + u2 * .5); p2 = coret(w, int(u2 * 1.32), benih=3); ImageDraw.Draw(p2).text((w / 2, p2.height / 2), b, font=f, fill=HITAM + (255,), anchor='mm')
+        s.hook = (pra(p1), s.hook_y - s.hook_h / 2 + u1 * .68, pra(p2), s.hook_y + s.hook_h / 2 - u2 * .72)
+
+    # --- b-roll dan transisi ---
+    def _sisipan(s):
+        s.broll = []; F = float(s.fps); s.tr = [(round(s.det(t['saat']) * F), t.get('jenis', 'kilat')) for t in s.C.get('transisi', [])]
+        if any(j not in ('kilat', 'sapu') for _, j in s.tr): sys.exit('transisi: kilat atau sapu')
+        for b in s.C.get('broll', []):
+            a, z = (round(s.det(b[q]) * F) / F for q in ('dari', 'sampai')); f = os.path.join(s.D, b['file']); bt = b.get('bentuk', 'penuh')
+            if bt not in ('penuh', 'belah'): sys.exit('bentuk b-roll: penuh atau belah')
+            if z - a < .6: sys.exit('b-roll minimal 0,6 detik, kurang dari itu terasa kedip')
+            if bt == 'belah':       # tinggi panel mengikuti wajah, supaya mulut tidak tertutup subtitle. Kalau tidak muat jadi penuh
+                q = [v for v in (s.muka_jadi(k) for k in range(round(a * F), min(s.n0, round(z * F)), 4)) if v]; bt = 'penuh'
+                if q: rambut, mulut = min(v[0] - .22 * (v[2] - v[0]) for v in q), max(v[3] for v in q); panel = int(min(780, s.sub_y - 175 - (mulut - rambut))); geser = panel - rambut + 10; bt = 'belah' if panel >= 460 and 0 <= geser <= panel else 'penuh'
+            n = round((z - a) * F) + 1; ow, oh = (W, H) if bt == 'penuh' else (W, panel)
+            if f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')): g = [cv2.imread(f)]; asli = g[0].shape[1::-1]
+            else:               # setiap gambar b-roll dipakai sekali, jadi tidak ada gambar dobel walau fps-nya beda
+                i = info(f); asli = (i['w'], i['h']); lompat = max(1, round(float(i['fps']) / F)); g = []
+                k, lalu, beda_ = -1, None, []
+                for im in pembaca(f, i, b.get('ambil', 0), (n + 2) * lompat / float(i['fps']) * 1.3 + .3):
+                    kc = cv2.cvtColor(cv2.resize(im, (320, 180), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY); q = beda(kc, lalu) if lalu is not None else None
+                    if q is not None and beda_ and q < .2 * np.median(beda_[-8:]): continue      # stok kadang punya gambar dobel, dibuang
+                    if q is not None: beda_.append(q)
+                    lalu = kc; k += 1
+                    if k % lompat == 0: sk = max(ow / i['w'], oh / i['h']) * 1.1; g.append(cv2.resize(im, None, fx=sk, fy=sk, interpolation=cv2.INTER_AREA) if sk < 1 else im.copy())
+                    if len(g) >= n: break
+                if len(g) < n - 1: sys.exit(f"b-roll {b['file']} kurang panjang: butuh {n} gambar, ada {len(g)}. Pilih \"ambil\" lebih awal atau video lain")
+            s.broll.append(dict(b, a=a, z=z, k0=round(a * F), g=g, bentuk=bt, geser=geser if bt == 'belah' else 0, ow=ow, oh=oh, tajam=min(asli[0] / ow, asli[1] / oh)))
+
+    # --- satu gambar ---
+    def kotak(s, k):
+        k0 = min(k, s.n0 - 1); w, h = s.cw / s.zoom[k], s.ch / s.zoom[k]; x = s.fx[k0] - w / 2; y = (s.i['h'] - s.ch) / 2 + (s.ch - h) * s.fy[k0]; return float(np.clip(x, 0, s.i['w'] - w)), float(y), w, h
+
+    def dasar(s, k, src):
+        jenis, op = s.bentuk(k)[1:]; W0, H0 = s.i['w'], s.i['h']; z = float(s.zoom[k])
+        if jenis == 'penuh': x, y, w, h = s.kotak(k); im = ambil(src, x, y, w, h, W, H); naik = W / w
+        elif jenis == 'dua':
+            cw = min(W0 / 2, H0 * 9 / 8); ch = cw * 8 / 9; im = np.empty((H, W, 3), np.uint8); naik = W / cw
+            for j, p in enumerate(op.get('tengah', [.25, .75])): im[j * 960:(j + 1) * 960] = ambil(src, float(np.clip(p * W0 - cw / 2, 0, W0 - cw)), float(np.clip(op.get('y', .5) * H0 - ch / 2, 0, H0 - ch)), cw, ch, W, 960)
+            cv2.line(im, (0, 960), (W, 960), STABILO[::-1], 8)
+        else:           # utuh: gambar lebar tetap utuh, latarnya buram. Subtitle bawaan tidak terpotong
+            q = s.utuhkan; ax, ay, aw, ah = op.get('area') or [float(np.clip(s.ux[min(k, s.n0 - 1)] - q / 2, 0, W0 - q)), 0, q, H0]; oh = min(1300, round(W * ah / aw)); w, h = aw / z, ah / z; naik = W / w; k9 = max(1, W0 // 108)
+            kecil = cv2.resize(src, (108, 192 if H0 > W0 else round(H0 / k9)), interpolation=cv2.INTER_AREA); hh, ww = kecil.shape[:2]; cw = min(ww, hh * 9 / 16)
+            im = cv2.resize(cv2.GaussianBlur(ambil(kecil, (ww - cw) / 2, (hh - cw * 16 / 9) / 2, cw, cw * 16 / 9, 270, 480), (0, 0), 14), (W, H), interpolation=cv2.INTER_CUBIC); im = (im * .42).astype(np.uint8); y0 = int(op.get('y', s.z['atas'] + (275 if 'hook' in s.C else 60) + oh / 2) - oh / 2)
+            im[y0:y0 + oh] = ambil(src, ax + (aw - w) / 2, ay + (ah - h) * op.get('jangkar', .8), w, h, W, oh)
+            for v in (y0, y0 + oh): im[v - 4:v + 4] = STABILO[::-1]
+        if naik > 1.25: b = cv2.GaussianBlur(im, (0, 0), 1.6); im = cv2.addWeighted(im, 1.35, b, -.35, 0)      # gambar yang diperbesar dipertajam sedikit
+        return im
+
+    def warna(s):
+        if hasattr(s, '_lut'): return s._lut
+        n = s.C.get('warna', 'bersih'); x = np.linspace(0, 1, 256); S = lambda k: x + k * (3 * x ** 2 - 2 * x ** 3 - x)
+        if n == 'asli': s._lut = None; return None
+        if n not in ('bersih', 'hangat', 'sinema'): sys.exit('warna: bersih, hangat, sinema, atau asli')
+        kuat, jenuh, (b, g, r) = {'bersih': (.20, 1.05, (1, 1, 1)), 'hangat': (.26, 1.04, (.94, 1, 1.04)), 'sinema': (.55, .96, (1.03, 1, .99))}[n]
+        lut = np.stack([np.clip(S(kuat) * m, 0, 1) for m in (b, g, r)], 1); lut[:, 0] += .03 * (1 - x) ** 3 if n == 'sinema' else 0; abu = np.float32([.114, .587, .299]); s._lut = ((lut * 255).clip(0, 255).round().astype(np.uint8)[None], np.float32(jenuh * np.eye(3) + (1 - jenuh) * np.tile(abu, (3, 1)))); return s._lut
+
+    def besarkan(s, im, b, t):
+        u, sisa = t - b['a'], b['z'] - t; a = float(np.clip(sisa / .12, 0, 1)); uk = b['uk']; y = b['y']
+        if b.get('angka'): p = float(keluar(u / .9)); teks = b.get('awalan', '') + f"{round(b['ke'] * p):,}".replace(',', '.') + b.get('akhiran', '')
+        else: teks = b['teks']
+        f = huruf(uk); w = int(f.getlength(b['teks']) + uk * .4); h = int(uk * 1.24); kunci = (teks, uk)
+        if kunci not in s.simpan: im2 = coret(w, h, benih=7); ImageDraw.Draw(im2).text((w / 2, h / 2), teks, font=f, fill=HITAM + (255,), anchor='mm'); s.simpan[kunci] = pra(im2)
+        spr = s.simpan[kunci]; g = float(halus(u / .28)); L = max(1, int(np.ceil(w * g))); spr = spr[:, :L]; tempel(im, spr, W / 2 - w / 2 + L / 2, y, a, 1.); return
+
+    def dibelakang(s, im, b, t, topeng, k):     # kata besar di belakang orangnya
+        asli = im.copy(); y = b['y']; u = t - b['a']; a = float(min(halus(u / .25), np.clip((b['z'] - t) / .15, 0, 1))); kunci = ('blk', b['teks'])
+        if kunci not in s.simpan: s.simpan[kunci] = pra(tulis(b['teks'], b['uk'], STABILO, True)[0])
+        tempel(im, s.simpan[kunci], W / 2, y, a, 1 + .05 * float(1 - keluar(u / .5))); q = topeng[..., None]; im[:] = (im * (1 - q) + asli * q + .5).astype(np.uint8)
+
+    simpan = {}
+
+    def gambar(s, k, src, topeng=None):
+        t = k / float(s.fps); im = s.dasar(k, src); lut = s.warna(); warnai = lambda v: cv2.LUT(cv2.transform(v, lut[1]), lut[0]) if lut else v; im = warnai(im)
+        for b in s.besar:
+            if b.get('belakang') and b['a'] <= t < b['z'] and topeng is not None: s.dibelakang(im, b, t, topeng, k)
+        for b in s.broll:
+            if not b['a'] - 1e-6 <= t < b['z'] - 1e-6: continue
+            u, sisa = t - b['a'], b['z'] - t; g = b['g'][min(len(b['g']) - 1, k - b['k0'])]; z = 1.02 + b.get('kuat', .05) * u / max(1, b['z'] - b['a']); h0, w0 = g.shape[:2]; r = b['ow'] / b['oh']; w = min(w0, h0 * r) / z; p = ambil(g, (w0 - w) * b.get('x', .5), (h0 - w / r) * b.get('y', .5), w, w / r, b['ow'], b['oh']); p = warnai(p) if b.get('warnai', True) else p
+            if b['bentuk'] == 'penuh': a = float(min(halus((u + .5 / float(s.fps)) / .18), halus((sisa + .5 / float(s.fps)) / .18))); cv2.addWeighted(p, a, im, 1 - a, 0, dst=im)
+            else:
+                a = float(min(halus((u + .5 / float(s.fps)) / .36), halus((sisa + .5 / float(s.fps)) / .3))); im = cv2.warpAffine(im, np.float32([[1, 0, 0], [0, 1, b['geser'] * a]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); n = b['oh'] * a; q = cv2.warpAffine(p, np.float32([[1, 0, 0], [0, 1, n - b['oh']]]), (W, b['oh']), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); im[:int(n)] = q[:int(n)]
+                cv2.rectangle(im, (0, max(0, int(n) - 5)), (W, int(n) + 4), STABILO[::-1], -1) if n > 6 else None
+        for m, jenis in s.tr:
+            d = k - m; n = max(3, round(float(s.fps) * .1))
+            if abs(d) > n: continue
+            if jenis == 'kilat': a = .8 * (1 - abs(d) / (n + 1)) ** 1.6; im = cv2.addWeighted(im, 1 - a, np.full_like(im, (235, 252, 246)), a, 0)
+            else: q = (1 - abs(d) / (n + 1)) ** 2; L = max(1, int(260 * q)) | 1; M = np.float32([[1, 0, (-1 if d < 0 else 1) * 240 * q], [0, 1, 0]]); im = cv2.blur(cv2.warpAffine(im, M, (W, H), borderMode=cv2.BORDER_REFLECT), (L, 1))
+        ada_besar = False
+        for b in s.besar:
+            if b['a'] <= t < b['z']: ada_besar = True; None if b.get('belakang') else s.besarkan(im, b, t)
+        if not ada_besar:
+            for f in s.frasa:
+                if not f['a'] <= t < f['z']: continue
+                if any(b['z'] <= t and f['a'] >= b['a'] - .3 and f['kata'][-1]['a'] < b['z'] for b in s.besar): continue      # sudah tampil sebagai kata besar
+                turun = 960 - s.sub_y if s.bentuk(k)[1] == 'dua' else 0      # dua orang: subtitle di garis tengah
+                p = float(keluar((t - f['a'] + .02) / .14)); a = float(min(p, np.clip((f['z'] - t) / .06, .0, 1))); sk = .95 + .05 * p; aktif = max((j for j, w in enumerate(f['kata']) if w['a'] - .03 <= t), default=-1)
+                for j, w in enumerate(f['kata']):
+                    x, y = W / 2 + (w['x'] - W / 2) * sk, turun + s.sub_y + (w['y'] - s.sub_y) * sk; g = float(halus((t - w['a'] + .06) / .13)) if j <= aktif else 0.; lepas = 0. if j == aktif or w['penting'] or j > aktif else float(np.clip((t - f['kata'][j + 1]['a'] + .05) / .05, 0, 1)); nyala = a * (1 - lepas)
+                    tempel(im, w['putih'], x, y, a * (1 - g * (1 - lepas)), sk)
+                    if g > 0 and nyala > 0: spr = w['stabilo']; full = spr.shape[1]; L = max(1, int(np.ceil(full * g))); tempel(im, spr[:, :L], x - (full - L) / 2 * sk, y, nyala, sk)
+        if s.hook and k < round(HOOK * float(s.fps)):
+            h1, y1, h2, y2 = s.hook; m = 1 + .07 * float(1 - keluar(t / .3)); tempel(im, h1, W / 2, y1); tempel(im, h2, W / 2, y2, 1., m)
+        elif 'label' in s.pita: tempel(im, s.pita['label'], W / 2, s.z['atas'] + 30, float(np.clip((t - HOOK) / .25, 0, 1)))
+        if 'ajakan' in s.pita and t > s.T - 2.6: tempel(im, s.pita['ajakan'], W / 2, s.z['bawah'] - 40, float(halus((t - s.T + 2.6) / .25)))
+        return im
+
+    # --- gambar mentah, sudah dibersihkan dari gambar kembar ---
+    def mentah(s):
+        kembar = set(s.baca['kembar']); antre = deque(); k = 0; alir = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST); akhir = None
+
+        def antara(a, b):       # gambar di tengah dua gambar, dari arah gerak tiap titik
+            h, w = a.shape[:2]; q = 4; ga, gb = (cv2.cvtColor(cv2.resize(v, (w // q, h // q), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY) for v in (a, b)); f = cv2.resize(alir.calc(ga, gb, None), (w, h)) * q; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+            return cv2.addWeighted(cv2.remap(a, xx - f[..., 0] / 2, yy - f[..., 1] / 2, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), .5, cv2.remap(b, xx + f[..., 0] / 2, yy + f[..., 1] / 2, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), .5, 0)
+        sumber = pembaca(s.S, s.i, s.m0, (s.n0 + .5) / float(s.fps)); dep = next(sumber); lalu = dep
+        if s.buka:              # tahan gambar mata terbuka di awal
+            for _ in range(s.buka): dep = next(sumber)
+            for _ in range(s.buka): yield dep; k += 1
+        while dep is not None:
+            nanti = next(sumber, None); im = dep
+            if k in kembar and nanti is not None and k + 1 not in kembar and k + 1 not in s.baca['ganti'] and k not in s.baca['ganti']: im = antara(lalu, nanti)
+            yield im; lalu, dep, akhir = dep, nanti, im; k += 1
+        for _ in range(max(0, s.N - k)): yield akhir
+
+
+def suara(r, tujuan):         # suara asli tidak diubah, hanya dikeraskan atau dipelankan sampai -14 LUFS
+    ff = lambda *a: subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-y', *a], capture_output=True, text=True, check=True).stderr
+    if not r.i['suara']: ff('-f', 'lavfi', '-i', f'anullsrc=r={R}:cl=stereo', '-t', f'{r.T:.5f}', tujuan); return 0.
+    mentah = tujuan + '.0.wav'; ff('-ss', f'{r.m0:.4f}', '-i', r.S, '-vn', '-ac', '2', '-ar', str(R), '-af', f'apad,atrim=0:{r.T:.5f},afade=t=out:st={max(0, r.T - .03):.4f}:d=0.03', '-c:a', 'pcm_f32le', mentah)
+    if r.C.get('efek_suara'):       # angin pelan di transisi dan b-roll, hanya kalau diminta
+        x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', mentah, '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy(); g = np.random.default_rng(5); n = int(.42 * R); u = np.linspace(0, 1, n); f = np.fft.rfftfreq(n, 1 / R)
+        e = sum(np.fft.irfft(np.fft.rfft(g.standard_normal(n)) * np.exp(-((np.log2(np.maximum(f, 1) / c)) ** 2) * 2.2), n) * np.exp(-((u - p) / .2) ** 2) for c, p in ((500, .32), (1400, .45), (3200, .58))); e /= np.abs(e).max(); kuat = .16 * np.percentile(np.abs(x), 99)
+        for t in [m / float(r.fps) for m, _ in r.tr] + [b['a'] for b in r.broll]: p = max(0, int((t - .19) * R)); q = min(n, len(x) - p); x[p:p + q] += (e[:q] * kuat)[:, None].astype(np.float32)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(R), '-ac', '2', '-i', '-', '-c:a', 'pcm_f32le', mentah], input=x.tobytes(), check=True)
+    s = ff('-i', mentah, '-af', 'ebur128=peak=true', '-f', 'null', '-'); s = s[s.rindex('Summary'):]; I, P = float(re.search(r'I:\s+(-?[\d.]+|-inf)', s)[1]), float(re.search(r'Peak:\s+(-?[\d.]+|-inf)', s)[1])
+    g = 0 if I < -60 else float(np.clip(-14 - I, -20, 24)); lim = [f'aresample=192000,alimiter=limit={10 ** (-1.6 / 20):.4f}:attack=2:release=60:level=0,aresample={R}'] if P + g > -1.5 else []
+    ff('-i', mentah, '-af', ','.join([f'volume={g:.2f}dB', *lim]), '-c:a', 'pcm_f32le', tujuan); os.remove(mentah); return g
+
+
+class Topeng:
+    def __init__(s):
+        import mediapipe as mp
+        from mediapipe.tasks import python as t
+        from mediapipe.tasks.python import vision as v
+        s.mp = mp; s.d = v.ImageSegmenter.create_from_options(v.ImageSegmenterOptions(base_options=t.BaseOptions(model_asset_path=f'{ALAT}/segmen.tflite'), output_confidence_masks=True)); s.lalu = None
+
+    def tutup(s): s.d.close()
+
+    def __call__(s, im):
+        k = cv2.resize(im, (540, 960), interpolation=cv2.INTER_AREA); m = np.squeeze(s.d.segment(s.mp.Image(image_format=s.mp.ImageFormat.SRGB, data=cv2.cvtColor(k, cv2.COLOR_BGR2RGB))).confidence_masks[0].numpy_view()).astype(np.float32)
+        m = m if s.lalu is None else .65 * m + .35 * s.lalu; s.lalu = m; m = cv2.resize(cv2.GaussianBlur(m, (0, 0), 1.5), (W, H), interpolation=cv2.INTER_LINEAR); return np.clip((m - .35) / .4, 0, 1)
+
+
+def jalan():
+    if len(sys.argv) < 4 or sys.argv[2] not in ('uji', 'jadi') or (sys.argv[2] == 'jadi' and len(sys.argv) < 5): sys.exit(__doc__)
+    r = Rakit(sys.argv[1], sys.argv[3]); F = float(r.fps); nama = os.path.splitext(os.path.basename(sys.argv[1]))[0]; K = os.path.join(tempfile.gettempdir(), 'stabilo-' + nama); os.makedirs(K, exist_ok=True); blk = [b for b in r.besar if b.get('belakang')]; topeng = Topeng() if blk else None
+    perlu = lambda k: any(b['a'] - .2 <= k / F < b['z'] for b in blk)
+    if sys.argv[2] == 'uji':
+        saat = {0, .3, 1., 1.95, 2.05, r.T - .1} | {x for a in r.potong for x in (a / F, a / F + .5)} | {f['a'] + (f['z'] - f['a']) * .6 for f in r.frasa} | {x for b in r.broll + r.besar for x in (b['a'] + .1, (b['a'] + b['z']) / 2, b['z'] - .1)} | {m / F for m, _ in r.tr}
+        lihat = sorted({min(r.N - 1, max(0, round(x * F))) for x in saat}); kol = 8; w, h = 270, 480; L = np.zeros((-(-len(lihat) // kol) * h, kol * w, 3), np.uint8)
+        for k, src in enumerate(r.mentah()):
+            m = topeng(r.dasar(k, src)) if topeng and perlu(k) else None
+            if k not in lihat: continue
+            v = cv2.resize(r.gambar(k, src, m), (w, h), interpolation=cv2.INTER_AREA); cv2.putText(v, f'{k / F:.2f}', (6, 24), 0, .7, (0, 0, 0), 5, cv2.LINE_AA); cv2.putText(v, f'{k / F:.2f}', (6, 24), 0, .7, (0, 230, 255), 2, cv2.LINE_AA); j = lihat.index(k); L[j // kol * h:(j // kol + 1) * h, j % kol * w:(j % kol + 1) * w] = v
+        cv2.imwrite(f'{K}/uji.png', L); topeng and topeng.tutup(); print(f'Panjang {r.T:.2f} detik, {len(lihat)} gambar. Lihat: {K}/uji.png'); return
+    naik = suara(r, f'{K}/suara.wav'); hasil = sys.argv[4]
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(r.fps), '-i', '-', '-i', f'{K}/suara.wav', '-map', '0:v', '-map', '1:a', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-maxrate', '24M', '-bufsize', '48M', '-profile:v', 'high',
+        '-g', str(round(F * 2)), '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-ar', str(R), '-movflags', '+faststart', f'{K}/jadi.mp4'], stdin=subprocess.PIPE)
+    sampul = None; cocok = [k for k, f in r.muka.items() if .5 * F <= k < (HOOK - .1) * F and f['pejam'] <= r.pejam - .06]; ks = min(cocok, key=lambda k: r.muka[k]['pejam']) if cocok else min(r.N - 1, round(1.2 * F))
+    cv2.setNumThreads(1)
+    with ThreadPoolExecutor(os.cpu_count() or 2) as ex:
+        antre = deque(); n = 0
+
+        def ambil_satu():
+            nonlocal sampul, n
+            im = antre.popleft().result(); p.stdin.write(im.tobytes()); sampul = im.copy() if n == ks else sampul; n += 1
+        for k, src in enumerate(r.mentah()):
+            if k >= r.N: break
+            m = topeng(r.dasar(k, src)) if topeng and perlu(k) else None; antre.append(ex.submit(r.gambar, k, src, m))
+            if len(antre) >= 10: ambil_satu()
+        while antre: ambil_satu()
+    topeng and topeng.tutup(); p.stdin.close()
+    if p.wait() or n != r.N: sys.exit(f'Gagal menulis video ({n} dari {r.N} gambar)')
+    os.replace(f'{K}/jadi.mp4', hasil) if os.stat(K).st_dev == os.stat(os.path.dirname(os.path.abspath(hasil))).st_dev else subprocess.run(['mv', f'{K}/jadi.mp4', hasil], check=True)
+    if sampul is not None: cv2.imwrite(os.path.splitext(hasil)[0] + '-sampul.jpg', sampul, [cv2.IMWRITE_JPEG_QUALITY, 93])
+    print(f'Jadi: {hasil} ({r.T:.2f} detik, {F:.2f} gambar per detik, suara {naik:+.1f} dB). Sekarang jalankan periksa.py')
+
+
+if __name__ == '__main__': jalan()

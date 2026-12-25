@@ -1,0 +1,44 @@
+{
+  "platform": "shorts",
+  "sumber": "mentah.mp4",
+  "hook": [
+    "PEMULA WAJIB",
+    "TAHU INI!"
+  ],
+  "kata": "kata.json",
+  "ganti_kata": {
+    "klipo": "Clippo"
+  },
+  "penting": [
+    "konsisten"
+  ],
+  "broll": [
+    {
+      "dari": 3.2,
+      "sampai": 4.6,
+      "file": "6183192.mp4",
+      "bentuk": "belah"
+    },
+    {
+      "dari": 9.0,
+      "sampai": 10.4,
+      "file": "4496268.mp4",
+      "bentuk": "penuh"
+    }
+  ],
+  "angka": [
+    {
+      "dari": 6.0,
+      "sampai": 7.4,
+      "ke": 1000000,
+      "awalan": "Rp"
+    }
+  ],
+  "transisi": [
+    {
+      "saat": 8.2,
+      "jenis": "kilat"
+    }
+  ],
+  "warna": "bersih"
+}
