@@ -45,6 +45,18 @@ class Wajah:
         s.mp = mp; s.d = v.FaceLandmarker.create_from_options(v.FaceLandmarkerOptions(base_options=t.BaseOptions(model_asset_path=f'{ALAT}/face_landmarker.task'), output_face_blendshapes=True, num_faces=banyak, min_face_detection_confidence=.4))
 
     def __call__(s, bgr):
+        """Wajah yang kecil atau menyamping sering tidak terbaca di gambar utuh, jadi dicari lagi per potongan."""
+        out = s.cari(bgr)
+        if out: return out
+        h, w = bgr.shape[:2]; q = int(min(h, w) * .75); titik = lambda n: sorted({round(v) for v in np.linspace(0, n - q, int(np.ceil((n - q) / (q * .5))) + 1)}) if n > q else [0]
+        for y in titik(h):
+            for x in titik(w):
+                for f in s.cari(bgr[y:y + q, x:x + q].copy()):
+                    for k, a, n in (('x', x, w), ('w', 0, w), ('y', y, h), ('h', 0, h), ('atas', y, h), ('bawah', y, h), ('mata', y, h), ('mulut', y, h)): f[k] = (f[k] * q + a) / n
+                    if not any(abs(f['x'] - o['x']) < .6 * o['w'] and abs(f['y'] - o['y']) < .6 * o['h'] for o in out): out.append(f)
+        return out
+
+    def cari(s, bgr):
         r = s.d.detect(s.mp.Image(image_format=s.mp.ImageFormat.SRGB, data=cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB))); out = []
         for p, b in zip(r.face_landmarks, r.face_blendshapes):
             n = {c.category_name: c.score for c in b}; x = [q.x for q in p]; y = [q.y for q in p]
@@ -60,7 +72,7 @@ def beda(a, b): return float(cv2.absdiff(a, b).mean())
 
 def periksa_mentah(f, mulai=0, lama=None):
     """Hasilnya disimpan, jadi membaca video yang sama dua kali tidak lama."""
-    simpan = os.path.join(ALAT, 'baca'); os.makedirs(simpan, exist_ok=True); st = os.stat(f); nama = os.path.join(simpan, f'{os.path.basename(f)}-{st.st_size}-{int(st.st_mtime)}-{mulai:.3f}-{lama or 0:.3f}.json')
+    simpan = os.path.join(ALAT, 'baca'); os.makedirs(simpan, exist_ok=True); st = os.stat(f); nama = os.path.join(simpan, f'2-{os.path.basename(f)}-{st.st_size}-{int(st.st_mtime)}-{mulai:.3f}-{lama or 0:.3f}.json')
     if os.path.exists(nama): return json.load(open(nama))
     i = info(f); cari = Wajah(); kecil = min(960, i['w'] // 2 * 2); d, wajah, lalu, warna0 = [], {}, None, None; ganti = [0]
     for k, im in enumerate(pembaca(f, i, mulai, lama, kecil)):

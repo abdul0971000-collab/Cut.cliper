@@ -66,6 +66,13 @@ Semua waktu memakai detik **video mentah**.
 - `utuh`: kotak di tengah dengan latar buram. Untuk video yang sudah ada subtitlenya, atau wajah yang terlalu dekat. Tambah `{"area": [x, y, lebar, tinggi]}` kalau subtitle bawaannya terpotong. Pakai area sesempit mungkin supaya gambarnya besar.
 - `dua`: dua orang, atas dan bawah. `{"tengah": [0.25, 0.75], "y": 0.4}` = letak wajahnya. Baru boleh setelah detik 2.
 
+### Video lebar yang subtitlenya sudah menempel
+
+1. Ukur dulu kata bawaan yang paling lebar. `area` harus memuatnya, dan kotak setinggi mungkin: lebar area 900 sampai 1100 titik, `"y": 848`, supaya tidak banyak ruang hitam.
+2. Kata bawaan yang terlalu lebar ditutup b-roll `penuh`, lalu katanya ditulis lagi dengan `besar` atau `angka`, supaya tidak ada subtitle yang hilang.
+3. B-roll masuk **sebelum** kata bawaan itu muncul dan keluar **setelah** hilang. `besar` selesai 0,2 detik sebelum b-roll habis. Kalau tidak, dua tulisan bertumpuk.
+4. Ganti `area` hanya tepat di pergantian gambar mentahnya.
+
 ## B-roll
 
 1. Cari dengan WebSearch, `allowed_domains: ["pexels.com"]`, kata kunci bahasa Inggris yang **menggambarkan bendanya**, contoh `pexels video counting money close up`.

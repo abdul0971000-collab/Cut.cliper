@@ -6,14 +6,14 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 
 | Gaya Stabilo di | Status |
 |---|---|
-| TikTok | Belum dilihat. Kirim satu contoh dulu |
+| TikTok | Contoh pertama dikirim 25 Desember 2026, menunggu jawaban |
 | YouTube Shorts | Belum dilihat. Kirim satu contoh dulu |
 | Instagram | Belum dilihat. Kirim satu contoh dulu |
 
 ## Permintaan pemilik yang tetap berlaku
 
 - Hook hilang tepat 2 detik. Tidak ada judul yang mengulang subtitle.
-- Mata terbuka sejak detik 0.
+- Mata terbuka sejak detik 0. Menunduk atau melihat ke bawah juga dianggap merem: geser `mulai` ke awal kalimat berikutnya yang matanya terbuka.
 - Subtitle bawaan video jangan dihapus, cukup dirapikan.
 - Suara orangnya jangan diubah.
 - Klip sudah dipotong, tinggal diedit.

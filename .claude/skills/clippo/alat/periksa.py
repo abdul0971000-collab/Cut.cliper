@@ -37,8 +37,10 @@ for b in r.broll: cek(f"B-roll tajam {b['dari']}", b['tajam'] >= (.55 if b['bent
 pts = np.array([float(x) for x in subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'packet=pts_time', '-of', 'csv=p=0', V], capture_output=True, text=True, check=True).stdout.replace(',', ' ').split()]); jarak = np.diff(np.sort(pts))
 cek('Jarak gambar rata', len(jarak) and np.ptp(jarak) < .002 and abs(1 / jarak.mean() - F) < .05, f'{1 / jarak.mean():.2f} gambar per detik', 'buat ulang dengan rakit.py')
 dobel = []
-for k in range(1, n):
-    s = np.concatenate([d[max(1, k - 5):k], d[k + 1:k + 6]]); m = np.median(s) if len(s) else 0
+efek = {k for m, _ in r.tr for k in range(m - 4, m + 6)} | {k for b in r.broll for t in (b['a'], b['z']) for k in range(round((t - .36) * F), round((t + .36) * F) + 1) if t == b['a'] and k / F >= t or t == b['z'] and k / F <= t + 1 / F} | set(r.potong)
+tenang = [k for k in range(1, n) if k not in efek]      # patokan gerak tidak boleh diambil dari kilat atau pudar, nanti gambar biasa disangka dobel
+for k in tenang:
+    s = np.array([d[q] for q in [q for q in tenang if q < k][-5:] + [q for q in tenang if q > k][:5] if abs(q - k) <= F]); m = np.median(s) if len(s) else 0
     if m > .30 and d[k] < .14 * m: dobel.append(k)
 beku, mulai = [], None
 for k in range(1, n + 1):
@@ -47,7 +49,7 @@ for k in range(1, n + 1):
     if not diam and mulai is not None:
         if (k - mulai) / F > .25: beku.append((mulai, k))
         mulai = None
-cek('Tidak ada gambar dobel', not dobel, f"{len(dobel)} gambar" + (f" di detik {', '.join(det(k) for k in dobel[:6])}" if dobel else ''), 'tutup bagian itu dengan b-roll, atau minta mentah yang tidak patah')
+cek('Tidak ada gambar dobel', not dobel, f"{len(dobel)} gambar" + (f" di detik {', '.join(det(k) for k in dobel[:12])}" if dobel else ''), 'tutup bagian itu dengan b-roll, atau minta mentah yang tidak patah')
 cek('Tidak membeku', not beku, ', '.join(f'{det(a)}-{det(b)}' for a, b in beku) or 'lancar', 'tutup dengan b-roll atau minta mentah yang utuh')
 p = np.stack([np.array([r.kotak(k)[0], r.kotak(k)[2]]) for k in range(r.N)]); gerak = np.abs(np.diff(p[:, 0] / p[:, 1] * W, n=2, axis=0)); z2 = np.abs(np.diff(r.zoom * W / 2, n=2)); potong = {q for c in r.potong for q in range(c - 3, c + 3)}
 kasar = [k for k in range(len(z2)) if k not in potong and max(gerak[k], z2[k]) > 9 * 30 / F]; cek('Zoom dan geser halus', not kasar, f'sentakan terbesar {max([max(gerak[k], z2[k]) for k in range(len(z2)) if k not in potong] or [0]):.1f} titik', f"kasar di detik {', '.join(det(k) for k in kasar[:5])}. Perpanjang lamanya zoom")
@@ -59,7 +61,8 @@ def besar(fs): return max(fs, key=lambda f: f['w'] * f['h']) if fs else None
 def tertutup(k): return any(b['a'] - .05 <= k / F <= b['z'] + .05 for b in r.broll)
 W1 = {k: besar(v) for k, v in wajah.items() if v}; batas = batas_pejam(W1); awal = [k for k in range(min(n, round(.35 * F))) if k in wajah]
 if W1:
-    pejam = [k for k in awal if k in W1 and W1[k]['pejam'] > batas]; cek('Mata terbuka di detik 0', 0 in W1 and not pejam, 'terbuka' if 0 in W1 and not pejam else 'wajah tidak terlihat' if 0 not in W1 else f"merem di detik {', '.join(det(k) for k in pejam[:4])}", 'geser "mulai" ke saat matanya terbuka')
+    biasa = float(np.percentile([f['pejam'] for f in (r.muka or W1).values()], 10)); batas0 = min(batas, max(.25, biasa + .08))      # detik 0 lebih ketat: mata menunduk pun kelihatan merem
+    pejam = [k for k in awal if k in W1 and W1[k]['pejam'] > batas0]; cek('Mata terbuka di detik 0', 0 in W1 and not pejam, 'terbuka' if 0 in W1 and not pejam else 'wajah tidak terlihat' if 0 not in W1 else f"merem atau menunduk di detik {', '.join(det(k) for k in pejam[:4])}", 'geser "mulai" ke saat matanya terbuka')
     a = [c for c in r.potong[1:] if not tertutup(c) and c in W1 and all(q in W1 and W1[q]['pejam'] > batas for q in (c, c + 1, c + 2))]; cek('Mata terbuka di awal tiap adegan', not a, f"{len(r.potong)} adegan" if not a else ', '.join(det(k) for k in a), 'tutup pergantiannya dengan b-roll atau kilat')
     ks = sorted(W1); lama, m0 = [], None
     for k in ks + [10 ** 9]:
