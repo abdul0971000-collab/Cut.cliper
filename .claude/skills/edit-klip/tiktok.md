@@ -26,6 +26,8 @@ Contoh lengkap: `contoh/leo-1-juta-per-jam.json`. Semua waktu memakai detik vide
 | `tambal` | tutup teks rusak: `dari`, `sampai`, `area`, dan `ambil` (detik saat area itu bersih) |
 | `tulis` | tulis ulang kata: `dari`, `sampai`, `teks`, `x`, `y` (garis bawah huruf), `ukuran` |
 
+Sesudah memakai `tambal`, perbesar gambarnya di awal, tengah, dan akhir. `ambil` harus dari saat teks benar-benar belum muncul, kalau tidak tersisa bayangan huruf. Jangan menambal bagian yang orangnya bergerak: mulai adegan sesudah teks itu.
+
 ```bash
 PYTHON skrip/mendatar.py ISIAN.json uji  FOLDER_VIDEO
 PYTHON skrip/mendatar.py ISIAN.json jadi FOLDER_VIDEO HASIL.mp4
