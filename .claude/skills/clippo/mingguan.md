@@ -4,7 +4,7 @@ Tujuannya satu: minggu depan lebih ramai dari minggu ini. **Riset saja, tidak me
 
 ## 1. Lihat konten pemilik
 
-Bahannya foto layar daftar video beserta jumlah viewnya: satu dari TikTok, satu dari Instagram, satu dari YouTube. Kalau belum dikirim, kerjakan langkah 3 dulu dan minta fotonya satu kali di akhir laporan. Jangan mengarang angka.
+TikTok yang tersambung dibaca dari Metricool, caranya di `harian.md` langkah 1. Sisanya dari foto layar daftar video beserta jumlah viewnya: satu dari TikTok, satu dari Instagram, satu dari YouTube. Kalau belum dikirim, kerjakan langkah 3 dulu dan minta fotonya satu kali di akhir laporan. Jangan mengarang angka.
 
 Per aplikasi, urutkan dari view terbanyak. Bandingkan video yang umurnya mirip; yang belum 2 hari jangan dinilai.
 

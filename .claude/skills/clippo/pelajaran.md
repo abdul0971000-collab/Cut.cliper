@@ -28,7 +28,11 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 
 ## Hari ke hari
 
-Belum ada. Cek harian pertama mengisi bagian ini.
+**25 Desember 2026, cek pertama (45 video, 30 hari).**
+
+- Fakta: hampir semua video berhenti di kisaran yang sama. Dua yang paling menonjol: asal-usul nama seorang musisi yang tidak banyak orang tahu, dan daftar "5 hal" untuk pemula. Yang paling sepi isinya nasihat umum atau pernyataan seputar dunia clipping. Panjang video dan jam unggah belum menunjukkan beda yang jelas.
+- Dugaan: orang di luar dunia clipper tidak merasa perlu menonton. Datanya dari caption, hook di dalam videonya belum dilihat satu per satu.
+- **Yang diubah untuk video berikutnya, satu saja:** hook dan kalimat pertama diambil dari **kejadian atau fakta tidak disangka tentang orangnya** (pola 4 di `gaya.md` dicoba lebih dulu, kalau memang ada di klip), bukan dari nasihat atau istilah clipping. Nilai setelah 3 sampai 5 video.
 
 ## Minggu ke minggu
 
