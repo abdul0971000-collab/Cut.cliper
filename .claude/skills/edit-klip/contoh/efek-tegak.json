@@ -3,19 +3,29 @@
   "ukuran": "1080x1920",
   "warna": "hangat",
   "pinggir": 0.8,
+  "hook": ["HINDIA SPILL", "PROYEK BARUNYA!"],
   "adegan": [
-    [23.4583, 27.45, [300, 0, 405, 720], "mundur"],
-    [27.45, 30.25, [300, 0, 405, 720], {"gerak": "hentak", "saat": 28.4}],
-    [30.25, 34.5, [300, 0, 405, 720], "maju"]
+    [23.5417, 27.45, [300, 0, 405, 720], "mundur"],
+    [27.45, 30.25, [300, 0, 405, 720], {"gerak": "hentak", "saat": 27.9}],
+    [30.25, 35.7, [300, 0, 405, 720], "maju"]
   ],
-  "akhir": 34.45,
+  "akhir": 35.58,
   "ruang": [38.1, 38.5],
   "kata": [
-    {"dari": 24.7, "sampai": 26.0, "besar": "REKAM", "masuk": "acak", "merah": true, "atas": [[24.7, "KITA"]], "bawah": [[25.2, "ULANG"]]},
-    {"dari": 26.0, "sampai": 26.9, "besar": "ALBUM", "masuk": "robek"},
-    {"dari": 27.6, "sampai": 28.9, "besar": "DIBAWAIN LAGI"}
+    {"dari": 24.72, "sampai": 26.25, "besar": "REKAM ULANG", "masuk": "acak", "atas": [[24.72, "KITA"]]},
+    {"dari": 26.3, "sampai": 27.45, "besar": "ALBUM", "masuk": "robek", "bawah": [[26.7, "PERTAMANYA"]]},
+    {"dari": 27.7, "sampai": 28.85, "besar": "DIBAWAIN LAGI"},
+    {"dari": 30.6, "sampai": 32.2, "besar": "BARENGAN", "atas": [[30.6, "BIAR"]]},
+    {"dari": 32.35, "sampai": 33.85, "besar": "RILIS FILMNYA", "merah": true, "y": 0.71, "atas": [[32.35, "SAMA"]]}
   ],
-  "poster": [{"dari": 28.9, "sampai": 30.25, "judul": "ALBUM", "kecil": "PERTAMA HINDIA", "angka": "1"}],
+  "sisip": [
+    {"dari": 25.56, "sampai": 26.27, "ambil": 12.0, "area": [470, 0, 405, 720], "kuat": 0.06},
+    {"dari": 26.27, "sampai": 27.45, "video": "piringan.mp4", "kuat": 0.08},
+    {"dari": 32.3, "sampai": 33.9, "video": "bioskop.mp4", "kuat": 0.06}
+  ],
+  "poster": [
+    {"dari": 28.9, "sampai": 30.25, "judul": "ALBUM", "kecil": "PERTAMA HINDIA", "angka": "1"}
+  ],
   "kilat": [30.25],
-  "kutipan": {"dari": 30.6, "sampai": 34.5, "selesai_ucap": 33.6, "teks": "Biar barengan sama rilis filmnya"}
+  "kutipan": {"dari": 33.95, "sampai": 35.7, "selesai_ucap": 35.3, "teks": "Tayangnya tahun depan."}
 }

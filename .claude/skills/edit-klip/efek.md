@@ -14,7 +14,7 @@ Kemampuan tambahan milik kita sendiri untuk TikTok, Instagram, dan Shorts. Alatn
 | Kata inti kalimat | Satu kata besar, kata lain kecil di atas atau bawahnya | `kata` |
 | Pindah topik | Kilat oranye | `kilat` |
 | Istilah atau angka penting | Poster putih dengan lingkaran merah | `poster` |
-| Benda atau tempat yang disebut | Gambar sisipan | `sisip` |
+| Benda atau tempat yang disebut | B-roll: potongan video atau gambar, 0.7 sampai 2 detik | `sisip` |
 | Kalimat penutup | Layar buram, kutipan diketik | `kutipan` |
 
 Pilih 2 sampai 4 efek untuk satu klip. Kilat paling banyak satu kali, poster satu kali, kata besar sekitar satu per kalimat.
@@ -24,7 +24,7 @@ Pilih 2 sampai 4 efek untuk satu klip. Kilat paling banyak satu kali, poster sat
 - **Belum ada subtitle:** semua efek boleh.
 - **Sudah ada subtitle** (misalnya Leo): hanya zoom, `warna`, `pinggir`, `kilat`, dan `hook`. Jangan pakai `kata` atau `kutipan` karena menumpuk dengan subtitlenya. Isi `jaga` dengan kotak subtitle itu supaya zoom tidak memotongnya, dan `pinggir` paling besar 0.35.
 - **Campaign:** kalau campaign melarang ubah warna atau tambah gambar, aturan campaign yang menang.
-- **Gambar sisipan:** buat sendiri atau pakai kiriman pemilik. Jangan mengambil dari video orang lain.
+- **B-roll:** ambil dari bagian lain video campaign itu sendiri (suasana studio, orang yang sedang mendengarkan), buat dengan `skrip/broll.py`, atau pakai kiriman pemilik. Jangan mengambil dari video orang lain. Wajah pembicara tetap yang utama: detik 0 selalu wajah, dan b-roll paling banyak sekitar sepertiga video. Jangan memakai reaksi host dari momen lain seolah-olah menanggapi kalimat ini.
 - **Musik:** tidak ditambahkan.
 
 ## Isian
@@ -41,10 +41,19 @@ Contoh lengkap: `contoh/efek-tegak.json`. Semua waktu memakai detik video mentah
 | `hook`, `hook_y` | dua baris, hilang tepat 2 detik. Tegak: `hook_y` menurunkan teks (Reels 100). Mendatar: tinggi tengah kotak, biasanya 418 |
 | `kata` | `dari`, `sampai`, `besar`, `atas` dan `bawah` `[[detik, "KATA"]]`, `masuk` (`naik`, `acak`, `robek`, `kedip`), `merah`, `y` (letak, 0 atas sampai 1 bawah) |
 | `poster` | `dari`, `sampai`, `judul`, `kecil`, dan `angka` atau `gambar` (PNG tanpa latar) |
-| `sisip` | `dari`, `sampai`, `gambar` |
+| `sisip` | `dari`, `sampai`, lalu salah satu: `gambar`; `video` dengan `ambil` (detik mulai); atau hanya `ambil` untuk mengambil dari video mentah yang sama. Boleh ditambah `area` `[x, y, lebar, tinggi]` dan `kuat` (zoom pelan, misalnya 0.06). Suara b-roll tidak pernah dipakai |
 | `kilat` | daftar detik, taruh tepat di pergantian adegan |
 | `kutipan` | `dari`, `sampai`, `teks`, `selesai_ucap` |
 | `efek_suara` | `true` menambah suara angin, dentum, dan ketikan. **Kosongkan**, kecuali pemilik minta: ia pernah bilang suaranya jangan diubah |
+
+B-roll buatan sendiri, dibuat sebelum `efek.py` dan disimpan di FOLDER video:
+
+```bash
+PYTHON skrip/broll.py piringan FOLDER/piringan.mp4 1.4 1080x1920   # album, lagu, musik
+PYTHON skrip/broll.py bioskop  FOLDER/bioskop.mp4  1.8 1080x1920   # film, rilis, tayang
+```
+
+Untuk topik lain, tambahkan gambar baru di `broll.py` dengan cara yang sama. Hindari kata merah di atas gambar yang merah.
 
 Untuk Reels, `y` kata besar paling rendah 0.6 supaya tidak tertutup tombol. Kata besar tidak boleh menutupi mulut atau mata: lihat lembar gambar, lalu geser `y`.
 

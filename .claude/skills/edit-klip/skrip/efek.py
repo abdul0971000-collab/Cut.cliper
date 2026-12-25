@@ -5,7 +5,7 @@
 
 Butuh ffmpeg, numpy, Pillow. Semua waktu memakai detik video mentah. Arti isian ada di efek.md.
 """
-import json, os, random, shutil, subprocess, sys, tempfile
+import glob, json, os, random, shutil, subprocess, sys, tempfile
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
@@ -144,7 +144,22 @@ def tulis_kata(im, t):
 r2 = np.hypot((xx - W / 2) / W, (yy - H / 2) / H); KERTAS = Image.fromarray((250 - 95 * np.clip((r2 - .28) / .42, 0, 1) ** 1.3).astype(np.uint8)).convert('RGB')
 muat = lambda n: Image.open(os.path.join(D, n))
 POSTER = [(*rentang(r), r, muat(r['gambar']).convert('LA').convert('RGBA') if 'gambar' in r else None) for r in C.get('poster', [])]
-SISIP = [(*rentang(r), r, muat(r['gambar']).convert('RGB')) for r in C.get('sisip', [])]
+
+
+def bahan(u, r, a, b):      # b-roll: gambar diam, atau potongan video tanpa suaranya
+    if 'gambar' in r: im = muat(r['gambar']).convert('RGB'); return lambda t: im
+    n = round((b - a) * FPS) + 1; x, y, w, h = r.get('area', (0, 0, 0, 0)); potong = f',crop={w}:{h}:{x}:{y}' if w else ''
+    for lama in glob.glob(f'{K}/s{u}-*.jpg'): os.remove(lama)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(r.get('ambil', 0)), '-i', os.path.join(D, r.get('video', C['sumber'])), '-an', '-vf', f'fps={FPS}{potong}', '-frames:v', str(n), '-q:v', '2', f'{K}/s{u}-%04d.jpg'], check=True)
+    ada = len(glob.glob(f'{K}/s{u}-*.jpg'))
+    if ada < n - 2: sys.exit(f"Video sisipan di detik {r['dari']} terlalu pendek: butuh {n / FPS:.1f} detik, ada {ada / FPS:.1f}")
+    warnai = LUT if r.get('warnai', 'video' not in r) else None     # potongan dari video yang sama ikut diwarnai
+    def ambil_gambar(t):
+        im = Image.open(f'{K}/s{u}-{min(ada, max(0, round((t - a) * FPS)) + 1):04d}.jpg').convert('RGB'); return im.point(warnai) if warnai else im
+    return ambil_gambar
+
+
+SISIP = [(*w, r, bahan(u, r, *w)) for u, r in enumerate(C.get('sisip', [])) for w in [rentang(r)]]
 KILAT = [round(peta(x) * FPS) for x in C.get('kilat', [])]
 
 
@@ -203,7 +218,7 @@ def gambar(k, b):
         if a <= t + 1e-6 < z: im = poster(t, a, r, foto); break
     else:
         for a, z, r, g in SISIP:
-            if a <= t + 1e-6 < z: im = sisipan(t, a, r, g); break
+            if a <= t + 1e-6 < z: im = sisipan(t, a, r, g(t)); break
         else:
             im = Image.frombuffer('RGB', (W0, H0), b, 'raw', 'RGB', 0, 1).resize((W, H), Image.LANCZOS, box=zoom(t))
             if kuat or 'terang' in C: im = im.point(LUT)
