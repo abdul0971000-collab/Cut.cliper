@@ -23,7 +23,7 @@ Pakai pola yang terbukti ramai di Indonesia. Coba dari atas, ambil yang **pertam
 |---|---|---|---|
 | 1 | Curhatan orang saat kena kejadian tidak enak | "Curhatan host podcast ketika dapet tamu yang gak asik" (sekitar 1,55 juta view) | `CURHATAN [SIAPA]` / `PAS [KEJADIAN]` |
 | 2 | Pertanyaan yang ada di hati banyak orang | "Apakah kita sedang berjalan ke arah yang sama?" (1,45 juta view, 28 ribu kali dibagikan) | `SEBENERNYA KITA` / `[PERTANYAANNYA]?` |
-| 3 | Kenapa di Indonesia begini | "Kenapa di Indonesia gaada drag circuit?" (970 ribu view) | `KENAPA DI INDONESIA` / `[KEANEHANNYA]?` |
+| 3 | Kenapa di Indonesia begini. **Jangan dipakai** kalau klipnya membandingkan negara | "Kenapa di Indonesia gaada drag circuit?" (970 ribu view) | `KENAPA DI INDONESIA` / `[KEANEHANNYA]?` |
 | 4 | Nama orang dan sifat yang tidak disangka | "Praz Teguh ternyata orangnya posesif banget?" (237 ribu view, akun 4.900 pengikut) | `[NAMA] TERNYATA` / `[SIFATNYA]?` |
 | 5 | Malah kebalikannya | "Malah nge-dark jokes sendiri" (164 ribu view dalam sehari) | `BUKANNYA [WAJARNYA],` / `MALAH [KEJADIANNYA]` |
 

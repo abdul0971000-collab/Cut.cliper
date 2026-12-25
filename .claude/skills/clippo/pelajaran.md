@@ -14,7 +14,8 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 
 - Tidak ada garis hijau di tepi gambar.
 - Begitu kata terakhir selesai diucapkan, langsung tutup hitam.
-- Dekat akhir, tunjukkan perbandingan singkat supaya bedanya kelihatan.
+- **Jangan membandingkan negara, bangsa, atau kelompok orang** di hook, kartu, caption, maupun kalimat penutup. Pemilik takut akunnya diblokir. Kalau ucapannya sendiri membandingkan, bagian itu dibuang dan pemilik diberi tahu.
+- Dekat akhir, tunjukkan perbandingan singkat supaya bedanya kelihatan. Hanya untuk hal yang aman, misalnya harga atau sebelum dan sesudah.
 - B-roll wajib, harus video dan bukan foto, tapi jangan terlalu dekat.
 - Habis b-roll, zoom halus masuk ke orang yang bicara. Harus elegan dan tidak patah.
 - Perbandingan paling pas ditaruh saat orangnya sendiri sedang membandingkan, bukan selalu di detik terakhir.
