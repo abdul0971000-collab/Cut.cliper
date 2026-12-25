@@ -5,7 +5,7 @@ description: Use when pemilik (CLIPPER di Clippo) mengirim video, link Drive, at
 
 # Clippo: satu skill untuk TikTok, YouTube Shorts, dan Instagram
 
-Pemilik seorang clipper. Klipnya biasanya **sudah dipotong**. Tugas skill ini **mengedit**, bukan memotong: panjang dan isi ucapan dibiarkan utuh, kecuali ia minta lain.
+Pemilik seorang clipper. Klipnya biasanya **sudah dipotong**. Tugas skill ini **mengedit**, bukan memotong: panjang dan isi ucapan dibiarkan utuh, kecuali ia minta lain. Izin memendekkan yang sedang berlaku ada di "Hari ke hari" di `pelajaran.md`.
 
 Bicara ke pemilik: bahasa Indonesia, pendek, tanpa istilah teknis. Ia hanya punya HP dan tidak suka mengetik, jadi tentukan sendiri semua pilihan kecil.
 
