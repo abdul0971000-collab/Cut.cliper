@@ -23,6 +23,7 @@ Kalau aturan bertabrakan: aturan campaign, lalu permintaan terbaru pemilik, lalu
 
 Semua ini berasal dari koreksi pemilik.
 
+- **WAJIB: di detik 0 mata pembicara terbuka jelas.** Berlaku untuk TikTok, Instagram, dan Shorts. Tertutup, setengah tertutup, atau sedang berkedip tidak boleh. Kalau tertutup, geser awal `adegan` pertama ke gambar yang matanya terbuka tanpa memotong kata pertama. Kalau kata pertama ikut terpotong, pilih kalimat pembuka lain.
 - Hook hilang **tepat setelah 2 detik**, dan setelah itu tidak ada judul yang mengulang isi subtitle.
 - Video yang **sudah punya subtitle**: subtitlenya tetap ada dan utuh, cukup dirapikan.
 - Suara asli tidak diganti. Kalimat pertama dan terakhir utuh.
@@ -38,7 +39,7 @@ Semua ini berasal dari koreksi pemilik.
 4. **Pilih momen.** Ambil yang paling banyak memenuhi: kalimat pertamanya sudah bikin penasaran, ada angka atau pernyataan berani, satu ide selesai tanpa perlu konteks, dan penutupnya kuat. Panjang wajar 30-50 detik, tetapi ikuti isi.
 5. **Isi file JSON** sesuai file platform, jalankan mode `uji`, lalu lihat lembar gambarnya.
 6. **Buat videonya** dengan mode `jadi`.
-7. **Cek:** `PYTHON skrip/cek.py HASIL.mp4 UKURAN`, buka gambar `-cek.png`, lalu jalankan `teks.py` pada **video jadi** dan cocokkan dengan subtitle. Perbaiki semua yang GAGAL.
+7. **Cek:** `PYTHON skrip/cek.py HASIL.mp4 UKURAN`, buka gambar `-awal.png` (detik 0, pastikan matanya terbuka) dan `-cek.png`, lalu jalankan `teks.py` pada **video jadi** dan cocokkan dengan subtitle. Perbaiki semua yang GAGAL.
 8. **Kirim** videonya dengan caption dan hashtag dalam satu blok yang tinggal disalin. Sebut satu kalimat isi klip dan apa yang dirapikan. Aturan campaign yang belum ada di `campaign.md`: minta fotonya di akhir, jangan menahan pekerjaan.
 
 ## Mengambil video
@@ -61,6 +62,7 @@ Jangan mengubah atau menghapus file asli di Drive.
 | Subtitle asli terpotong saat gambar di-zoom | cari baris subtitle paling bawah, pilih area potong yang memuatnya |
 | Kata di video mentah sudah terpotong di tepi | tutup lalu tulis ulang utuh (`tambal` dan `tulis`) |
 | Subtitle adegan lama ikut pindah menutupi wajah | akhiri subtitle sebelum pergantian adegan |
+| Video terbuka dengan mata pembicara tertutup | lihat `-awal.png` ukuran besar, jangan hanya lembar kecil |
 | Kalimat berikutnya keburu masuk di ujung | isi `akhir`, dan `ruang` untuk suara ruangan |
 
 Repo ini publik: jangan simpan video, email, nama akun pribadi, penghasilan, atau kunci.

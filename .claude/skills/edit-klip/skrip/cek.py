@@ -1,8 +1,10 @@
 """Periksa video jadi sebelum dikirim.
 
   PYTHON cek.py VIDEO 1200x720|1080x1920   -> LOLOS/GAGAL + lembar gambar VIDEO-cek.png
+                                           + gambar detik 0 VIDEO-awal.png
 
 Keluar dengan kode 1 kalau ada yang GAGAL. Subtitle dan wajah tetap harus dilihat di lembar gambar.
+WAJIB: di VIDEO-awal.png mata pembicara harus terbuka. Ini tidak bisa dinilai otomatis.
 """
 import json, re, subprocess, sys
 import numpy as np
@@ -34,4 +36,5 @@ print(f'INFO panjang {T:.1f} detik')
 n = [0, 30, 58, 61] + [int(x) for x in np.linspace(90, T * 30 - 3, 26)]     # 4 gambar pertama untuk mengecek hook 2 detik
 L = 300 if v['width'] < v['height'] else 480
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-vf', "select='" + '+'.join(f'eq(n\\,{i})' for i in n) + f"',scale={L}:-2,tile=6x5", '-fps_mode', 'passthrough', '-frames:v', '1', f.rsplit('.', 1)[0] + '-cek.png'], check=True)
-print('Lihat:', f.rsplit('.', 1)[0] + '-cek.png'); sys.exit(1 if gagal else 0)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-frames:v', '1', f.rsplit('.', 1)[0] + '-awal.png'], check=True)
+print('WAJIB lihat, mata harus terbuka:', f.rsplit('.', 1)[0] + '-awal.png'); print('Lihat:', f.rsplit('.', 1)[0] + '-cek.png'); sys.exit(1 if gagal else 0)
