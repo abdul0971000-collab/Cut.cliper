@@ -91,6 +91,7 @@ else: catat('Mata', 'tidak ada wajah di video ini. Pastikan itu memang benar')
 # 5. tulisan
 if 'hook' in C: y0, y1 = (int(v / 2) for v in (r.hook_y - r.hook_h / 2, r.hook_y + r.hook_h / 2)); hijau = lambda k: float((np.abs(foto[k][max(0, y0):y1].astype(int) - (58, 255, 214)).max(2) < 40).mean()) if k in foto else 0; ka, kb = hijau(round(F)), hijau(round((HOOK + .05) * F)); cek('Hook tampil, hilang di detik 2', ka > .05 and kb < ka * .35, f'warna hook detik 1: {ka * 100:.0f}%, detik 2,05: {kb * 100:.0f}%', 'buat ulang'); cek('Hook pendek', sum(len(x.split()) for x in C['hook']) <= 8, f"{sum(len(x.split()) for x in C['hook'])} kata", 'maksimal 8 kata')
 else: cek('Ada hook', False, 'kosong', 'isi "hook" dua baris')
+if r.hook and C['platform'] == 'tiktok': cek('Hook utuh di halaman profil', r.hook[1] - 45 >= 240, f'baris 1 mulai di {r.hook[1] - 45:.0f}, profil memotong di 240', 'turunkan hook_y dan y di adegan, sekitar 90')
 Z = r.z; atas = r.hook_y - r.hook_h / 2 if r.hook else 999; cek('Tulisan di tempat aman', atas >= Z['atas'] - 40 and all(f['y1'] > Z['atas'] and f['y2'] < Z['bawah'] for f in r.frasa), f"platform {C['platform']}", 'pindahkan hook_y atau sub_y')
 if r.hook and r.frasa: cek('Hook tidak menabrak subtitle', r.hook_y + r.hook_h / 2 < min([f['y1'] for f in r.frasa if f['a'] < HOOK] or [9999]), 'terpisah', 'naikkan hook_y')
 kena = set()

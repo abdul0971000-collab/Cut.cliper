@@ -77,7 +77,7 @@ Semua waktu memakai detik **video mentah**.
 
 ### Podcast lebar tanpa subtitle
 
-1. Pakai `utuh` dengan `"area": [x, 0, 600, 720]` untuk mentah 1280x720 (atau 900x1080 untuk 1920x1080), `"y": 878`, `"jangkar": 0.25`, `sub_y` 1330. Orangnya besar, ruang hitamnya sedikit, dan masih cukup tajam.
+1. Pakai `utuh` dengan `"area": [x, 0, 600, 720]` untuk mentah 1280x720 (atau 900x1080 untuk 1920x1080), `"y": 968`, `"hook_y": 353`, `"jangkar": 0.25`, `sub_y` 1330. Hook setinggi itu karena halaman profil TikTok memotong gambar di atas y 240; lebih tinggi, baris pertamanya hilang di sana. Orangnya besar, ruang hitamnya sedikit, dan masih cukup tajam.
 2. `x` dipilih supaya wajahnya di tengah. Beda kamera, beda `x`: ganti `adegan` **tepat di gambar pergantian kameranya**.
 3. `banding` pakai `"turun": 205`, supaya kartunya tidak menutup rambut.
 4. Orangnya merem lebih dari setengah detik: taruh b-roll di situ, asal ucapannya nyambung.
