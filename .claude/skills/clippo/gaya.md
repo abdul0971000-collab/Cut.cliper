@@ -9,7 +9,7 @@ Gaya milik sendiri. Cirinya: kata yang sedang diucapkan **distabilo hijau-kuning
 | Subtitle | 2 sampai 5 kata sekali tampil, maksimal 2 baris, huruf biasa (bukan kapital semua) |
 | Hook | KAPITAL, baris 1 putih, baris 2 distabilo, maksimal 8 kata |
 | Zoom | Mulai pelan, berhenti pelan. Tidak pernah menyentak |
-| B-roll | Wajib. 1,5 sampai 3 detik, tepat saat bendanya disebut, gambarnya **diambil dari jauh** |
+| B-roll | Wajib **video, bukan foto**. 1,5 sampai 3 detik, tepat saat bendanya disebut, gambarnya **diambil dari jauh** |
 | B-roll ke pembicara | Zoom halus yang nyambung, otomatis. Tidak ada potongan keras |
 | Garis | Tidak ada garis hijau di tepi gambar. Tepi memudar ke latar gelap. Hijau hanya untuk stabilo di belakang tulisan |
 | Dekat akhir | Perbandingan singkat, kalau isi klipnya memang membandingkan dua hal |
@@ -43,6 +43,7 @@ Semua waktu memakai detik **video mentah**.
 
 | Isian | Arti |
 |---|---|
+| `sambung` | daftar detik dari `rapat.py`. Sambungannya dibuat menyatu, wajahnya tidak terlihat dobel |
 | `platform` | `tiktok`, `shorts`, atau `instagram`. Letak tulisan ikut menyesuaikan |
 | `sumber` | nama file mentah di FOLDER |
 | `mulai`, `selesai` | kosongkan, kecuali pemilik minta dipotong atau mata merem di awal terlalu lama |
@@ -54,7 +55,7 @@ Semua waktu memakai detik **video mentah**.
 | `adegan` | `[[detik, "penuh"]]`, lihat bawah. Boleh kosong. `utuh` ke `utuh` dengan `"lama": 1.1` = kotaknya melebar atau menyempit pelan, tidak meloncat |
 | `wajah` | `[[detik, "kiri"\|"kanan"\|0-1]]`, siapa yang diikuti kamera kalau orangnya lebih dari satu |
 | `zoom` | kosongkan = otomatis. Atau `[[detik, besar, lama], ...]`, contoh `[4.2, 1.15, 0.5]` |
-| `broll` | `[{"dari", "sampai", "file", "bentuk", "ambil", "x", "y"}]`. `bentuk`: `penuh`, `jauh` (kotak dengan latar gelap, untuk foto atau video lebar supaya tidak terpotong jadi dekat), atau `belah` (b-roll di atas, orangnya tetap terlihat). Panjangnya minimal 1,2 detik, 0,6 detik terakhir dipakai zoom keluar. `ambil` = mulai dari detik berapa di video b-roll. `x`, `y` = 0 sampai 1, bagian yang diperlihatkan |
+| `broll` | `[{"dari", "sampai", "file", "bentuk", "ambil", "x", "y"}]`. `bentuk`: `penuh`, `jauh` (kotak dengan latar gelap, untuk video lebar supaya tidak terpotong jadi dekat), atau `belah` (b-roll di atas, orangnya tetap terlihat). Panjangnya minimal 1,2 detik, 0,6 detik terakhir dipakai zoom keluar. `ambil` = mulai dari detik berapa di video b-roll. `x`, `y` = 0 sampai 1, bagian yang diperlihatkan |
 | `besar` | `[{"dari", "sampai", "teks"}]`, menggantikan subtitle selama tampil, jadi waktunya harus pas dengan ucapannya. `"belakang": true` = di belakang orangnya, hanya kalau ada ruang di atas kepala |
 | `angka` | `[{"dari", "sampai", "ke": 1000000, "awalan": "Rp"}]`, angka berjalan naik |
 | `banding` | `{"dari", "kiri": [JUDUL, besar, kecil, uang], "kanan": [...]}`. Dua kartu di atas orangnya, yang kanan distabilo. Taruh saat orangnya mulai menyimpulkan. Angkanya harus dari ucapan di klip |
@@ -73,6 +74,14 @@ Semua waktu memakai detik **video mentah**.
 - `utuh`: kotak di tengah dengan latar buram. Untuk video yang sudah ada subtitlenya, atau wajah yang terlalu dekat. Tambah `{"area": [x, y, lebar, tinggi]}` kalau subtitle bawaannya terpotong. Pakai area sesempit mungkin supaya gambarnya besar.
 - `dua`: dua orang, atas dan bawah. `{"tengah": [0.25, 0.75], "y": 0.4}` = letak wajahnya. Baru boleh setelah detik 2.
 
+### Podcast lebar tanpa subtitle
+
+1. Pakai `utuh` dengan `"area": [x, 0, 600, 720]` untuk mentah 1280x720 (atau 900x1080 untuk 1920x1080), `"y": 878`, `"jangkar": 0.25`, `sub_y` 1330. Orangnya besar, ruang hitamnya sedikit, dan masih cukup tajam.
+2. `x` dipilih supaya wajahnya di tengah. Beda kamera, beda `x`: ganti `adegan` **tepat di gambar pergantian kameranya**.
+3. `banding` pakai `"turun": 205`, supaya kartunya tidak menutup rambut.
+4. Orangnya merem lebih dari setengah detik: taruh b-roll di situ, asal ucapannya nyambung.
+5. Kata pendek yang tampil kurang dari 0,3 detik ("oke", "gitu"): gabung dengan kata sebelahnya dengan menghapus koma atau titik di file katanya.
+
 ### Video lebar yang subtitlenya sudah menempel
 
 1. Ukur dulu kata bawaan yang paling lebar. `area` harus memuatnya, dan kotak setinggi mungkin: lebar area 900 sampai 1100 titik, `"y": 848`, supaya tidak banyak ruang hitam.
@@ -86,6 +95,7 @@ Semua waktu memakai detik **video mentah**.
 1. Cari dengan WebSearch, `allowed_domains: ["pexels.com"]`, kata kunci bahasa Inggris yang **menggambarkan bendanya dan jaraknya**, contoh `pexels video tired man working at desk night wide shot`. Hindari `close up`.
 2. Ambil angka di ujung alamatnya, lalu `$P alat/pexels.py FOLDER ID ID ID`. Lihat gambarnya, pilih yang paling nyambung dan orang atau bendanya terlihat utuh. Gambar yang hanya memperlihatkan jari atau setengah benda ditolak.
 3. Beri jeda beberapa detik di antara dua b-roll, jangan berdempetan.
-4. Jangan pakai b-roll yang sama di dua video. Jangan pakai potongan video orang lain.
+4. Tidak ada stok yang cocok: buat ilustrasi bergerak sendiri dan tulis kecil "ilustrasi" di gambarnya. Jangan memakai gambar yang terlihat seperti kejadian asli padahal bukan.
+5. Jangan pakai b-roll yang sama di dua video. Jangan pakai potongan video orang lain.
 
 Suara dan wajah orangnya tidak diubah.

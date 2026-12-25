@@ -27,6 +27,7 @@ Bicara ke pemilik: bahasa Indonesia, pendek, tanpa istilah teknis. Ia hanya puny
 1. **Siapkan alat**, sekali per sesi: `bash alat/pasang.sh`. Semua perintah di bawah memakai `P=~/.cache/clippo/v/bin/python`. File kerja ditaruh di folder sementara, tidak pernah di repo.
 2. **Tentukan campaign dan aplikasi.** Baca `campaign.md`. Aplikasi belum jelas = tanya satu pertanyaan saja.
 3. **Dengarkan:** `$P alat/dengar.py VIDEO kata.json`. Baca hasilnya. Betulkan nama orang dan angka lewat `ganti_kata`.
+   Kalau banyak jeda kosong: `$P alat/rapat.py VIDEO kata.json DASAR`. Yang dirapatkan hanya jedanya, tidak ada kata yang dibuang. Selanjutnya pakai `DASAR.mov`, `DASAR.json`, dan isian `sambung` yang dicetaknya. Beri tahu pemilik.
 4. **Lihat videonya** (ambil beberapa gambar). Catat: sudah ada subtitle atau belum, berapa orang, wajah sedekat apa, resolusi.
 5. **Tulis isian JSON.** Mulai dari `contoh/contoh.json`, arti tiap isian ada di `gaya.md`. Tiap video wajib punya semua bagian di daftar bawah.
 6. **Lihat dulu:** `$P alat/rakit.py isian.json uji FOLDER`, buka gambarnya, betulkan yang jelek.
@@ -41,7 +42,7 @@ Bicara ke pemilik: bahasa Indonesia, pendek, tanpa istilah teknis. Ia hanya puny
 | Hook 2 baris, hilang tepat di detik 2 | `hook` |
 | Zoom halus | otomatis, atau `zoom` |
 | Subtitle stabilo per kata | `kata`, `penting` |
-| B-roll yang cocok dengan ucapan, tidak terlalu dekat | `broll` |
+| B-roll **video** yang cocok dengan ucapan, tidak terlalu dekat | `broll` |
 | Satu kata besar atau angka berjalan | `besar` atau `angka` |
 | Warna | `warna` |
 | Zoom halus dari b-roll ke orangnya, sambungan lembut | otomatis, `transisi` boleh kosong |
@@ -66,6 +67,7 @@ Satu baris saja `GAGAL` = perbaiki, buat ulang, QC ulang. Ulangi sampai `SEMUA L
 ## Batas
 
 - Repo ini **publik**. Jangan simpan video, nama akun, jumlah penghasilan, email, atau kunci di sini.
+- Klip yang menyebut orang atau perusahaan nyata: cek dulu beritanya. Kalau hanya kabar media, tulis begitu di caption, jangan dijadikan fakta.
 - Tanya dulu setiap kali mau menyalin atau membagikan file Drive.
 - Jangan membeli kredit atau paket apa pun.
 - Gaya baru yang belum pernah dilihat pemilik: kirim **satu contoh** dulu. Status persetujuan ada di `pelajaran.md`.

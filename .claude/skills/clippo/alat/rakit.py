@@ -61,6 +61,16 @@ def ambil(src, x, y, w, h, ow, oh):     # potongan pecahan titik -> ukuran jadi.
     a, b = w / ow, h / oh; return cv2.warpAffine(src, np.float32([[a, 0, x + a / 2 - .5], [0, b, y + b / 2 - .5]]), (ow, oh), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
 
 
+PETAK = np.stack(np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32)), -1)
+
+
+def menyatu(a, b, u):       # gambar a bergerak menjadi gambar b, jadi wajah tidak terlihat dobel seperti dilebur biasa
+    k = lambda x: cv2.cvtColor(cv2.resize(x, (W // 4, H // 4), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY); p, q = k(a), k(b); besar = lambda f: cv2.resize(cv2.GaussianBlur(f, (0, 0), 3), (W, H)) * 4
+    alir = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); ab, ba = besar(alir.calc(p, q, None)), besar(alir.calc(q, p, None))
+    geser = lambda x, f, v: cv2.remap(x, PETAK - f * v, None, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    return cv2.addWeighted(geser(a, ab, u), 1 - u, geser(b, ba, 1 - u), u, 0)
+
+
 def gauss(v, s):
     r = max(1, int(3 * s)); k = np.exp(-.5 * (np.arange(-r, r + 1) / s) ** 2); return np.convolve(np.pad(v, r, mode='reflect', reflect_type='odd') if len(v) > r else np.pad(v, r, mode='edge'), k / k.sum(), 'valid')
 
@@ -70,7 +80,7 @@ def op_lebar(C): return 4 / 3 if C.get('punya_subtitle') else 1.      # perbandi
 
 class Rakit:
     def __init__(s, berkas, folder):
-        C = s.C = json.load(open(berkas, encoding='utf-8')); s.D = folder; kenal = {'platform', 'sumber', 'mulai', 'selesai', 'hook', 'hook_y', 'kata', 'penting', 'ganti_kata', 'punya_subtitle', 'adegan', 'wajah', 'zoom', 'broll', 'besar', 'angka', 'transisi', 'warna', 'label', 'ajakan', 'sub_y', 'efek_suara', 'ekor', 'catatan', 'banding', 'tutup', 'sampul'}
+        C = s.C = json.load(open(berkas, encoding='utf-8')); s.D = folder; kenal = {'platform', 'sumber', 'mulai', 'selesai', 'hook', 'hook_y', 'kata', 'penting', 'ganti_kata', 'punya_subtitle', 'adegan', 'wajah', 'zoom', 'broll', 'besar', 'angka', 'transisi', 'warna', 'label', 'ajakan', 'sub_y', 'efek_suara', 'ekor', 'catatan', 'banding', 'tutup', 'sampul', 'sambung'}
         if set(C) - kenal: sys.exit(f'Isian tidak dikenal: {sorted(set(C) - kenal)}')
         if C.get('platform') not in ZONA: sys.exit('platform harus tiktok, shorts, atau instagram')
         s.z = ZONA[C['platform']]; s.S = os.path.join(folder, C['sumber']); s.i = i = info(s.S); s.fps = i['fps']; F = float(s.fps)
@@ -238,14 +248,14 @@ class Rakit:
             n = round((z - a) * F) + 1; ow, oh = (W, H) if bt == 'penuh' else (W, 1166) if bt == 'jauh' else (W, panel)
             if f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')): g = [cv2.imread(f)]; asli = g[0].shape[1::-1]
             else:               # setiap gambar b-roll dipakai sekali, jadi tidak ada gambar dobel walau fps-nya beda
-                i = info(f); asli = (i['w'], i['h']); lompat = max(1, round(float(i['fps']) / F)); g = []
+                i = info(f); asli = (i['w'], i['h']); w1 = min(i['w'], round(i['h'] * ow / oh)) if bt == 'penuh' else i['w']; x1 = round((i['w'] - w1) * b.get('x', .5)); lompat = max(1, round(float(i['fps']) / F)); g = []
                 k, lalu, beda_ = -1, None, []
                 for im in pembaca(f, i, b.get('ambil', 0), (n + 2) * lompat / float(i['fps']) * 1.3 + .3):
                     kc = cv2.cvtColor(cv2.resize(im, (320, 180), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY); q = beda(kc, lalu) if lalu is not None else None
                     if q is not None and beda_ and q < .2 * np.median(beda_[-8:]): continue      # stok kadang punya gambar dobel, dibuang
                     if q is not None: beda_.append(q)
-                    lalu = kc; k += 1
-                    if k % lompat == 0: sk = max(ow / i['w'], oh / i['h']) * 1.1; g.append(cv2.resize(im, None, fx=sk, fy=sk, interpolation=cv2.INTER_AREA) if sk < 1 else im.copy())
+                    lalu = kc; k += 1; im = im[:, x1:x1 + w1]      # hanya bagian yang terlihat yang disimpan, supaya hemat memori
+                    if k % lompat == 0: sk = max(ow / w1, oh / i['h']) * 1.1; g.append(cv2.resize(im, None, fx=sk, fy=sk, interpolation=cv2.INTER_AREA) if sk < 1 else im.copy())
                     if len(g) >= n: break
                 if len(g) < n - 1: sys.exit(f"b-roll {b['file']} kurang panjang: butuh {n} gambar, ada {len(g)}. Pilih \"ambil\" lebih awal atau video lain")
             s.broll.append(dict(b, a=a, z=z, k0=round(a * F), g=g, bentuk=bt, geser=geser if bt == 'belah' else 0, ow=ow, oh=oh, tajam=min(asli[0] / ow, asli[1] / oh)))
@@ -306,7 +316,8 @@ class Rakit:
                 a = float(halus((k - m + 1) / (s.nlembut + 1))); lama = s.dasar(k, s.tahan[m]); q = H
                 if s.C.get('punya_subtitle') and s.bentuk(k)[1] == 'utuh':      # bagian subtitle bawaan tidak ikut dilebur, supaya tulisannya tidak bertumpuk
                     _, ay, _, ah, oh, yc = s.bidang(k); h = ah / float(s.zoom[k]); q = int(np.clip(yc - oh / 2 + (.56 * s.i['h'] - ay - (ah - h) * s.bentuk(k)[2].get('jangkar', .8)) * oh / h, 80, H))
-                b = np.full((q, 1, 1), 1 - a, np.float32); b[-70:, 0, 0] *= np.linspace(1, 0, 70) if q < H else 1; im[:q] = (im[:q] * (1 - b) + lama[:q] * b + .5).astype(np.uint8)
+                if q == H: im = menyatu(lama, im, (k - m + 1) / (s.nlembut + 1)); continue      # geraknya rata, jadi tidak ada gambar yang terasa berhenti
+                b = np.full((q, 1, 1), 1 - a, np.float32); b[-70:, 0, 0] *= np.linspace(1, 0, 70); im[:q] = (im[:q] * (1 - b) + lama[:q] * b + .5).astype(np.uint8)
         im = s.turunkan(im, t); lut = s.warna(); warnai = lambda v: cv2.LUT(cv2.transform(v, lut[1]), lut[0]) if lut else v; im = warnai(im)
         for b in s.besar:
             if b.get('belakang') and b['a'] <= t < b['z'] and topeng is not None: s.dibelakang(im, b, t, topeng, k)
@@ -349,8 +360,9 @@ class Rakit:
     def _sambungan(s):          # loncatan kecil di kamera yang sama (bekas potongan mentah) dilebur. Ganti kamera sungguhan dibiarkan
         s.nlembut = max(4, round(LEMBUT * float(s.fps))); s.tahan = {}; s.sambung = []; X = [np.array(s.baca[n]) for n in (('beda', 'beda_atas') if s.C.get('punya_subtitle') else ('beda',))]
         def loncat(x, k): q = np.concatenate([x[max(1, k - 6):k], x[k + 1:k + 7]]); return x[k] > 1.5 and x[k] > 3.5 * float(np.median(q))
+        pasti = {round(s.det(t, 'sambung') * float(s.fps)) for t in s.C.get('sambung', []) if s.m0 < t < s.m0 + s.n0 / float(s.fps)}      # sambungan dari rapat.py
         for k in range(2, s.n0 - 1):
-            if any(loncat(x, k) for x in X) and k not in s.baca['ganti'] and not any(abs(k - n) < s.nlembut for n, _ in s.tr) and k - (s.sambung or [-99])[-1] >= s.nlembut: s.sambung.append(k)
+            if (k in pasti or any(loncat(x, k) for x in X)) and not any(abs(k - n) < s.nlembut for n in s.potong) and not any(abs(k - n) < s.nlembut for n, _ in s.tr) and k - (s.sambung or [-99])[-1] >= s.nlembut: s.sambung.append(k)
 
     def _banding(s):
         s.kartu = []; b = s.C.get('banding')
@@ -449,6 +461,8 @@ def jalan():
             if k >= r.N: break
             m = topeng(r.dasar(k, src)) if topeng and perlu(k) else None; antre.append(ex.submit(r.gambar, k, src, m))
             if len(antre) >= 10: ambil_satu()
+            for b in r.broll:
+                if n > round(b['z'] * F) + 12 and len(b['g']) > 1: b['g'] = b['g'][-1:]      # b-roll yang sudah lewat dibuang dari memori
         while antre: ambil_satu()
     topeng and topeng.tutup(); p.stdin.close()
     if p.wait() or n != r.N: sys.exit(f'Gagal menulis video ({n} dari {r.N} gambar)')
