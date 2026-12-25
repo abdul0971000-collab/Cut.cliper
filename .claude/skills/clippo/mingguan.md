@@ -45,5 +45,5 @@ Pendek, muat satu layar HP:
 
 1. Satu kalimat: apa yang harus dilakukan minggu ini.
 2. Paling ramai dan paling sepi di tiap aplikasi, beserta sebabnya.
-3. Rencana 15 video: 5 TikTok, 5 Instagram, 5 Shorts, masing-masing dengan hook siap pakai.
+3. Rencana TikTok 5 video sehari: topik tiap hari dan 5 hook siap pakai untuk hari pertama. Instagram dan Shorts hanya kalau akunnya sudah ada.
 4. Yang dibutuhkan dari pemilik, paling banyak satu hal.

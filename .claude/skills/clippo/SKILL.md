@@ -39,7 +39,7 @@ Namanya tidak muncul di daftar agen sesi ini: jalankan agen umum dengan perintah
 
 ## Target tiap minggu
 
-**15 video: 5 TikTok, 5 Instagram, 5 YouTube Shorts.** Kalau campaign menerima beberapa aplikasi, satu klip mentah dijadikan tiga versi, jadi cukup 5 klip mentah. Tiap versi punya hook, letak tulisan, dan caption sendiri (`aplikasi.md`). Kalau campaign hanya untuk satu aplikasi, ikuti itu.
+**TikTok: 5 video sehari** (26 Desember 2026), jamnya di bagian Posting. **Instagram dan YouTube Shorts: 5 video seminggu masing-masing**, setelah akun dan campaign-nya ada. Kalau campaign menerima beberapa aplikasi, satu klip mentah dijadikan tiga versi, jadi cukup 5 klip mentah. Tiap versi punya hook, letak tulisan, dan caption sendiri (`aplikasi.md`). Kalau campaign hanya untuk satu aplikasi, ikuti itu.
 
 ## Alur edit
 
@@ -92,7 +92,7 @@ Tiap video dikirim ke pemilik bersama: hari dan jam tayang, caption siap salin, 
 
 **Label "Kemitraan berbayar": mati.** Itu keputusan pemilik (ditegaskan 26 Desember 2026), sesudah dijelaskan bahwa TikTok mewajibkannya untuk konten yang dibayar. Hashtag campaign dari brief tetap ditulis lengkap di caption supaya hubungannya kelihatan. Brief atau TikTok meminta labelnya: berhenti dan beri tahu pemilik. Jangan pernah membeli atau menawarkan viewer, like, atau follower.
 
-**Jam tayang** (Metricool, 26 Desember 2026): satu video sehari, Senin sampai Jumat, **17.50 WIB**. Dua video dalam sehari: 11.50 dan 17.50, jarak minimal 6 jam. Cek ulang tiap minggu.
+**Jam tayang TikTok: 5 video sehari** (permintaan pemilik, 26 Desember 2026): **09.50, 11.50, 15.50, 17.50, 19.50 WIB**, setiap hari. Jamnya dari Metricool, jarak minimal 2 jam. Video terkuat ditaruh di 17.50. Video yang siap kurang dari 5: isi 17.50 dulu, lalu 11.50, 09.50, 19.50, 15.50. Jangan mengisi jam kosong dengan video yang gagal QC atau yang isinya kembar. Cek ulang jamnya tiap minggu.
 
 **Lagu.** Lagu terkenal tidak bisa dipasang dari Metricool, dan menempelkannya langsung di file video berisiko dibisukan karena hak cipta. Jadi: beri tahu pemilik satu judul lagu, ia memasangnya dari dalam TikTok saat memposting, volume lagu 10 sampai 15% supaya ucapannya tetap jelas. Lagu yang tidak tersedia untuk akunnya: pilih yang lain.
 
