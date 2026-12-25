@@ -19,6 +19,7 @@ v = next(s for s in j['streams'] if s['codec_type'] == 'video'); au = [s for s i
 lapor(f"{v['width']}x{v['height']}" == ukuran, f"ukuran {v['width']}x{v['height']} (harus {ukuran})")
 lapor(v['r_frame_rate'] == '30/1', f"kecepatan gambar {v['r_frame_rate']}")
 lapor(bool(au), 'ada suara')
+TV = float(v.get('duration') or T); lapor(abs(TV - T) <= .15, f'gambar {TV:.1f} detik, seluruh video {T:.1f} detik (harus sama, kalau tidak gambarnya macet)')
 if au:
     x = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
     I = float(re.findall(r'I:\s+(-?[\d.]+|-inf) LUFS', x)[-1]); P = float(re.findall(r'Peak:\s+(-?[\d.]+|-inf) dBFS', x)[-1])

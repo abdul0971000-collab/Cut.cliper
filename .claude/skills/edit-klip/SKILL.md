@@ -17,6 +17,8 @@ Pemilik cukup mengirim video dan satu kata: **tiktok**, **ig**, atau **shorts**.
 
 Baca **satu** file saja, dan jangan campur gayanya. Lalu cari campaign-nya di `campaign.md`. Kalau campaign melarang platform yang diminta, katakan sebelum mengedit.
 
+Kalau pemilik minta efek (zoom bergerak, kata besar, kilat, poster, kutipan) atau gaya "gelap sinematik", baca juga `efek.md`.
+
 Kalau aturan bertabrakan: aturan campaign, lalu permintaan terbaru pemilik, lalu skill ini, lalu file gaya lama di repo.
 
 ## Aturan tetap
@@ -63,6 +65,7 @@ Jangan mengubah atau menghapus file asli di Drive.
 | Kata di video mentah sudah terpotong di tepi | tutup lalu tulis ulang utuh (`tambal` dan `tulis`) |
 | Subtitle adegan lama ikut pindah menutupi wajah | akhiri subtitle sebelum pergantian adegan |
 | Video terbuka dengan mata pembicara tertutup | lihat `-awal.png` ukuran besar, jangan hanya lembar kecil |
+| Gambar macet di tengah padahal suaranya lanjut | `cek.py` membandingkan panjang gambar dan video. Jangan kirim kalau GAGAL |
 | Kalimat berikutnya keburu masuk di ujung | isi `akhir`, dan `ruang` untuk suara ruangan |
 
 Repo ini publik: jangan simpan video, email, nama akun pribadi, penghasilan, atau kunci.
