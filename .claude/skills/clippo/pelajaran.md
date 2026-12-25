@@ -6,12 +6,17 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 
 | Gaya Stabilo di | Status |
 |---|---|
-| TikTok | Contoh pertama dikirim 25 Desember 2026, menunggu jawaban |
+| TikTok | Contoh kedua dikirim 25 Desember 2026 setelah contoh pertama diminta diperbaiki, menunggu jawaban |
 | YouTube Shorts | Belum dilihat. Kirim satu contoh dulu |
 | Instagram | Belum dilihat. Kirim satu contoh dulu |
 
 ## Permintaan pemilik yang tetap berlaku
 
+- Tidak ada garis hijau di tepi gambar.
+- Begitu kata terakhir selesai diucapkan, langsung tutup hitam.
+- Dekat akhir, tunjukkan perbandingan singkat supaya bedanya kelihatan.
+- B-roll wajib, tapi jangan terlalu dekat.
+- Habis b-roll, zoom halus masuk ke orang yang bicara. Harus elegan dan tidak patah.
 - Hook hilang tepat 2 detik. Tidak ada judul yang mengulang subtitle.
 - Mata terbuka sejak detik 0. Menunduk atau melihat ke bawah juga dianggap merem: geser `mulai` ke awal kalimat berikutnya yang matanya terbuka.
 - Subtitle bawaan video jangan dihapus, cukup dirapikan.

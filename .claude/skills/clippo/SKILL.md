@@ -41,10 +41,12 @@ Bicara ke pemilik: bahasa Indonesia, pendek, tanpa istilah teknis. Ia hanya puny
 | Hook 2 baris, hilang tepat di detik 2 | `hook` |
 | Zoom halus | otomatis, atau `zoom` |
 | Subtitle stabilo per kata | `kata`, `penting` |
-| B-roll yang cocok dengan ucapan | `broll` |
+| B-roll yang cocok dengan ucapan, tidak terlalu dekat | `broll` |
 | Satu kata besar atau angka berjalan | `besar` atau `angka` |
 | Warna | `warna` |
-| Transisi | `transisi` |
+| Zoom halus dari b-roll ke orangnya, sambungan lembut | otomatis, `transisi` boleh kosong |
+| Perbandingan dekat akhir, kalau klipnya membandingkan dua hal | `banding` |
+| Tutup hitam setelah kata terakhir | otomatis |
 | Suara asli, -14 LUFS | otomatis |
 | Sampul dengan mata terbuka | otomatis, `HASIL-sampul.jpg` |
 

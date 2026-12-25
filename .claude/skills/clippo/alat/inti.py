@@ -72,23 +72,23 @@ def beda(a, b): return float(cv2.absdiff(a, b).mean())
 
 def periksa_mentah(f, mulai=0, lama=None):
     """Hasilnya disimpan, jadi membaca video yang sama dua kali tidak lama."""
-    simpan = os.path.join(ALAT, 'baca'); os.makedirs(simpan, exist_ok=True); st = os.stat(f); nama = os.path.join(simpan, f'2-{os.path.basename(f)}-{st.st_size}-{int(st.st_mtime)}-{mulai:.3f}-{lama or 0:.3f}.json')
+    simpan = os.path.join(ALAT, 'baca'); os.makedirs(simpan, exist_ok=True); st = os.stat(f); nama = os.path.join(simpan, f'3-{os.path.basename(f)}-{st.st_size}-{int(st.st_mtime)}-{mulai:.3f}-{lama or 0:.3f}.json')
     if os.path.exists(nama): return json.load(open(nama))
-    i = info(f); cari = Wajah(); kecil = min(960, i['w'] // 2 * 2); d, wajah, lalu, warna0 = [], {}, None, None; ganti = [0]
+    i = info(f); cari = Wajah(); kecil = min(960, i['w'] // 2 * 2); d, atas, wajah, lalu, warna0 = [], [], {}, None, None; ganti = [0]
     for k, im in enumerate(pembaca(f, i, mulai, lama, kecil)):
         g = cv2.cvtColor(cv2.resize(im, (320, round(320 * i['h'] / i['w'])), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY)
         hist = cv2.normalize(cv2.calcHist([cv2.resize(im, (160, 160))], [0, 1, 2], None, [8, 8, 8], [0, 256] * 3), None, 1, 0, cv2.NORM_L1)
         if lalu is not None:
-            d.append(beda(g, lalu))
+            d.append(beda(g, lalu)); q = int(len(g) * .55); atas.append(beda(g[:q], lalu[:q]))
             if d[-1] > 12 and cv2.compareHist(hist, warna0, cv2.HISTCMP_BHATTACHARYYA) > .28 and k - ganti[-1] > 5: ganti.append(k)
-        else: d.append(0.)
+        else: d.append(0.); atas.append(0.)
         lalu, warna0 = g, hist
         if k < 1.2 * i['fps'] or k - ganti[-1] < 12 or k % 3 == 0: wajah[k] = cari(im)
     cari.tutup(); n = len(d); x = np.array(d); kembar = []
     for k in range(1, n):       # kembar = gambar sama persis padahal gambar di sekitarnya bergerak
         s = np.delete(x[max(1, k - 6):k + 7], min(k - 1, 6)); m = np.median(s) if len(s) else 0
         if m > .2 and x[k] < .15 * m: kembar.append(k)
-    out = dict(jumlah=n, fps=float(i['fps']), ganti=ganti, kembar=kembar, beda=[round(v, 3) for v in d], wajah={str(k): v for k, v in wajah.items()})
+    out = dict(jumlah=n, fps=float(i['fps']), ganti=ganti, kembar=kembar, beda=[round(v, 3) for v in d], beda_atas=[round(v, 3) for v in atas], wajah={str(k): v for k, v in wajah.items()})
     json.dump(out, open(nama, 'w')); return out
 
 
