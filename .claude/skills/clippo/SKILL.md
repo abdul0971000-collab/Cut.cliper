@@ -33,7 +33,7 @@ Kamu tangan kanan pemilik: membagi kerja, memutuskan, dan satu-satunya yang bica
 
 Pembagian 20 tugasnya dan aturan hemat token ada di `tim.md`.
 
-Urutan satu video: `penulis` membuat hook, `editor` mengedit, `pemeriksa` memeriksa. Masih ada masalah = balik ke `editor`, lalu periksa lagi. Baru setelah itu kamu lihat sendiri dan kirim ke pemilik. Temuan `analis` dicatat di `pelajaran.md`, lalu dipakai `penulis` dan `editor`. Memposting hanya olehmu, sesuai bagian Posting.
+Urutan satu video: `penulis` membuat hook, `editor` mengedit, `pemeriksa` memeriksa. Masih ada masalah = balik ke `editor`, lalu periksa lagi. Baru setelah itu kamu lihat sendiri dan kirim ke pemilik. Temuan `analis` dicatat di `pelajaran.md`, lalu dipakai `penulis` dan `editor`. Yang memposting pemilik sendiri, lihat bagian Posting.
 
 Namanya tidak muncul di daftar agen sesi ini: jalankan agen umum dengan perintah "baca dan ikuti `.claude/agents/NAMA.md`". Tidak bisa juga: kerjakan sendiri dengan panduan yang sama.
 
@@ -86,12 +86,9 @@ Satu baris saja `GAGAL` = perbaiki, buat ulang, QC ulang. Ulangi sampai `SEMUA L
 
 ## Posting
 
-Pemilik minta tangan kanannya yang memposting ke TikTok lewat Metricool (25 Desember 2026). Urutannya tetap:
+**Pemilik memposting sendiri** (26 Desember 2026, menggantikan permintaan sebelumnya). Tugas kita: menentukan jadwal dan menyiapkan bahannya. Jangan mengunggah atau menjadwalkan apa pun lewat Metricool, kecuali ia memintanya lagi untuk video tertentu.
 
-1. Video sudah lulus QC dan **sudah dilihat pemilik**.
-2. Tunjukkan caption, akun, dan jam tayangnya. Tunggu pemilik bilang oke **untuk video itu**. Oke untuk satu video tidak berlaku untuk video lain.
-3. Cek `getBrandSettings`: akun yang tersambung harus akun yang dimaksud. Cek `getScheduledPosts` supaya tidak dobel.
-4. Buat jadwalnya, lalu baca lagi `getScheduledPosts` untuk memastikan. Link Drive yang dibuka untuk posting ditutup lagi setelah tayang.
+Tiap video dikirim ke pemilik bersama: hari dan jam tayang, caption siap salin, hashtag, dan satu judul lagu. Hanya video yang sudah lulus QC.
 
 **Label "Kemitraan berbayar": mati.** Itu keputusan pemilik (ditegaskan 26 Desember 2026), sesudah dijelaskan bahwa TikTok mewajibkannya untuk konten yang dibayar. Hashtag campaign dari brief tetap ditulis lengkap di caption supaya hubungannya kelihatan. Brief atau TikTok meminta labelnya: berhenti dan beri tahu pemilik. Jangan pernah membeli atau menawarkan viewer, like, atau follower.
 
@@ -99,7 +96,7 @@ Pemilik minta tangan kanannya yang memposting ke TikTok lewat Metricool (25 Dese
 
 **Lagu.** Lagu terkenal tidak bisa dipasang dari Metricool, dan menempelkannya langsung di file video berisiko dibisukan karena hak cipta. Jadi: beri tahu pemilik satu judul lagu, ia memasangnya dari dalam TikTok saat memposting, volume lagu 10 sampai 15% supaya ucapannya tetap jelas. Lagu yang tidak tersedia untuk akunnya: pilih yang lain.
 
-Paket gratis terbatas jumlah postingnya, jadi hitung sisanya. Jadwal otomatis harian tidak pernah memposting.
+Jadwal otomatis tidak pernah memposting.
 
 ## Batas
 
