@@ -26,6 +26,13 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 - Suara orangnya jangan diubah.
 - Klip sudah dipotong, tinggal diedit.
 - Tidak suka video yang matanya merem, buram, atau patah-patah.
+- **Target: 20.000 view tambahan per minggu di TikTok** (26 Desember 2026). Kejar dengan isi yang bagus, bukan bot. Jangan menjanjikan angkanya; laporkan apa adanya sudah sampai mana.
+- **Mata terbuka sepanjang video**, bukan cuma di awal. Merem lebih dari 0,3 detik ditutup b-roll atau bagiannya tidak dipakai. Kedip biasa tidak bisa dihilangkan.
+- **Zoom halus artinya pelan.** Video "makin gede" dibilang kasar: zoom 18% dalam 0,4 detik dan ukuran orang melompat 8% di potongan. QC sekarang menolak keduanya.
+- B-roll harus bagus: tajam, terang, dan nyambung dengan ucapan di detik itu.
+- Ada lagu Inggris yang sedang ramai dan cocok dengan suasananya. Caranya di bagian Lagu di `SKILL.md`.
+- Skill yang sudah dihapus tidak boleh diambil atau dihidupkan lagi.
+- Tidak boros token. Lihat `tim.md`.
 
 ## Hari ke hari
 

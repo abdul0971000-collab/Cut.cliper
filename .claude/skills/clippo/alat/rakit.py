@@ -137,18 +137,18 @@ class Rakit:
     def _zoom(s):
         C, F = s.C, float(s.fps); s.maks = 1.10 if C.get('punya_subtitle') else 1.32 if s.lebar < .55 else 1.08; kunci = C.get('zoom', 'otomatis'); s.zoom_awal = 1.
         if kunci == 'otomatis':
-            p = [] if C.get('punya_subtitle') else [(s.det(a), s.det(b)) for a, b in s._penting()]; kecil = min(.06, (s.maks - 1) * .6); s.zoom_awal = 1 + min(.12, s.maks - 1); kunci = [[0, 1., 1.3]]; akhir = 1.3; naik = True
+            p = [] if C.get('punya_subtitle') else [(s.det(a), s.det(b)) for a, b in s._penting()]; kecil = min(.05, (s.maks - 1) * .6); s.zoom_awal = 1 + min(.06, s.maks - 1); kunci = [[0, 1., 1.6]]; akhir = 1.6; naik = True
             for a, b in p + [(s.T, s.T)]:
                 a = max(akhir, a - .12)
                 while a - akhir > 1.6:      # jeda panjang: dorong pelan masuk, lalu pelan keluar
                     d = min(3.4, a - akhir) if a - akhir < 5 else 3.4; kunci.append([akhir, 1 + kecil if naik else 1., d]); akhir += d; naik = not naik
-                if b > a and b + .7 < s.T: kunci += [[a, min(1.18, s.maks), .42], [max(b, a + .42) + .2, 1., .6]]; akhir = max(b, a + .42) + .8; naik = True
+                if b > a and max(b, a + 1) + 1.4 < s.T: kunci += [[a, min(1.07, s.maks), 1.], [max(b, a + 1.) + .2, 1., 1.2]]; akhir = max(b, a + 1.) + 1.4; naik = True
         else: kunci = [[s.det(t, 'zoom'), z, d] for t, z, d in kunci]
         z = np.full(s.N, float(s.zoom_awal)); kini, lepas = s.zoom_awal, 0
         for t, ke, d in sorted(kunci):
             if t < lepas - 1e-6: sys.exit(f'Zoom di detik {t + s.m0:.2f} mulai sebelum zoom sebelumnya selesai')
             if not 1 <= ke <= s.maks: sys.exit(f'Zoom {ke} harus antara 1 dan {s.maks}')
-            if abs(ke - kini) / max(d, .01) > .62: sys.exit(f'Zoom di detik {t + s.m0:.2f} terlalu cepat, nanti terasa patah. Lamanya minimal {abs(ke - kini) / .6:.2f} detik')
+            if abs(ke - kini) / max(d, .01) > .08: sys.exit(f'Zoom di detik {t + s.m0:.2f} terlalu cepat, nanti terasa patah. Lamanya minimal {abs(ke - kini) / .079:.2f} detik')
             z = np.where(s.t >= t, kini + (ke - kini) * halus((s.t - t) / d), z); kini, lepas = ke, t + d
         for b in C.get('broll', []):
             if b.get('bentuk') == 'belah': continue

@@ -16,6 +16,7 @@ Bicara ke pemilik: bahasa Indonesia, pendek, tanpa istilah teknis. Ia hanya puny
 | Video, link Drive, atau "edit ini" | Alur edit di bawah |
 | Cek view harian, jadwal harian | `harian.md` |
 | Foto statistik, "riset", "mana yang rame", jadwal mingguan | `mingguan.md` |
+| Jadwal riset siang | `tim.md` nomor 1 sampai 9, catat di `riset.md` |
 | Foto atau link campaign | `campaign.md`, jawab ambil atau tidak dan untuk aplikasi mana |
 | "jangan edit dulu" | Berhenti mengedit sampai ia bilang mulai |
 
@@ -29,6 +30,8 @@ Kamu tangan kanan pemilik: membagi kerja, memutuskan, dan satu-satunya yang bica
 | `editor` | Mengedit video |
 | `pemeriksa` | Memeriksa video jadi, terpisah dari editor |
 | `analis` | View tiap hari, riset tiap Minggu |
+
+Pembagian 20 tugasnya dan aturan hemat token ada di `tim.md`.
 
 Urutan satu video: `penulis` membuat hook, `editor` mengedit, `pemeriksa` memeriksa. Masih ada masalah = balik ke `editor`, lalu periksa lagi. Baru setelah itu kamu lihat sendiri dan kirim ke pemilik. Temuan `analis` dicatat di `pelajaran.md`, lalu dipakai `penulis` dan `editor`. Memposting hanya olehmu, sesuai bagian Posting.
 
@@ -74,9 +77,9 @@ B-roll dilarang oleh campaign: kosongkan dan tulis alasannya di `catatan` dengan
 
 ## QC: tidak ada tawar-menawar
 
-- **Mata wajib terbuka** di detik 0, di awal tiap adegan, dan di sampul.
+- **Mata wajib terbuka** sepanjang video: detik 0, awal tiap adegan, tengah, akhir, dan sampul. Hanya kedip singkat yang boleh.
 - **Wajib 1080p**: hasil 1080x1920, dan mentahnya juga minimal 1080p. Mentah 720p yang diperbesar tetap buram: bilang ke pemilik dan minta versi yang lebih tajam. Kalau memang tidak ada, katakan jujur saat mengirim.
-- **Tidak boleh patah-patah**: tidak ada gambar dobel, beku, atau zoom yang tersentak.
+- **Tidak boleh patah-patah**: tidak ada gambar dobel, beku, zoom yang cepat, atau ukuran orang yang melompat di potongan.
 - **Tidak ada yang ketinggalan** dari daftar wajib.
 
 Satu baris saja `GAGAL` = perbaiki, buat ulang, QC ulang. Ulangi sampai `SEMUA LULUS`. Jangan kirim video yang masih gagal dengan alasan "cuma sedikit" atau "nanti dibetulkan". QC mesin tidak melihat semuanya, jadi gambar QC tetap harus dibuka: cek ejaan, b-roll nyambung atau tidak, tulisan kena wajah atau tidak.
@@ -90,7 +93,11 @@ Pemilik minta tangan kanannya yang memposting ke TikTok lewat Metricool (25 Dese
 3. Cek `getBrandSettings`: akun yang tersambung harus akun yang dimaksud. Cek `getScheduledPosts` supaya tidak dobel.
 4. Buat jadwalnya, lalu baca lagi `getScheduledPosts` untuk memastikan. Link Drive yang dibuka untuk posting ditutup lagi setelah tayang.
 
-Label "Kemitraan berbayar": pemilik tidak mau, karena takut dikira bot atau beli viewer (25 Desember 2026). Jangan menyalakannya tanpa okenya. Tapi TikTok mewajibkannya untuk konten yang dibayar, jadi klip campaign berbayar juga tidak diposting diam-diam tanpa label: jelaskan, lalu tunggu keputusannya untuk video itu. Jangan pernah membeli atau menawarkan viewer, like, atau follower.
+**Label "Kemitraan berbayar": mati.** Itu keputusan pemilik (ditegaskan 26 Desember 2026), sesudah dijelaskan bahwa TikTok mewajibkannya untuk konten yang dibayar. Hashtag campaign dari brief tetap ditulis lengkap di caption supaya hubungannya kelihatan. Brief atau TikTok meminta labelnya: berhenti dan beri tahu pemilik. Jangan pernah membeli atau menawarkan viewer, like, atau follower.
+
+**Jam tayang** (Metricool, 26 Desember 2026): satu video sehari, Senin sampai Jumat, **17.50 WIB**. Dua video dalam sehari: 11.50 dan 17.50, jarak minimal 6 jam. Cek ulang tiap minggu.
+
+**Lagu.** Lagu terkenal tidak bisa dipasang dari Metricool, dan menempelkannya langsung di file video berisiko dibisukan karena hak cipta. Jadi: beri tahu pemilik satu judul lagu, ia memasangnya dari dalam TikTok saat memposting, volume lagu 10 sampai 15% supaya ucapannya tetap jelas. Lagu yang tidak tersedia untuk akunnya: pilih yang lain.
 
 Paket gratis terbatas jumlah postingnya, jadi hitung sisanya. Jadwal otomatis harian tidak pernah memposting.
 

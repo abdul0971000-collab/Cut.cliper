@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from inti import H, W, Wajah, batas_pejam, beda, info, pembaca
 from rakit import HOOK, Rakit
 
-DOBEL = 60
+DOBEL, LAJU, LOMPAT, KEDIP = 60, .20, .03, .3      # zoom paling cepat 20% per detik, lompatan ukuran di potongan paling besar 3%, mata tertutup paling lama 0,3 detik
 if len(sys.argv) < 4: sys.exit(__doc__)
 r = Rakit(sys.argv[1], sys.argv[2]); C, V = r.C, sys.argv[3]; i = info(V); F = float(r.fps); baris = []
 cek = lambda nama, ok, ket, saran='': baris.append(('LULUS' if ok else 'GAGAL', nama, ket, '' if ok else saran))
@@ -21,7 +21,7 @@ akhir_awal = round(.6 * F); titik = {k for p in r.potong for k in range(p, p + 3
 for k, im in enumerate(pembaca(V, i, kecil=540)):
     g = cv2.cvtColor(cv2.resize(im, (270, 480), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY); d.append(beda(g, lalu) if lalu is not None else 0); lalu = g
     if g.mean() < 8 and k < r.n0 - 3: gelap.append(k)
-    if k <= akhir_awal or k in titik or k % 4 == 0 or r.n0 - 8 <= k < r.n0: wajah[k] = cari(im)
+    if k <= akhir_awal or k in titik or k % 2 == 0 or r.n0 - 8 <= k < r.n0: wajah[k] = cari(im)
     if k in ingin: foto[k] = im.copy()
 n = k + 1; d = np.array(d); cari.tutup()
 
@@ -54,6 +54,11 @@ cek('Tidak ada gambar dobel', not dobel, f"{len(dobel)} gambar" + (f" di detik {
 cek('Tidak membeku', not beku, ', '.join(f'{det(a)}-{det(b)}' for a, b in beku) or 'lancar', 'tutup dengan b-roll atau minta mentah yang utuh')
 p = np.stack([np.array([r.kotak(k)[0], r.kotak(k)[2]]) for k in range(r.N)]); gerak = np.abs(np.diff(p[:, 0] / p[:, 1] * W, n=2, axis=0)); gerak[[k for k in range(len(gerak)) if r.bentuk(k)[1] != 'penuh' or k >= r.n0 - 4]] = 0; skala = np.array([r.zoom[k] * (r.i['w'] / r.bidang(k)[2] if r.bentuk(k)[1] == 'utuh' else 1.8) for k in range(r.N)]); z2 = np.abs(np.diff(skala * W / 2 / skala.mean(), n=2)); y2 = np.abs(np.diff([r.bidang(k)[5] if r.bentuk(k)[1] == 'utuh' else 0 for k in range(r.N)], n=2)); z2 = np.maximum(z2, y2); potong = {q for c in r.potong for q in range(c - 3, c + 3)}
 kasar = [k for k in range(len(z2)) if k not in potong and max(gerak[k], z2[k]) > 9 * 30 / F]; cek('Zoom dan geser halus', not kasar, f'sentakan terbesar {max([max(gerak[k], z2[k]) for k in range(len(z2)) if k not in potong] or [0]):.1f} titik', f"kasar di detik {', '.join(det(k) for k in kasar[:5])}. Perpanjang lamanya zoom")
+ditutup = lambda k: any(b['bentuk'] != 'belah' and (b['a'] + .2) * F <= k <= (b['z'] - .5) * F for b in r.broll)
+laju = np.abs(np.diff(np.log(skala))) * F; cepat = [k for k in range(min(len(laju), r.n0 - 2)) if laju[k] > LAJU and not {k, k + 1} & {q for c in r.potong for q in (c - 1, c, c + 1)} and not ditutup(k)]
+cek('Zoom pelan', not cepat, f'paling cepat {max([laju[k] for k in range(min(len(laju), r.n0 - 2)) if k + 1 not in r.potong] or [0]) * 100:.0f}% per detik, batas {LAJU * 100:.0f}%', f"terlalu cepat di detik {', '.join(det(k) for i, k in enumerate(cepat) if not i or k - cepat[i - 1] > 3)}. Pakai zoom otomatis atau perpanjang lamanya")
+lompat = [(k, skala[k] / skala[k - 1] - 1) for k in r.potong if 0 < k < r.n0 and r.bentuk(k)[1] == r.bentuk(k - 1)[1] and abs(np.log(skala[k] / skala[k - 1])) > LOMPAT and not ditutup(k)]
+cek('Ukuran orang tidak melompat', not lompat, ', '.join(f'{det(k)} ({v * 100:+.0f}%)' for k, v in lompat) or 'rata', 'samakan lebar "area" di kedua adegan, atau tutup potongannya dengan b-roll')
 loncat = [k for k in range(1, min(n, r.n0 - 3)) if k not in potong and d[k] > 14 and d[k] > 5 * np.median(d[max(1, k - 8):k + 9]) and not any(abs(k - m) <= F * .15 for m, _ in r.tr) and not any(min(abs(k / F - b['a']), abs(k / F - b['z'])) < .45 for b in r.broll) and not any(min(abs(k / F - b['a']), abs(k / F - b['z'])) < .35 for b in r.besar) and abs(k / F - HOOK) > .1]
 cek('Tidak ada loncatan aneh', not loncat, ', '.join(det(k) for k in loncat[:5]) or 'tidak ada', 'lihat gambar di detik itu')
 # wajah dobel: potongan mentah yang posenya jauh berbeda tidak bisa dilebur. Diukur di wajahnya: seberapa gagal gambar sesudah potongan digeser menjadi gambar sebelumnya
@@ -78,13 +83,13 @@ if W1:
     ks = sorted(W1); lama, m0 = [], None
     for k in ks + [10 ** 9]:
         if m0 is not None and k - akhir > .35 * F:        # wajah sempat tidak terlihat (membelakangi kamera), itu bukan merem
-            if (akhir - m0) / F > .7: lama.append((m0, akhir))
+            if (akhir - m0) / F > KEDIP: lama.append((m0, akhir))
             m0 = None
         if k < 10 ** 9 and W1[k]['pejam'] > batas and not tertutup(k): m0 = k if m0 is None else m0; akhir = k
         elif m0 is not None:
-            if (akhir - m0) / F > .7: lama.append((m0, akhir))
+            if (akhir - m0) / F > KEDIP: lama.append((m0, akhir))
             m0 = None
-    cek('Tidak merem lama', not lama, ', '.join(f'{det(a)}-{det(b)}' for a, b in lama) or 'hanya kedip biasa', 'tutup dengan b-roll')
+    cek('Mata terbuka sepanjang video', not lama, ', '.join(f'{det(a)}-{det(b)}' for a, b in lama) or 'hanya kedip biasa', 'tutup dengan b-roll')
     ujung = [k for k in W1 if r.n0 - 8 <= k < r.n0 - 2 and not tertutup(k)]; cek('Mata terbuka di akhir', not ujung or any(W1[k]['pejam'] <= batas for k in ujung), 'baik', 'akhiri sedikit lebih cepat atau lambat')
 else: catat('Mata', 'tidak ada wajah di video ini. Pastikan itu memang benar')
 

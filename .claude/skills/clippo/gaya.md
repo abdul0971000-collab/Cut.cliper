@@ -54,7 +54,7 @@ Semua waktu memakai detik **video mentah**.
 | `punya_subtitle` | `true` kalau video sudah ada subtitlenya |
 | `adegan` | `[[detik, "penuh"]]`, lihat bawah. Boleh kosong. `utuh` ke `utuh` dengan `"lama": 1.1` = kotaknya melebar atau menyempit pelan, tidak meloncat |
 | `wajah` | `[[detik, "kiri"\|"kanan"\|0-1]]`, siapa yang diikuti kamera kalau orangnya lebih dari satu |
-| `zoom` | kosongkan = otomatis. Atau `[[detik, besar, lama], ...]`, contoh `[4.2, 1.15, 0.5]` |
+| `zoom` | kosongkan = otomatis. Atau `[[detik, besar, lama], ...]`, contoh `[4.2, 1.07, 1.0]`. Yang terlalu cepat ditolak |
 | `broll` | `[{"dari", "sampai", "file", "bentuk", "ambil", "x", "y"}]`. `bentuk`: `penuh`, `jauh` (kotak dengan latar gelap, untuk video lebar supaya tidak terpotong jadi dekat), atau `belah` (b-roll di atas, orangnya tetap terlihat). Panjangnya minimal 1,2 detik, 0,6 detik terakhir dipakai zoom keluar. `ambil` = mulai dari detik berapa di video b-roll. `x`, `y` = 0 sampai 1, bagian yang diperlihatkan |
 | `besar` | `[{"dari", "sampai", "teks"}]`, menggantikan subtitle selama tampil, jadi waktunya harus pas dengan ucapannya. `"belakang": true` = di belakang orangnya, hanya kalau ada ruang di atas kepala |
 | `angka` | `[{"dari", "sampai", "ke": 1000000, "awalan": "Rp"}]`, angka berjalan naik |
@@ -80,9 +80,9 @@ Semua waktu memakai detik **video mentah**.
 1. Pakai `utuh` dengan `"area": [x, 0, 600, 720]` untuk mentah 1280x720 (atau 900x1080 untuk 1920x1080), `"y": 968`, `"hook_y": 353`, `"jangkar": 0.25`, `sub_y` 1330. Hook setinggi itu karena halaman profil TikTok memotong gambar di atas y 240; lebih tinggi, baris pertamanya hilang di sana. Orangnya besar, ruang hitamnya sedikit, dan masih cukup tajam.
 2. `x` dipilih supaya wajahnya di tengah. Beda kamera, beda `x`: ganti `adegan` **tepat di gambar pergantian kameranya**.
 3. `banding` pakai `"turun": 205`, supaya kartunya tidak menutup rambut.
-4. Orangnya merem lebih dari setengah detik: taruh b-roll di situ, asal ucapannya nyambung.
+4. Orangnya merem lebih dari 0,3 detik: taruh b-roll di situ, asal ucapannya nyambung.
 5. Kata pendek yang tampil kurang dari 0,3 detik ("oke", "gitu"): gabung dengan kata sebelahnya dengan menghapus koma atau titik di file katanya.
-6. **Potongan yang posenya jauh berbeda jangan dilebur**, wajahnya jadi dobel (QC `Wajah tidak dobel di sambungan`). Mulai `adegan` baru tepat di potongan itu dengan `area` sekitar 8% lebih sempit, bergantian. Kalau matanya merem di gambar pertama, tutup dengan b-roll pendek.
+6. **Potongan yang posenya jauh berbeda jangan dilebur**, wajahnya jadi dobel (QC `Wajah tidak dobel di sambungan`). Mulai `adegan` baru tepat di potongan itu dengan lebar `area` yang **sama** (beda paling banyak 3%, lebih dari itu orangnya terlihat melompat), atau tutup dengan b-roll. Kalau matanya merem di gambar pertama, tutup dengan b-roll pendek.
 7. **Cek tiap detik di `sambung` satu per satu**, 0,2 detik sebelum sampai sesudahnya. Kalau tangannya sedang bergerak, tangannya bisa terlihat dobel dan QC mesin tidak menangkapnya. Tutup dengan b-roll yang mulai minimal 0,5 detik sebelumnya.
 
 ### Video lebar yang subtitlenya sudah menempel
@@ -90,7 +90,7 @@ Semua waktu memakai detik **video mentah**.
 1. Ukur dulu kata bawaan yang paling lebar. `area` harus memuatnya, dan kotak setinggi mungkin: lebar area 900 sampai 1100 titik, `"y": 848`, supaya tidak banyak ruang hitam.
 2. Kata bawaan yang terlalu lebar ditutup b-roll `penuh`, lalu katanya ditulis lagi dengan `besar` atau `angka`, supaya tidak ada subtitle yang hilang.
 3. B-roll masuk **sebelum** kata bawaan itu muncul dan keluar **setelah** hilang. `besar` selesai 0,2 detik sebelum b-roll habis. Kalau tidak, dua tulisan bertumpuk.
-4. Ganti `area` dengan `"lama"` 1 detik lebih, mulai sebelum kata lebarnya muncul. Jangan ditaruh di zoom yang sedang bergerak.
+4. Ganti `area` dengan `"lama"` 3 detik atau lebih (yang lebih cepat ditolak QC `Zoom pelan`), mulai sebelum kata lebarnya muncul. Jangan ditaruh di zoom yang sedang bergerak.
 5. Bekas potongan di mentah dilebur otomatis, tulisannya tidak ikut dilebur.
 
 ## B-roll

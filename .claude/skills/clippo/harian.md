@@ -11,6 +11,9 @@ Pemilik minta dicek tiap 24 jam, dan yang salah langsung diperbaiki. Singkat: ba
 4. **Langsung ubah satu hal** untuk video berikutnya, tulis di "Hari ke hari" di `pelajaran.md` tanpa nama akun, jumlah view, atau penghasilan, lalu simpan ke `main`. Hasil perubahan kemarin belum kelihatan: tunggu, jangan menumpuk perubahan baru. Permintaan pemilik yang tetap tidak boleh diubah.
 5. Video yang sudah tayang tidak bisa diubah dan tidak dihapus. Yang diperbaiki adalah video berikutnya.
 
+   **Target mingguan** ada di papan: `data/team/target/TANGGAL-MULAI` = `{mulai, sampai, awal, target}`. Sebutkan tambahan view minggu ini dan kurangnya. Minggunya sudah lewat: buat dokumen baru untuk 7 hari berikutnya, `awal` = total view saat itu, `target` 20000.
+   **Riset siang** (`tim.md` nomor 1 sampai 9) dicatat di `riset.md`. Di cek malam, bandingkan dengan video kita: apa satu hal yang mereka punya dan kita belum.
+
 6. **Teruskan ke anak buah** yang mengerjakannya: penulis (hook, caption), editor (gambar, potongan jeda, b-roll), pemeriksa (memastikan perubahannya benar ada). Caranya lewat "Hari ke hari" di `pelajaran.md`, yang mereka baca sebelum bekerja.
 
 ## Dari grafik ke perbaikan

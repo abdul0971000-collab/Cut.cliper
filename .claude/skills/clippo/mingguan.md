@@ -37,6 +37,8 @@ Bandingkan view dengan jumlah pengikutnya. Akun kecil yang viewnya besar paling 
 
 Tulis ke `pelajaran.md`: tanggal, apa yang ramai, apa yang sepi, apa yang diubah. Pakai perbandingan ("3 kali lebih ramai"), tanpa nama akun, jumlah view, atau penghasilan, karena repo ini publik. Simpan ke `main`.
 
+**Target.** Bandingkan tambahan view minggu ini dengan target 20.000 (papan pantau, bagian Target). Belum sampai: sebutkan kurangnya berapa, satu sebab, dan satu perubahan.
+
 ## 5. Laporan
 
 Pendek, muat satu layar HP:
