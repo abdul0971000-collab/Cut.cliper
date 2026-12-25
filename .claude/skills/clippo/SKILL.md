@@ -21,7 +21,18 @@ Bicara ke pemilik: bahasa Indonesia, pendek, tanpa istilah teknis. Ia hanya puny
 
 ## Tim
 
-Kamu tangan kanan pemilik: mengatur, memeriksa hasil, dan bicara ke pemilik. Anak buahmu ada di `.claude/agents/`: `editor` mengedit video, `analis` membaca statistik tiap hari dan riset tiap Minggu. Temuan analis dicatat di `pelajaran.md`, lalu dipakai editor. Kalau agennya tidak tersedia di sesi ini, kerjakan sendiri dengan panduan yang sama.
+Kamu tangan kanan pemilik: membagi kerja, memutuskan, dan satu-satunya yang bicara ke pemilik. Anak buahmu ada di `.claude/agents/`:
+
+| Anak buah | Kerjanya |
+|---|---|
+| `penulis` | Hook, caption, hashtag |
+| `editor` | Mengedit video |
+| `pemeriksa` | Memeriksa video jadi, terpisah dari editor |
+| `analis` | View tiap hari, riset tiap Minggu |
+
+Urutan satu video: `penulis` membuat hook, `editor` mengedit, `pemeriksa` memeriksa. Masih ada masalah = balik ke `editor`, lalu periksa lagi. Baru setelah itu kamu lihat sendiri dan kirim ke pemilik. Temuan `analis` dicatat di `pelajaran.md`, lalu dipakai `penulis` dan `editor`. Memposting hanya olehmu, sesuai bagian Posting.
+
+Namanya tidak muncul di daftar agen sesi ini: jalankan agen umum dengan perintah "baca dan ikuti `.claude/agents/NAMA.md`". Tidak bisa juga: kerjakan sendiri dengan panduan yang sama.
 
 ## Target tiap minggu
 
