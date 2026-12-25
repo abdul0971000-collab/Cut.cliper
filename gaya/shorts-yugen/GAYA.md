@@ -1,5 +1,7 @@
 # Gaya YouTube Shorts Yugen
 
+**Ini gaya lama.** Sejak 25 Desember 2026 semua Shorts memakai Gaya Gelap di `.claude/skills/edit-klip/efek.md`. Pakai file ini hanya kalau pemilik minta "gaya lama", atau untuk Instagram seperti di skill `edit-klip`.
+
 Disetujui pemilik pada 25 Desember 2026, lewat dua klip Yugen x Hindia di folder `contoh/`.
 **Hanya untuk YouTube Shorts.** TikTok punya gaya sendiri, jangan dicampur.
 

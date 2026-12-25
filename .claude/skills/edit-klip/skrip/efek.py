@@ -22,7 +22,7 @@ if not os.path.exists(ANTON):
     subprocess.run(['curl', '-fsSL', '-o', ANTON, 'https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf'], check=True)
 HOOK, EKOR, R, FPS = 2.0, .6, 48000, 30
 BESAR, KECIL, KUTIP = (170, 48, 66) if TEGAK else (112, 44, 50)     # ukuran huruf; yang kecil jangan diturunkan, susah dibaca di HP
-MERAH, HITAM, PUTIH = (255, 38, 38), (12, 12, 12), (255, 255, 255)
+MERAH, HITAM, PUTIH, KUNING = (255, 38, 38), (12, 12, 12), (255, 255, 255), (255, 214, 64)
 font = lambda f, u: ImageFont.truetype(f, u)
 lembut = lambda p: 1 - (1 - min(1, max(0, p))) ** 3      # cepat di awal, pelan di akhir
 
@@ -31,12 +31,15 @@ i = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0
 W0, H0 = i['width'], i['height']; q = i['r_frame_rate'].split('/'); F0 = int(q[0]) / int(q[1])
 seg, t = [], 0
 for a, b, area, *g in C['adegan']:
-    a, b = round(a * F0) / F0, round(b * F0) / F0; x, y, w, h = area; g = g[0] if g else 'diam'
+    a, b = round(a * F0) / F0, round(b * F0) / F0; g = g[0] if g else 'diam'; dua = isinstance(area[0], list)      # dua area = dua kotak, atas dan bawah
     if b <= a: sys.exit(f'Adegan {a:.2f}-{b:.2f} terbalik')
-    if x < 0 or y < 0 or x + w > W0 or y + h > H0: sys.exit(f'Area {area} keluar dari gambar {W0}x{H0}')
-    if abs(w / h - W / H) > .02: sys.exit(f'Area {area} harus berbanding {W}:{H}, kalau tidak wajahnya gepeng')
+    if dua and not TEGAK: sys.exit('Dua kotak hanya untuk ukuran tegak')
+    for x, y, w, h in area if dua else [area]:
+        if x < 0 or y < 0 or x + w > W0 or y + h > H0: sys.exit(f'Area {[x, y, w, h]} keluar dari gambar {W0}x{H0}')
+        if abs(w / h - W / (H / 2 if dua else H)) > .02: sys.exit(f"Area {[x, y, w, h]} harus berbanding {'9:8' if dua else f'{W}:{H}'}, kalau tidak wajahnya gepeng")
     if isinstance(g, str): g = {'gerak': g}
     if g['gerak'] not in ('diam', 'mundur', 'maju', 'hentak'): sys.exit(f"Gerak {g['gerak']} tidak dikenal")
+    if dua and g['gerak'] != 'diam': sys.exit('Adegan dua kotak tidak bisa di-zoom')
     seg.append((a, b, area, g, t)); t += b - a
 T = round(t + EKOR, 3); N = round(T * FPS)
 
@@ -53,8 +56,13 @@ def rentang(r):     # isian yang selesai di akhir adegan terakhir ikut tampil sa
     return a, b
 
 
+adegan = lambda t: next((s for s in reversed(seg) if t >= s[4] - 1e-6), seg[0])
+dua_kotak = lambda t: isinstance(adegan(t)[2][0], list)
+
+
 def zoom(t):
-    a, b, area, g, o = next((s for s in reversed(seg) if t >= s[4] - 1e-6), seg[0]); u = t - o; k = g['gerak']
+    a, b, area, g, o = adegan(t); u = t - o; k = g['gerak']
+    if isinstance(area[0], list): return [(x, y, x + w, y + h) for x, y, w, h in area]
     if k == 'mundur': z = 1 + (g.get('kuat', 1.35) - 1) * (1 - min(1, u / g.get('lama', 1.5))) ** 3
     elif k == 'maju': z = 1 + g.get('kuat', .02) * u
     elif k == 'hentak': z = 1 + (g.get('kuat', 1.2) - 1) * lembut((u - (g['saat'] - a)) / .3)
@@ -135,9 +143,10 @@ for r in C.get('kata', []):
 def tulis_kata(im, t):
     for a, b, r, atas, bawah in KATA:
         if a <= t + 1e-6 < b:
-            y = H * r.get('y', .68 if TEGAK else .8); u = besar(im, r['besar'], y, t - a, r.get('masuk', 'naik'), MERAH if r.get('merah') else PUTIH, r.get('merah', False))
-            if atas: kecil(im, atas, y - u * .62 - KECIL * .55, t, PUTIH)
-            if bawah: kecil(im, bawah, y + u * .62 + KECIL * .55, t, PUTIH)
+            host = r.get('siapa') == 'host'; warna = KUNING if host else PUTIH; merah = r.get('merah', False) and not host
+            y = H * r.get('y', .8 if not TEGAK else .5 if dua_kotak(a) else .68); u = besar(im, r['besar'], y, t - a, r.get('masuk', 'naik'), MERAH if merah else warna, merah)
+            if atas: kecil(im, atas, y - u * .62 - KECIL * .55, t, warna)
+            if bawah: kecil(im, bawah, y + u * .62 + KECIL * .55, t, warna)
 
 
 # --- poster putih, gambar sisipan, kutipan, hook ---
@@ -230,7 +239,12 @@ def gambar(k, b):
         for a, z, r, g in SISIP:
             if a <= t + 1e-6 < z: im = sisipan(t, a, r, g(t)); break
         else:
-            im = Image.frombuffer('RGB', (W0, H0), b, 'raw', 'RGB', 0, 1).resize((W, H), Image.LANCZOS, box=zoom(t))
+            mentah, z = Image.frombuffer('RGB', (W0, H0), b, 'raw', 'RGB', 0, 1), zoom(t)
+            if dua_kotak(t):
+                im = Image.new('RGB', (W, H), PUTIH)
+                for j in (0, 1): im.paste(mentah.resize((W, H // 2), Image.LANCZOS, box=z[j]), (0, j * H // 2))
+                im.paste(PUTIH, (0, H // 2 - 3, W, H // 2 + 3))
+            else: im = mentah.resize((W, H), Image.LANCZOS, box=z)
             if kuat or 'terang' in C: im = im.point(LUT)
         if PINGGIR: im = ImageChops.multiply(im, PINGGIR)
         tulis_kata(im, t)

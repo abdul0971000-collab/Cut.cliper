@@ -1,9 +1,11 @@
 # YouTube Shorts
 
-**Tegak 1080×1920, 30 fps.** Ada dua gaya yang disetujui. Kalau pemilik menyebut gaya gelap, efek, atau b-roll: pakai `efek.md`. Selain itu pakai gaya biasa di `gaya/shorts-yugen/GAYA.md`. Baca file itu, lalu pakai `gaya/shorts-yugen/shorts.py`.
+**Tegak 1080×1920, 30 fps.** Semua Shorts memakai **Gaya Gelap**: baca `efek.md`, lalu pakai `skrip/efek.py`. Ini keputusan pemilik pada 25 Desember 2026, jadi tidak perlu tanya soal gaya.
 
-- Podcast Yugen: ikuti apa adanya, tidak perlu tanya soal gaya.
-- Video lain: gaya sama, tetapi ganti `label` dan `ajakan` sesuai campaign, dan ukur ulang `potong`.
+- Podcast Yugen: `label` dan `ajakan` wajib, teksnya ada di `contoh/efek-tegak.json`.
+- Video lain: `label` dan `ajakan` disesuaikan dengan campaign, dan area potong diukur ulang.
+- Video yang sudah punya subtitle: pakai sebagian efek saja, lihat "Cocok atau tidak" di `efek.md`.
+- Gaya lama (`gaya/shorts-yugen/GAYA.md`) hanya kalau pemilik minta "gaya lama".
 
 ## Batas
 

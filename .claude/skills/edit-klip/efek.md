@@ -4,10 +4,10 @@ Gaya milik kita sendiri: warna gelap hangat, zoom bergerak, kata besar, b-roll, 
 
 | Platform | Status |
 |---|---|
-| Shorts | **Disetujui pemilik pada 25 Desember 2026**, lewat `contoh/efek-tegak.json`. Langsung kerjakan, jangan tanya soal gaya |
+| Shorts | **Disetujui pemilik pada 25 Desember 2026**, lewat `contoh/efek-tegak.json`. **Gaya utama untuk semua Shorts.** Langsung kerjakan, jangan tanya soal gaya |
 | TikTok, Instagram | belum pernah dilihat pemilik. Kirim satu contoh dulu, lalu tulis keputusannya di sini |
 
-Pakai kalau pemilik menyebut gaya gelap, efek, atau b-roll. Tanpa itu, tetap pakai gaya di file platform.
+Shorts selalu memakai gaya ini, kecuali pemilik minta "gaya lama". TikTok dan Instagram hanya kalau pemilik menyebut gaya gelap, efek, atau b-roll.
 
 ## Susunan yang disetujui
 
@@ -18,6 +18,12 @@ Pakai kalau pemilik menyebut gaya gelap, efek, atau b-roll. Tanpa itu, tetap pak
 5. Satu poster putih untuk istilah atau angka, keluar dengan kilat oranye.
 6. Penutup: layar buram dan kutipan pendek yang diketik.
 7. `warna` `"hangat"`, `pinggir` 0.8, suara asli tanpa efek suara dan tanpa musik.
+
+## Podcast dengan beberapa orang
+
+- Gambar lebar semua orang: dua kotak, tamu di atas dan host di bawah. Dua host: satu di atas, satu di bawah. Isi `adegan` dengan dua area berbanding 9:8. Teks otomatis pindah ke tengah.
+- Kalimat host: `"siapa": "host"`, tulisannya kuning. Tamu putih atau merah.
+- Pembuka tetap satu wajah besar dengan mata terbuka.
 
 ## Pilih efek dari ucapannya
 
@@ -49,13 +55,13 @@ Contoh lengkap: `contoh/efek-tegak.json`. Semua waktu memakai detik video mentah
 | Isian | Arti |
 |---|---|
 | `ukuran` | `1200x720` untuk TikTok, `1080x1920` untuk Reels dan Shorts |
-| `adegan` | `[mulai, selesai, [x, y, lebar, tinggi], gerak]`. Area harus sebanding dengan `ukuran`. Gerak: `diam`, `mundur`, `maju`, `hentak`. Bisa diatur: `{"gerak": "maju", "kuat": 0.02, "pusat": [0.5, 0.38]}` |
+| `adegan` | `[mulai, selesai, [x, y, lebar, tinggi], gerak]`. Area harus sebanding dengan `ukuran`. Dua kotak: `[mulai, selesai, [[area atas], [area bawah]]]`, tanpa gerak. Gerak: `diam`, `mundur`, `maju`, `hentak`. Bisa diatur: `{"gerak": "maju", "kuat": 0.02, "pusat": [0.5, 0.38]}` |
 | `warna` | `"hangat"`, `"tipis"`, atau angka 0 sampai 1 |
 | `pinggir` | seberapa gelap pinggir dan bawah, 0 sampai 1 |
 | `jaga` | `[kiri, atas, kanan, bawah]` di video mentah, selalu terlihat utuh |
 | `hook`, `hook_y` | dua baris, hilang tepat 2 detik. Tegak: `hook_y` menurunkan teks (Reels 100). Mendatar: tinggi tengah kotak, biasanya 418 |
 | `label`, `ajakan` | teks kecil di atas setelah hook hilang, dan pita merah di 3,5 detik terakhir. Isi sesuai campaign. Yugen wajib memakai keduanya, teksnya sama seperti di `gaya/shorts-yugen/GAYA.md` |
-| `kata` | `dari`, `sampai`, `besar`, `atas` dan `bawah` `[[detik, "KATA"]]`, `masuk` (`naik`, `acak`, `robek`, `kedip`), `merah`, `y` (letak, 0 atas sampai 1 bawah) |
+| `kata` | `dari`, `sampai`, `besar`, `atas` dan `bawah` `[[detik, "KATA"]]`, `masuk` (`naik`, `acak`, `robek`, `kedip`), `merah`, `siapa` (`host` untuk kuning), `y` (letak, 0 atas sampai 1 bawah) |
 | `poster` | `dari`, `sampai`, `judul`, `kecil`, dan `angka` atau `gambar` (PNG tanpa latar) |
 | `sisip` | `dari`, `sampai`, lalu salah satu: `gambar`; `video` dengan `ambil` (detik mulai); atau hanya `ambil` untuk mengambil dari video mentah yang sama. Boleh ditambah `area` `[x, y, lebar, tinggi]` dan `kuat` (zoom pelan, misalnya 0.06). Suara b-roll tidak pernah dipakai |
 | `kilat` | daftar detik, taruh tepat di pergantian adegan |

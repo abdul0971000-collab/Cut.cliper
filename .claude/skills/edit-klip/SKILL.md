@@ -17,7 +17,7 @@ Pemilik cukup mengirim video dan satu kata: **tiktok**, **ig**, atau **shorts**.
 
 Baca **satu** file saja, dan jangan campur gayanya. Lalu cari campaign-nya di `campaign.md`. Kalau campaign melarang platform yang diminta, katakan sebelum mengedit.
 
-Kalau pemilik menyebut **gaya gelap**, efek, atau b-roll, baca juga `efek.md` dan pakai gaya di sana. Untuk Shorts gaya itu sudah disetujui.
+**Shorts selalu memakai Gaya Gelap** di `efek.md`. Untuk TikTok dan Instagram, baca `efek.md` hanya kalau pemilik menyebut gaya gelap, efek, atau b-roll.
 
 Kalau aturan bertabrakan: aturan campaign, lalu permintaan terbaru pemilik, lalu skill ini, lalu file gaya lama di repo.
 
