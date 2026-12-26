@@ -29,6 +29,8 @@ Alat Hermoso: `search_tiktok`, `search_instagram`, `search_youtube`, masing-masi
 
 Bandingkan view dengan jumlah pengikutnya. Akun kecil yang viewnya besar paling layak dipelajari. Ambil **polanya**, jangan menyalin videonya. Catat juga tulisan hook di sampulnya, lalu perbarui tabel hook di `gaya.md`: pola baru yang lebih ramai naik, yang kalah di konten pemilik turun.
 
+**Editor yang lagi tren** (diminta pemilik, wajib tiap minggu). Satu pencarian WebSearch: gaya edit video pendek yang sedang banyak dipakai minggu ini, di Indonesia dan luar. Catat paling banyak 3 di `riset.md`: siapa atau gaya apa, ciri potongan, zoom, subtitle, dan b-rollnya, sumbernya, dan apakah kita sudah punya. Yang belum dilihat sendiri videonya ditulis "kata sumber". Pilih **satu** yang paling cocok untuk podcast, usulkan sebagai satu contoh ke pemilik.
+
 ## 4. Perbaiki
 
 - Yang ramai: buat lanjutannya dengan pola sama, topik berbeda.

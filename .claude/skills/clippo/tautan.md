@@ -2,12 +2,18 @@
 
 Pemilik mengirim link di chat, atau menaruhnya di tab **Link** di halaman "Markas klip" (cari lewat `list_artifacts`; datanya di `link/ID`, yang `status` = `antre` belum dikerjakan). Ia bilang "cek link" = kerjakan semua yang antre.
 
-| Siapa | Tugas | Jatah |
+Susunan dari pemilik (26 Desember 2026): pemilik = bos, Claude = bos kedua yang membagi kerja dan mengecek hasilnya.
+
+| Bagian | Pemegang menurut pemilik | Kalau ia belum bisa dipanggil |
 |---|---|---|
-| Claude | Memutuskan, mengedit, QC | sekitar 85% |
-| Gemini | Menonton link, lewat `alat/tonton.py` | sekitar 15%, paling banyak 3 link sehari, satu kali panggil per link |
-| ChatGPT | Pendapat kedua soal hook, dibuka pemilik sendiri dari Markas klip | 0% di sini. API-nya berbayar terpisah dari langganan |
-| CapCut | Sentuhan akhir oleh pemilik di HP | 0%, belum ada sambungan resmi untuk Claude |
+| Menonton link YouTube, mengusulkan potongan (menit mulai dan selesai) | Gemini, lewat `alat/tonton.py`. Paling banyak 3 link sehari, satu panggilan per link | Kunci belum ada: bilang ke pemilik, jangan mengarang isi video |
+| Memilih detik yang bikin betah | ChatGPT | Belum bisa dipanggil dari sini tanpa bayar: Claude yang memilih, dari ucapan yang sudah didengarkan |
+| Mengedit halus seperti profesional | CapCut | Tidak bisa disuruh dari sini: alat edit kita sendiri, termasuk `alat/mulus.py` |
+| QC akhir | Claude | Selalu Claude, juga untuk hasil yang datang dari ChatGPT atau CapCut |
+
+**Jangan mengaku** Gemini, ChatGPT, atau CapCut sudah bekerja kalau yang mengerjakan Claude. Sebutkan siapa yang benar-benar mengerjakan.
+
+**QC berlaku untuk siapa pun yang membuatnya.** Usulan potongan dicek: kalimatnya utuh, menitnya cocok dengan ucapan di video mentah. Video jadi: `periksa.py` dan dilihat sendiri. Belum profesional = balik ke pembuatnya, tidak dikirim ke pemilik.
 
 1. **Jenisnya.** Podcast atau bahan campaign: `momen`. "Edit kayak gini", "contoh": `gaya`. Tidak jelas: `momen`.
 2. `$P alat/tonton.py momen|gaya LINK HASIL.json "catatan"`. Gagal: baca pesannya, jangan diulang terus, dan jangan mengarang isi video yang tidak ditonton.
