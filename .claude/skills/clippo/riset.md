@@ -22,3 +22,18 @@ Terbaru di atas, simpan 7 hari terakhir saja. Hanya pola: tanpa nama akun pemili
 - Bentuk hook yang disebut beberapa sumber: kesalahan umum, keresahan penonton, dan langsung ke kalimat paling tajam tanpa salam. Data TikTok langsung belum ada hari ini.
 - Lagu Inggris: tangga lagu TikTok sedang penuh lagu Natal, jadi cepat basi. Calon yang lebih tenang: "Let Alone The One You Love" dari Olivia Dean. Cek dulu di TikTok sebelum dipakai.
 - Jam ramai menurut Metricool: 18.00, 10.00, dan 12.00 WIB; paling kuat Rabu, Kamis, Jumat.
+
+## Cara edit video produk (26 Desember 2026)
+
+Dari ringkasan hasil pencarian, bukan dari menonton videonya. Bedah per detik video ibu atau ASI yang ramai **tidak ketemu**.
+
+| Yang dipakai | Bukti |
+|---|---|
+| Hook dan tulisan besar di detik pertama; 90% dampak ingatan iklan ada di 6 detik pertama | Resmi, [TikTok Creative Codes](https://ads.tiktok.com/business/library/Creative_Codes_ENG.pdf) |
+| Produk terlihat di detik 3 sampai 6 | Resmi, tapi tips untuk fashion ([TikTok](https://ads.tiktok.com/business/creativecenter/quicktok/online/creative-tips-fashion-apparel/pc/en)) |
+| Panjang 21 sampai 34 detik, adegan bervariasi, ajakan ditulis di layar | Resmi 2021, angkanya soal pembelian, bukan view ([TikTok](https://ads.tiktok.com/business/en-US/blog/creative-that-drives-conversions)) |
+| Gambar berganti tiap 2 sampai 3 detik | Blog pemasaran, bukan data TikTok |
+
+Hati-hati untuk suplemen: iklan tidak boleh memuat pernyataan sembuh dari seseorang (Perbpom 34/2022, lewat blog hukum), dan janji hasil berlebihan dilarang. Jangan menambah janji khasiat di hook, tulisan, atau caption.
+
+Bahan ProtaBumin: 24 kali ganti gambar dalam 47 detik. Setengah awal tiap 3 sampai 4 detik (lambat), detik 16,8 sampai habis tiap 1,6 detik (pas). Suaranya -19 LUFS, terlalu pelan.
