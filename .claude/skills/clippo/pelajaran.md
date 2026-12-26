@@ -38,6 +38,14 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 
 ## Hari ke hari
 
+**26 Desember 2026 malam, topik klip Leo** (rinciannya di `riset.md`, polanya di bagian Hook di `gaya.md`).
+
+- Fakta: klip Leo yang ramai dari akun kecil kebanyakan tips TikTok yang menjawab masalah penonton. Nasihat umum kebanyakan sepi.
+- Untuk pemilih klip akun Leo: **tips TikTok dulu**, lalu cerita dengan perasaan yang jelas. Ini menggantikan urutan lama untuk akun Leo. Tetap dihindari: kabar AI dan ajakan ikut clipping.
+- Panjang yang dituju 25 sampai 35 detik, asal ceritanya utuh.
+- Dugaan sampai terbukti di akun kita: nilai setelah 3 sampai 5 video.
+- `pembuka.py` sekarang menolak pembuka yang lambat. Diuji ke klip lama: dua klip yang dibuka "kalau di case gue" ditolak.
+
 **26 Desember 2026 malam, grafik per detik pertama dari TikTok (3 video).**
 
 - Fakta: di ketiganya, 6 sampai 7 dari 10 penonton pergi sebelum detik ke-3. Yang masih ada setelah detik 6 turun jauh lebih pelan.

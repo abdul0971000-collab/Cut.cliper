@@ -2,6 +2,16 @@
 
 Terbaru di atas, simpan 7 hari terakhir saja. Hanya pola: tanpa nama akun pemilik, jumlah view, atau penghasilan. Yang belum terbukti ditulis "dugaan".
 
+**26 Desember 2026 malam, klip Leo yang ramai dan yang sepi** (data TikTok lewat Firecrawl: view, caption, panjang, dan sebagian sampul. Videonya tidak ditonton)
+
+- 26 klip Leo dari akun clipper lain, sekitar 30 hari terakhir. Yang di atas 20 ribu view ada 5, dan 3 di antaranya **tips TikTok yang menjawab masalah penonton**: [fitur baru dan algoritma, 444 ribu](https://www.tiktok.com/@getsclipp/video/7721901627040386322), [hook yang bikin berhenti scroll, 258 ribu](https://www.tiktok.com/@getsclipp/video/7721562625322093831), [akun mogok, 21 ribu](https://www.tiktok.com/@misaki_zacky/video/7713377708809407765).
+- Awal tahun polanya sama: [syarat followers TikTok Series, 3,3 juta](https://www.tiktok.com/@kunarra24/video/7634699046073994504) dan [alasan joget jarang kena pelanggaran, 1,26 juta](https://www.tiktok.com/@gocliper78/video/7596887578129763592), dari akun 5.542 dan 721 pengikut.
+- Yang sepi: nasihat umum dan ajakan ikut clipping, kebanyakan di bawah 7 ribu.
+- **Bukan jaminan:** akun yang tembus 444 ribu itu juga punya video tips yang cuma 3.400 (51 detik).
+- Panjang yang ramai: 28 sampai 37 detik. Yang akun mogok 69 detik.
+- Di luar Leo, klip nasihat yang ramai punya perasaan yang kuat: [untuk yang lagi struggling, 522 ribu, akun 2.071 pengikut](https://www.tiktok.com/@starrynightsss28/video/7721360463983840530), dan [kerja 3 bulan cuma buat beli 1 HP?, 170 ribu](https://www.tiktok.com/@otakberfik1r/video/7719974295753084180) yang dibuka "kamu kebayang nggak".
+- Cara edit: [panduan editing klip orang bicara](https://vucifer.com/blogs/design-dept/talking-head-video-editing) menyarankan kalimat terkuat ditaruh di depan, jeda dibuang, gambar berganti tiap beberapa detik, dan selesai begitu intinya sampai. Itu pengalaman editor, bukan data TikTok. [Data 13,5 juta klip OpusClip](https://www.opus.pro/research/video-editing-guide-tiktok): 80% memakai subtitle, 6% memakai b-roll. Itu angka pemakaian, bukan bukti view naik.
+
 **26 Desember 2026, riset siang** (2 pencarian web, tidak ada video yang ditonton langsung)
 
 - Video, hook, gaya edit, caption: tidak ada data baru. Pakai catatan di bawah.

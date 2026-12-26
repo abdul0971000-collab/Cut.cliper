@@ -53,6 +53,7 @@ Namanya tidak muncul di daftar agen sesi ini: jalankan agen umum dengan perintah
    QC menemukan `gambar dobel` yang jaraknya teratur (tiap 5 gambar): mentahnya 24 gambar per detik yang dipaksa jadi 30, dan itu terlihat patah. Buang ulangannya sebelum `rapat.py`: `ffmpeg -i VIDEO -vf decimate=cycle=5 -c:v libx264 -crf 12 -c:a copy VIDEO24.mp4`. Waktu katanya tidak berubah.
 4. **Lihat videonya** (ambil beberapa gambar). Catat: sudah ada subtitle atau belum, berapa orang, wajah sedekat apa, resolusi.
 5. **Tulis isian JSON.** Mulai dari `contoh/contoh.json`, arti tiap isian ada di `gaya.md`. Tiap video wajib punya semua bagian di daftar bawah.
+   Begitu `mulai`, `kata`, dan `hook` terisi, cek 2 detik pertamanya: `$P alat/pembuka.py isian.json FOLDER`. Harus lulus semua sebelum mengedit sisanya. Cara membetulkannya di bagian Hook di `gaya.md`.
 6. **Lihat dulu:** `$P alat/rakit.py isian.json uji FOLDER`, buka gambarnya, betulkan yang jelek.
 7. **Buat:** `$P alat/rakit.py isian.json jadi FOLDER HASIL.mp4`.
 8. **QC:** `$P alat/periksa.py isian.json FOLDER HASIL.mp4`, lalu buka gambar QC dan lihat sendiri.

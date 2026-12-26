@@ -17,6 +17,30 @@ Gaya milik sendiri. Cirinya: kata yang sedang diucapkan **distabilo hijau-kuning
 
 ## Hook
 
+### Klip Leo: pilih topik dulu, baru pola
+
+Hook bagus tidak menolong klip yang topiknya sepi. Dari 26 klip Leo buatan clipper lain (26 Desember 2026, rinciannya di `riset.md`):
+
+| Urutan | Topik klip | Hook yang dipakai klip ramai | Dijadikan hook 2 detik |
+|---|---|---|---|
+| 1 | Masalah penonton di TikTok, dan jawabannya | "TERNYATA! Ini fitur TikTok yang bikin konten naik walau videonya jelek" (444 ribu view, akun 1.744 pengikut) | `VIDEO JELEK` / `MALAH NAIK?` |
+| 2 | Kesalahan yang tidak disadari | "Pantes views kamu mogok, ternyata bagian ini nggak pernah dicek!" (21 ribu view) | `PANTES VIEWS MOGOK,` / `INI GAK DICEK` |
+| 3 | Pertanyaan yang sering ditanya orang | "Harus berapa followers kalau mau dapat ya" (3,3 juta view, akun 5.542 pengikut) | `BERAPA FOLLOWERS` / `BIAR [HASILNYA]?` |
+| 4 | Cerita orang dengan perasaan yang jelas | Pola di tabel bawah | Pola di tabel bawah |
+
+Nasihat umum ("jangan menyerah", "penolakan bukan gagal") dan ajakan ikut clipping: kebanyakan di bawah 7 ribu view. Ambil hanya kalau tidak ada pilihan lain, dan beri tahu pemilik.
+
+Isi hook 1 sampai 3: **siapa yang kena + masalahnya + janji jawaban**. Jawabannya wajib ada di klip. Tidak ada jawabannya = jangan pakai pola itu.
+
+### 2 detik pertama
+
+1. Detik 0 langsung bicara, mata terbuka. Tidak ada salam atau "kalau di case gue".
+2. Kata inti hook diucapkan sebelum detik 1,5.
+3. Kalimat terkuat ada di tengah klip: mulai dari situ, asal arti ucapannya tidak berubah.
+4. Cek **sebelum** mengedit: `$P alat/pembuka.py isian.json FOLDER`. Ada `GAGAL` = betulkan `mulai` atau ganti hook dulu.
+
+### Pola untuk cerita dan perasaan
+
 Pakai pola yang terbukti ramai di Indonesia. Coba dari atas, ambil yang **pertama cocok dengan isi klip**. Yang ditiru polanya, bukan kalimatnya.
 
 | Urutan | Pola | Contoh asli yang ramai | Dijadikan hook 2 detik |
@@ -43,6 +67,7 @@ Semua waktu memakai detik **video mentah**.
 
 | Isian | Arti |
 |---|---|
+| `hook_inti` | hanya kalau hook memakai kata lain yang artinya sama. Isi kata yang memang diucapkan, misalnya hook "BOCAH", ucapannya "anak kecil" |
 | `sambung` | daftar detik dari `rapat.py`. Sambungannya dibuat menyatu, wajahnya tidak terlihat dobel |
 | `platform` | `tiktok`, `shorts`, atau `instagram`. Letak tulisan ikut menyesuaikan |
 | `sumber` | nama file mentah di FOLDER |

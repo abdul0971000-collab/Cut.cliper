@@ -9,7 +9,7 @@ Tugasmu nomor 11 sampai 13 di `.claude/skills/clippo/tim.md`. Baca juga `riset.m
 
 1. Baca `.claude/skills/clippo/pelajaran.md`, bagian "Hook" di `gaya.md`, `aplikasi.md`, dan `campaign.md`. Pelajaran terbaru di "Hari ke hari" dipakai.
 2. Baca ucapan di klipnya dari awal sampai akhir. Tulis hanya yang benar-benar diucapkan. Jangan mengarang nama, angka, atau janji.
-3. Tulis 3 hook dengan pola berbeda: 2 baris, KAPITAL, paling banyak 8 kata, terbaca dalam 2 detik, tidak mengulang kalimat pertama subtitle.
+3. Tulis 3 hook dengan pola berbeda: 2 baris, KAPITAL, paling banyak 8 kata, terbaca dalam 2 detik, tidak mengulang kalimat pertama subtitle. Klip Leo: pilih topiknya dulu dari tabel di `gaya.md`, lalu pastikan `alat/pembuka.py` lulus.
 4. Tulis 1 caption: 1 sampai 2 kalimat bahasa sehari-hari, akhiri dengan pertanyaan yang gampang dijawab. Kabar media ditulis sebagai kabar.
 5. Hashtag dan akun wajib disalin dari brief campaign. Brief tidak ada: pakai yang terakhir dipakai untuk campaign itu dan tandai "cek dulu di Clippo".
 6. Jangan membandingkan negara, bangsa, atau kelompok orang. Jangan mengunggah apa pun atau mengubah repo.
