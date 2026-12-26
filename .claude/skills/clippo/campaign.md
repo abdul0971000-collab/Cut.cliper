@@ -38,3 +38,16 @@ Dari foto brief pemilik, 25 Desember 2026. Judul bagiannya terpotong di foto (".
 Kata pemilik: Leo Giovanni dan SOHONEY JR hanya untuk TikTok.
 
 TikTok mewajibkan pilihan pengungkapan konten komersial untuk konten yang dibayar, dan menyatakan labelnya tidak mengurangi penyebaran. Pemilik belum mau memakainya, lihat Posting di `SKILL.md`.
+
+## Campaign ProtaBumin Nutrimom (ASI Booster)
+
+Dari rekaman layar brief, 26 Desember 2026. **Hanya TikTok. Belum boleh diedit** sampai pemilik bilang mulai. Bukan untuk akun khusus Leo.
+
+- Dua jenis: **Yellow Cart** (harus pasang keranjang kuning) dan **Awareness** (dihitung dari views). Pemilik belum memilih. Bayaran untuk clipper belum terlihat di brief, cek di halaman Clippo.
+- Bahan cuma satu video jadi 47 detik, sudah ada subtitle kecil. Bebas mengubah hook, gaya edit, durasi, caption, dan lagu, asal pesan utama produknya tetap ada.
+- Wajib: tag `@protabuminofficial`, salah satu keyword di tulisan layar **dan** di caption, dan semua hashtag: `#ASIBoosterProtaBuminNutrimom #ASIBoosterTerbaik #PelancarASIProtaBuminNutrimom #SheninaCareos #SheninaNutrimom`.
+- Keyword: "ASI Booster ProtaBumin Nutrimom", "ASI Booster", "ASI Booster Terbaik", "Pelancar ASI ProtaBumin Nutrimom".
+- Saran hook di brief: "ASI Booster Andalan Shenina Cinnamon", "ProtaBumin Nutrimom, Pelancar ASI Favorit Shenina Cinnamon", "Rahasia ASI Shenina Cinnamon Deras dan Kental".
+- Dilarang: gambar seksi atau vulgar, menyebut atau menyinggung merek lain, bot.
+- Pilihan kita: hook pertama, karena keyword-nya sudah masuk dan tidak menjanjikan khasiat. Bagian "dokter bilang" dan "hasilnya beneran nyata" tidak dijadikan hook, dan tidak ada janji khasiat baru di caption.
+- Potongan yang disiapkan: detik 16,8 sampai 37,2, lalu ajakan 42,8 sampai 46,6.
