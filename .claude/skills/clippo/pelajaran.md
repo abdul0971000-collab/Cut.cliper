@@ -93,3 +93,10 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 ## Minggu ke minggu
 
 Belum ada. Riset pertama mengisi bagian ini.
+
+## 27 Desember 2026: klip Drive sering kembar
+
+- Judul file di Drive tidak menjamin isinya beda. Dari 4 klip tips TikTok, dua isinya sama persis dan satu mengulang obrolan yang sudah tayang. Dengarkan dulu semuanya sebelum mengedit.
+- Sudah dipakai: cerita "akun yang cuma fokus dua topik, klipnya gampang ramai".
+- Sebelum merender, samakan lebar `area` di semua adegan (beda paling banyak 3%). Kalau tidak, videonya gagal QC dan harus dirender ulang.
+- Kartu kata besar jangan menutup satu layar penuh. Muka Leo harus tetap tampak.
