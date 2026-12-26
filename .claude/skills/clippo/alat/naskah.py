@@ -1,7 +1,7 @@
 """Naskah video: rencana lengkap per detik, dicek dulu sebelum dibuat, lalu dibuat sampai lulus QC. Satu isian untuk semuanya.
 
   PYTHON naskah.py cek  ISIAN.json FOLDER              -> tabel naskah + daftar LULUS/GAGAL (di bawah 1 menit)
-  PYTHON naskah.py jadi ISIAN.json FOLDER HASIL.mp4    -> cek, halus 60 gambar, kedip, dasar, kartu, gabung, QC (10-20 menit, jalankan di latar)
+  PYTHON naskah.py jadi ISIAN.json FOLDER HASIL.mp4    -> cek, halus 60 gambar, kedip, dasar, kartu, gabung, QC (15-25 menit, jalankan di latar)
   PYTHON naskah.py lihat ISIAN.json FOLDER 1.2,3.4     -> contoh gambar di detik itu, sesudah "jadi" pernah jalan
 
 Isian harus punya "kartu" (boleh kosong: []), artinya semua tulisan digambar gaya kartu. Yang berubah cuma tulisan: gambarnya tidak dihitung ulang.
@@ -128,4 +128,4 @@ if __name__ == '__main__':
         C, r, H = cek(a[1], a[2])
         if r: t = tabel(C, r, a[2]); open(os.path.splitext(a[1])[0] + '-naskah.md', 'w', encoding='utf-8').write(t); print(t)
         ok = lapor(H); print('NASKAH LULUS' if ok else 'BELUM LULUS'); sys.exit(0 if ok else 1)
-    (jadi if a[0] == 'jadi' else lihat)(*a[1:4])
+    (jadi if a[0] == 'jadi' else lihat)(os.path.abspath(a[1]), os.path.abspath(a[2]), os.path.abspath(a[3]) if a[0] == 'jadi' else a[3])

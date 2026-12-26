@@ -1,6 +1,6 @@
 # Naskah
 
-Naskah = rencana seluruh video, detik per detik, ditulis dan dicek **sebelum** videonya dibuat. Memperbaiki naskah cuma hitungan detik; memperbaiki video jadi 10 sampai 20 menit.
+Naskah = rencana seluruh video, detik per detik, ditulis dan dicek **sebelum** videonya dibuat. Memperbaiki naskah cuma hitungan detik; memperbaiki video jadi 15 sampai 25 menit.
 
 Pemilik cukup mengirim video. Yang lain dikerjakan di sini tanpa bertanya: hook, tulisan, kartu, b-roll, zoom, caption, lagu, dan jam tayang. Yang boleh ditanya cuma dua: campaign yang benar-benar tidak jelas, dan izin menyalin file Drive.
 
@@ -55,7 +55,7 @@ $P alat/naskah.py lihat ISIAN.json FOLDER 1.2,3.4
 ```
 
 - `cek` mencetak tabel naskah dan menyimpannya di `ISIAN-naskah.md`.
-- `jadi` mengecek dulu, lalu menghaluskan, membuat gambar dasar, menggambar tulisan, menggabung, dan QC. Jalankan di latar. Yang berubah cuma tulisan (`hook`, `kartu`, `besar`): gambar dasarnya dipakai lagi, jadi jauh lebih cepat.
+- `jadi` mengecek dulu, lalu menghaluskan, membuat gambar dasar, menggambar tulisan, menggabung, dan QC. Jalankan di latar. Yang berubah cuma tulisan (`hook`, `kartu`, `besar`): gambar dasarnya dipakai lagi, jadi cuma sekitar 5 menit.
 - `lihat` memotret detik tertentu tanpa membuat video, sesudah `jadi` pernah jalan.
 - `Tidak menyinggung` berstatus `LIHAT`: baca kalimatnya. Membandingkan negara, bangsa, atau kelompok orang = jangan dipakai.
 
