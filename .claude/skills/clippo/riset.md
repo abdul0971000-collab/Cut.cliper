@@ -47,3 +47,14 @@ Dari ringkasan hasil pencarian, bukan dari menonton videonya. Bedah per detik vi
 Hati-hati untuk suplemen: iklan tidak boleh memuat pernyataan sembuh dari seseorang (Perbpom 34/2022, lewat blog hukum), dan janji hasil berlebihan dilarang. Jangan menambah janji khasiat di hook, tulisan, atau caption.
 
 Bahan ProtaBumin: 24 kali ganti gambar dalam 47 detik. Setengah awal tiap 3 sampai 4 detik (lambat), detik 16,8 sampai habis tiap 1,6 detik (pas). Suaranya -19 LUFS, terlalu pelan.
+
+## Menggabungkan zoom, subtitle, SFX, dan b-roll (27 Desember 2026)
+
+Sumbernya tiga panduan pembuat aplikasi edit, jadi ini kebiasaan kerja mereka, bukan bukti view naik: [Jupitrr](https://jupitrr.com/how-to/edit-talking-head-videos), [Moonshot](https://makemoonshot.co/sound-effects-for-reels), [ChatCut](https://chatcut.io/blog/how-to-add-sound-effects-to-video), dan [rencana b-roll ChatCut](https://chatcut.io/blog/ai-b-roll-planning-for-talking-head-videos).
+
+- Urutan: subtitle, buang jeda, b-roll, zoom, SFX paling akhir. B-roll sebelum jeda dibuang membuat semua waktunya harus diatur ulang.
+- Subtitle 3 sampai 4 kata sekali tampil. B-roll mulai pas, atau setengah detik sebelum, bendanya disebut.
+- Tiap lapisan punya satu tugas. Kalau tidak ada yang berubah di layar, tidak perlu SFX.
+- SFX: wush untuk b-roll masuk dan zoom, pop untuk kartu atau tulisan besar. Puncak bunyinya tepat di gambar berganti, jadi filenya mulai 2 sampai 5 gambar lebih awal. Lebih pelan 8 sampai 15 dB dari suara orangnya, jangan menimpa kata inti.
+- Zoom hanya di beberapa momen. Zoom keluar di akhir b-roll adalah kebiasaan kita sendiri, tidak disebut di sumber.
+- `efek_suara` di alat kita baru punya wush di b-roll dan transisi, belum ada pop. Tetap mati sampai pemilik mendengar contohnya dan setuju.
