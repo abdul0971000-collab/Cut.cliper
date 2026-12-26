@@ -388,6 +388,7 @@ class Rakit:
 
     # --- gambar mentah, sudah dibersihkan dari gambar kembar ---
     def mentah(s):
+        batas = {*s.baca['ganti'], *s.potong, *s.sambung}      # gambar di dua sisi potongan tidak pernah dicampur
         kembar = set(s.baca['kembar']); antre = deque(); k = 0; alir = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST); akhir = None
 
         def antara(a, b):       # gambar di tengah dua gambar, dari arah gerak tiap titik
@@ -399,7 +400,7 @@ class Rakit:
             for _ in range(s.buka): yield dep; k += 1
         while dep is not None:
             nanti = next(sumber, None); im = dep
-            if k in kembar and nanti is not None and k + 1 not in kembar and k + 1 not in s.baca['ganti'] and k not in s.baca['ganti']: im = antara(lalu, nanti)
+            if k in kembar and nanti is not None and k + 1 not in kembar and not {k, k + 1} & batas: im = antara(lalu, nanti)
             if k + 1 in s.sambung: s.tahan[k + 1] = im.copy()
             yield im; lalu, dep, akhir = dep, nanti, im; k += 1
         for _ in range(max(0, s.N - k)): yield akhir
