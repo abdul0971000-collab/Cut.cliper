@@ -18,6 +18,7 @@ def rife(*a):
 
 def ruas(gbr, fps, awal):
     """Gambar satu ruas tanpa potongan, mulai di gambar ke-awal. Hasilnya (nomor gambar 60, gambar)."""
+    h0, w0 = gbr[0].shape[:2]; gbr = [cv2.copyMakeBorder(v, 0, -h0 % 32, 0, -w0 % 32, cv2.BORDER_REPLICATE) for v in gbr]      # alat ini merusak gambar kalau lebarnya bukan kelipatan 32
     n, naik = len(gbr), Fraction(KE) / fps; j0, j1 = math.ceil(awal * naik), math.ceil((awal + n) * naik); K = tempfile.mkdtemp(dir=tempfile.gettempdir())
     try:
         a, b = f'{K}/a', f'{K}/b'; os.mkdir(a); os.mkdir(b); saat = [Fraction(j) / naik - awal for j in range(j0, j1)]      # letak tiap gambar baru di antara gambar lama
@@ -32,7 +33,10 @@ def ruas(gbr, fps, awal):
             for q in range(m): cv2.imwrite(f'{a}/{q:06d}.png', pakai[min(q, len(pakai) - 1)], [cv2.IMWRITE_PNG_COMPRESSION, 1])
             rife('-i', a, '-o', b, '-n', str(int(m * naik)), '-f', '%06d.png')
             for u in [u for u in saat if u >= p]: hasil[u] = cv2.imread(f'{b}/{int((u - p) * naik) + 1:06d}.png')
-        return [hasil[u] for u in saat]
+        for u in saat:          # gambar baru harus mirip kedua tetangganya. Kalau tidak, hasilnya rusak
+            k = int(u); x, y = gbr[k], gbr[min(k + 1, n - 1)]; c = lambda v: cv2.resize(v, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA)
+            if hasil[u] is None or cv2.absdiff(c(hasil[u]), c(x)).mean() > 3 + 1.3 * cv2.absdiff(c(x), c(y)).mean(): sys.exit(f'Gambar tambahan rusak di gambar {awal + k}. Jangan dipakai')
+        return [hasil[u][:h0, :w0] for u in saat]
     finally: shutil.rmtree(K)
 
 
