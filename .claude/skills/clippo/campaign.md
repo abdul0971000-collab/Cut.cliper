@@ -41,7 +41,7 @@ TikTok mewajibkan pilihan pengungkapan konten komersial untuk konten yang dibaya
 
 ## Campaign ProtaBumin Nutrimom (ASI Booster)
 
-Dari rekaman layar brief, 26 Desember 2026. **Hanya TikTok. Belum boleh diedit** sampai pemilik bilang mulai. Bukan untuk akun khusus Leo.
+Dari rekaman layar brief, 26 Desember 2026. **Hanya TikTok.** Bukan untuk akun khusus Leo.
 
 - Dua jenis: **Yellow Cart** (harus pasang keranjang kuning) dan **Awareness** (dihitung dari views). Pemilik belum memilih. Bayaran untuk clipper belum terlihat di brief, cek di halaman Clippo.
 - Bahan cuma satu video jadi 47 detik, sudah ada subtitle kecil. Bebas mengubah hook, gaya edit, durasi, caption, dan lagu, asal pesan utama produknya tetap ada.
@@ -50,6 +50,7 @@ Dari rekaman layar brief, 26 Desember 2026. **Hanya TikTok. Belum boleh diedit**
 - Saran hook di brief: "ASI Booster Andalan Shenina Cinnamon", "ProtaBumin Nutrimom, Pelancar ASI Favorit Shenina Cinnamon", "Rahasia ASI Shenina Cinnamon Deras dan Kental".
 - Dilarang: gambar seksi atau vulgar, menyebut atau menyinggung merek lain, bot.
 - Pilihan kita: hook pertama, karena keyword-nya sudah masuk dan tidak menjanjikan khasiat. Bagian "dokter bilang" dan "hasilnya beneran nyata" tidak dijadikan hook, dan tidak ada janji khasiat baru di caption.
+- Caption untuk campaign ini boleh panjang (permintaan pemilik, 26 Desember 2026): buka dengan perasaan ibu, lalu isi 5 in 1, keyword utama, pertanyaan untuk komentar, tag, dan semua hashtag.
 - Potongan yang disiapkan: detik 16,8 sampai habis (sekitar 30 detik), utuh.
 
 Aturan dari halaman Clippo (rekaman layar kedua, 26 Desember 2026). **Satu saja dilanggar, tidak dibayar:**
