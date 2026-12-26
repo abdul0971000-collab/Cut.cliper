@@ -15,4 +15,12 @@ S=https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models
 for n in sherpa-onnx-whisper-turbo sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12; do
   [ -f "$n/lengkap" ] || { curl -fsSL --retry 3 "$S/$n.tar.bz2" | tar xj; touch "$n/lengkap"; }
 done
+[ -s rife/rife-v4.6/flownet.bin ] || { python3 - <<'P'
+import io, os, urllib.request, zipfile
+n = 'rife-ncnn-vulkan-20221029-ubuntu'; z = zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(f'https://github.com/nihui/rife-ncnn-vulkan/releases/download/20221029/{n}.zip').read()))
+for f in ('LICENSE', 'rife-ncnn-vulkan', 'rife-v4.6/flownet.param', 'rife-v4.6/flownet.bin'):
+    os.makedirs(os.path.dirname('rife/' + f), exist_ok=True); open('rife/' + f, 'wb').write(z.read(f'{n}/{f}'))
+os.chmod('rife/rife-ncnn-vulkan', 0o755)
+P
+}
 echo "Siap. PYTHON=$A/v/bin/python"
