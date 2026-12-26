@@ -40,7 +40,7 @@ Aturan:
 
 - `fokus` 0,4 sampai 0,7. Lihat tepi rambut, telinga, dan tangan yang bergerak: tidak boleh ada garis terang atau bagian yang ikut buram. Ada layar atau barang campaign yang harus terbaca: kecilkan atau matikan.
 - `lambat` 0,5 sampai 0,8, hanya b-roll. Tidak pernah untuk orang yang sedang bicara, nanti bibir dan suaranya tidak pas.
-- `kedip.py` menolak mata tertutup lebih dari 0,36 detik: tutup dengan b-roll.
+- `kedip.py` menolak mata tertutup lebih dari 0,38 detik: tutup dengan b-roll.
 - Lihat setiap potongan gambar demi gambar. QC mesin pernah meluluskan satu gambar yang tercampur di potongan.
 
 **Status:** alatnya terpasang. Contoh pertama masih diuji dan belum dilihat pemilik, jadi belum dipakai di semua video. Jawabannya dicatat di `pelajaran.md`.

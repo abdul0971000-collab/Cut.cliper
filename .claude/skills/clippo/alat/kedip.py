@@ -1,4 +1,4 @@
-"""Kedip yang agak lama (0,28 sampai 0,36 detik) dibuat secepat kedip biasa. Yang diubah hanya waktunya, wajahnya tidak digambar ulang.
+"""Kedip yang agak lama (0,28 sampai 0,38 detik) dibuat secepat kedip biasa. Yang diubah hanya waktunya, wajahnya tidak digambar ulang.
   PYTHON kedip.py ISIAN60.json FOLDER    -> sesudah mulus.py. Video baru di FOLDER, isiannya langsung memakai video itu
 """
 import json, math, os, shutil, sys, tempfile
@@ -30,12 +30,12 @@ def jalan():
     D = sys.argv[2]; C = json.load(open(sys.argv[1], encoding='utf-8')); r = Rakit(sys.argv[1], D); F = float(r.fps); S = os.path.join(D, C['sumber']); i = info(S); batas = sorted({r.m0 + k / F for k in {*r.potong, *r.sambung, r.n0}}); peta = {}
     if F < 50: sys.exit('Jalankan mulus.py dulu')
     for a, z in cari(S, i, r, F):
-        c, lama = (a + z) / 2, z - a; kuat = (lama / TUJUAN - 1) * RENTANG / (2 * math.pi)
-        if kuat > .04: print(f'Mata tertutup {lama:.2f} detik di {a:.2f}: terlalu lama untuk alat ini, tutup dengan b-roll'); continue
+        c, lama = (a + z) / 2, z - a; kuat = min(.04, (lama / TUJUAN - 1) * RENTANG / (2 * math.pi)); jadi = lama / (1 + 2 * math.pi * kuat / RENTANG)      # digeser lebih dari 0,04 detik, bibirnya mulai tidak pas
+        if jadi > .28: print(f'Mata tertutup {lama:.2f} detik di {a:.2f}: terlalu lama untuk alat ini, tutup dengan b-roll'); continue
         if any(c - RENTANG / 2 - .02 < b < c + RENTANG / 2 + .02 for b in batas): print(f'Kedip di {a:.2f} terlalu dekat potongan, tutup dengan b-roll'); continue
         n = range(math.ceil((c - RENTANG / 2) * F), math.floor((c + RENTANG / 2) * F) + 1)
         if set(n) & set(peta): print(f'Kedip di {a:.2f} terlalu dekat kedip lain, tutup dengan b-roll'); continue
-        peta.update({q: (q / F + kuat * math.sin(2 * math.pi * (q / F - c) / RENTANG)) * F for q in n}); print(f'Kedip di {a:.2f}: {lama:.2f} jadi sekitar {TUJUAN} detik')
+        peta.update({q: (q / F + kuat * math.sin(2 * math.pi * (q / F - c) / RENTANG)) * F for q in n}); print(f'Kedip di {a:.2f}: {lama:.2f} jadi sekitar {jadi:.2f} detik')
     if not peta: print('Tidak ada kedip yang diubah'); return
     perlu = {q + d for s in peta.values() for q in [int(s)] for d in (0, 1)}; g = {k: im.copy() for k, im in enumerate(pembaca(S, i)) if k in perlu}; K = tempfile.mkdtemp()
 
