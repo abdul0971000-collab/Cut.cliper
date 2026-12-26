@@ -22,5 +22,7 @@ Dua jalan. Panel efek HyperFrames (konektor HeyGen) tidak bisa dipakai dari Clau
 - Mata orang di b-roll juga harus terbuka. Lihat dari dekat, bukan dari lembar kecil: kacamata yang memantulkan laptop kelihatan seperti merem.
 - B-roll berbaju atau berlatar putih: beri bayangan gelap tipis di belakang subtitle.
 - Render HyperFrames dimulai hanya setelah video dasarnya benar-benar baru. Cek jam filenya, jangan mengandalkan tulisan di log.
+- Sambungan jeda yang tangannya berbayang: suaranya tetap, gambarnya dipotong di saat tangan diam dan mata terbuka (cari dua gambar yang paling mirip), lalu dihaluskan ulang.
+- Saat menggabung suara, jangan pakai `-shortest`: satu gambar hitam terakhir ikut hilang.
 
-Status: contoh ProtaBumin dikirim 26 Desember 2026, menunggu jawaban pemilik.
+Status: contoh ProtaBumin dan contoh Leo (cerita anak bawa bapaknya) dikirim 26 Desember 2026, menunggu jawaban pemilik.
