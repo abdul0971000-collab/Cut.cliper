@@ -9,7 +9,7 @@ from inti import ALAT, H, W, info, pembaca
 from rakit import Rakit
 
 RIFE = f'{ALAT}/rife'
-kali = lambda fps: Fraction(60, round(fps))      # 23,976 dihitung seperti 24, supaya hitungannya pendek
+kali = lambda fps: Fraction(60, round(fps)) if fps < 50 else Fraction(1)      # 23,976 dihitung seperti 24, supaya hitungannya pendek
 
 
 def rife(*a):
@@ -63,24 +63,26 @@ def orang(S, T, i, F, potong, x0, x1):
 def jalan():
     if len(sys.argv) < 4: sys.exit(__doc__)
     C = json.load(open(sys.argv[1], encoding='utf-8')); D = sys.argv[2]; r = Rakit(sys.argv[1], D); F = r.fps
-    if F >= 50: sys.exit('Videonya sudah 50 gambar per detik atau lebih, tidak perlu')
     S = os.path.join(D, C['sumber']); i = info(S); m0 = round(Fraction(r.m0).limit_denominator(100000) * F); dasar = os.path.splitext(C['sumber'])[0]
     potong = sorted({m0 + k for k in r.potong} | {m0 + k for k in r.sambung} | {m0 + r.n0}); KE = F * kali(F); jepit = lambda t: float(math.ceil(round(t * float(F)) * kali(F)) / KE)      # waktu potongan pindah ke gambar 60 yang pas
     x0, x1 = 0, i['w']
     if all(a[1] == 'utuh' for a in r.adegan):       # yang dihitung hanya bagian yang tampil, supaya cepat
         ar = [a[2].get('area') for a in r.adegan]
         if all(ar): x0, x1 = max(0, int(min(a[0] for a in ar)) - 32) // 2 * 2, min(i['w'], int(max(a[0] + a[2] for a in ar)) + 32) // 2 * 2
-    nama = f'{dasar}-60.mov'; T = os.path.join(D, nama)
-    if not (os.path.exists(T) and os.path.getmtime(T) > os.path.getmtime(S)): orang(S, T, i, F, potong, x0, x1)
+    nama = f'{dasar}-60.mov' if F < 50 else C['sumber']; T = os.path.join(D, nama)
+    if F < 50 and not (os.path.exists(T) and os.path.getmtime(T) > os.path.getmtime(S)): orang(S, T, i, F, potong, x0, x1)
     for b in C.get('broll', []):
         f = os.path.join(D, b['file'])
-        if f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')) or (v := info(f))['fps'] >= 50: continue
+        lambat = float(b.pop('lambat', 1))
+        if not .5 <= lambat <= 1: sys.exit('lambat: 0.5 sampai 1')
+        if f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')) or (v := info(f))['fps'] * lambat >= 50: continue
+        laju = Fraction(60, max(1, round(60 / (float(v['fps']) * lambat)))) if lambat < 1 else v['fps']; lambat = float(laju / v['fps'])       # gerak lambat: gambar aslinya direnggangkan, sela-selanya diisi gambar baru
         penuh = b.get('bentuk', 'penuh') == 'penuh'; w1 = min(v['w'], round(v['h'] * W / H)) if penuh else v['w']; x1 = round((v['w'] - w1) * b.get('x', .5)); sk = min(1, max(W / w1, H / v['h'] if penuh else 0) * 1.15); w, h = round(w1 * sk / 2) * 2, round(v['h'] * sk / 2) * 2; lama = b['sampai'] - b['dari'] + .5; mulai = b.get('ambil', 0); g = []
-        baru = f"{os.path.splitext(b['file'])[0]}-60-{mulai}-{lama:.2f}.mp4"; B = os.path.join(D, baru); b['file'] = baru; b['ambil'] = 0
+        baru = f"{os.path.splitext(b['file'])[0]}-60-{mulai}-{lama:.2f}{f'-lambat{lambat:.2f}' if lambat < 1 else ''}.mp4"; B = os.path.join(D, baru); b['file'] = baru; b['ambil'] = 0
         if os.path.exists(B): continue
-        for im in pembaca(f, v, mulai, lama): g.append(cv2.resize(im[:, x1:x1 + w1], (w, h), interpolation=cv2.INTER_AREA))      # hanya bagian yang tampil
+        for im in pembaca(f, v, mulai, lama * lambat): g.append(cv2.resize(im[:, x1:x1 + w1], (w, h), interpolation=cv2.INTER_AREA))      # hanya bagian yang tampil
         p = tulis(B + '.mp4', w, h, KE)
-        for im in ruas(g, v['fps'], 0): p.stdin.write(im.tobytes())
+        for im in ruas(g, laju, 0): p.stdin.write(im.tobytes())
         p.stdin.close()
         if p.wait(): sys.exit(f'Gagal menulis {baru}')
         os.replace(B + '.mp4', B)

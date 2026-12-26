@@ -55,7 +55,7 @@ Semua waktu memakai detik **video mentah**.
 | `adegan` | `[[detik, "penuh"]]`, lihat bawah. Boleh kosong. `utuh` ke `utuh` dengan `"lama": 1.1` = kotaknya melebar atau menyempit pelan, tidak meloncat |
 | `wajah` | `[[detik, "kiri"\|"kanan"\|0-1]]`, siapa yang diikuti kamera kalau orangnya lebih dari satu |
 | `zoom` | kosongkan = otomatis. Atau `[[detik, besar, lama], ...]`, contoh `[4.2, 1.07, 1.0]`. Yang terlalu cepat ditolak |
-| `broll` | `[{"dari", "sampai", "file", "bentuk", "ambil", "x", "y"}]`. `bentuk`: `penuh`, `jauh` (kotak dengan latar gelap, untuk video lebar supaya tidak terpotong jadi dekat), atau `belah` (b-roll di atas, orangnya tetap terlihat). Panjangnya minimal 1,2 detik, 0,6 detik terakhir dipakai zoom keluar. `ambil` = mulai dari detik berapa di video b-roll. `x`, `y` = 0 sampai 1, bagian yang diperlihatkan |
+| `broll` | `[{"dari", "sampai", "file", "bentuk", "ambil", "x", "y"}]`. `bentuk`: `penuh`, `jauh` (kotak dengan latar gelap, untuk video lebar supaya tidak terpotong jadi dekat), atau `belah` (b-roll di atas, orangnya tetap terlihat). Panjangnya minimal 1,2 detik, 0,6 detik terakhir dipakai zoom keluar. `ambil` = mulai dari detik berapa di video b-roll. `lambat` = 0,5 sampai 1, gerak lambat yang tetap halus, wajib lewat `mulus.py` (`capcut.md`). `x`, `y` = 0 sampai 1, bagian yang diperlihatkan |
 | `besar` | `[{"dari", "sampai", "teks"}]`, menggantikan subtitle selama tampil, jadi waktunya harus pas dengan ucapannya. `"belakang": true` = di belakang orangnya, hanya kalau ada ruang di atas kepala |
 | `angka` | `[{"dari", "sampai", "ke": 1000000, "awalan": "Rp"}]`, angka berjalan naik |
 | `banding` | `{"dari", "kiri": [JUDUL, besar, kecil, uang], "kanan": [...]}`. Dua kartu di atas orangnya, yang kanan distabilo. Taruh saat orangnya mulai menyimpulkan. Angkanya harus dari ucapan di klip |
@@ -63,6 +63,7 @@ Semua waktu memakai detik **video mentah**.
 | `sampul` | detik untuk gambar sampul (di dalam 2 detik pertama), kalau yang otomatis tulisannya setengah pudar |
 | `transisi` | `[{"saat", "jenis"}]`. `kilat` = cahaya, `sapu` = geser cepat, paling banyak 3. Boleh kosong: zoom keluar b-roll dan sambungan lembut sudah otomatis. Untuk pembicara tenang, kosongkan |
 | `warna` | `bersih` (umum), `hangat` (cerita, podcast), `sinema` (serius), `asli` |
+| `fokus` | 0 sampai 1, kosong = mati. Orangnya sedikit lebih terang, latarnya lebih gelap dan lembut. Aturan di `capcut.md` |
 | `label`, `ajakan` | tulisan kecil di atas, dan ajakan di 2,6 detik terakhir. Hanya kalau campaign memintanya |
 | `sub_y`, `hook_y` | tinggi tulisan, hanya kalau letak otomatisnya kurang pas |
 | `efek_suara` | mati. Nyalakan hanya kalau pemilik minta |

@@ -80,7 +80,7 @@ def op_lebar(C): return 4 / 3 if C.get('punya_subtitle') else 1.      # perbandi
 
 class Rakit:
     def __init__(s, berkas, folder):
-        C = s.C = json.load(open(berkas, encoding='utf-8')); s.D = folder; kenal = {'platform', 'sumber', 'mulai', 'selesai', 'hook', 'hook_y', 'kata', 'penting', 'ganti_kata', 'punya_subtitle', 'adegan', 'wajah', 'zoom', 'broll', 'besar', 'angka', 'transisi', 'warna', 'label', 'ajakan', 'sub_y', 'efek_suara', 'ekor', 'catatan', 'banding', 'tutup', 'sampul', 'sambung', 'orang_min'}
+        C = s.C = json.load(open(berkas, encoding='utf-8')); s.D = folder; kenal = {'platform', 'sumber', 'mulai', 'selesai', 'hook', 'hook_y', 'kata', 'penting', 'ganti_kata', 'punya_subtitle', 'adegan', 'wajah', 'zoom', 'broll', 'besar', 'angka', 'transisi', 'warna', 'label', 'ajakan', 'sub_y', 'efek_suara', 'ekor', 'catatan', 'banding', 'tutup', 'sampul', 'sambung', 'orang_min', 'fokus'}
         if set(C) - kenal: sys.exit(f'Isian tidak dikenal: {sorted(set(C) - kenal)}')
         if C.get('platform') not in ZONA: sys.exit('platform harus tiktok, shorts, atau instagram')
         s.z = ZONA[C['platform']]; s.S = os.path.join(folder, C['sumber']); s.i = i = info(s.S); s.fps = i['fps']; F = float(s.fps)
@@ -294,6 +294,26 @@ class Rakit:
         kuat, jenuh, (b, g, r) = {'bersih': (.20, 1.05, (1, 1, 1)), 'hangat': (.26, 1.04, (.94, 1, 1.04)), 'sinema': (.55, .96, (1.03, 1, .99))}[n]
         lut = np.stack([np.clip(S(kuat) * m, 0, 1) for m in (b, g, r)], 1); lut[:, 0] += .03 * (1 - x) ** 3 if n == 'sinema' else 0; abu = np.float32([.114, .587, .299]); s._lut = ((lut * 255).clip(0, 255).round().astype(np.uint8)[None], np.float32(jenuh * np.eye(3) + (1 - jenuh) * np.tile(abu, (3, 1)))); return s._lut
 
+    def dagu(s, k):     # tinggi dagu di layar jadi, satu angka per adegan supaya tidak goyang
+        if not hasattr(s, '_dagu'): s._dagu = {}
+        a = s.bentuk(k); j = a[0]
+        if j not in s._dagu:
+            z = next((b[0] for b in s.adegan if b[0] > j), s.n0); v = []
+            for q in s.muka:
+                if not j <= q < z: continue
+                if a[1] == 'penuh': y, h, y0, oh = s.kotak(q)[1], s.kotak(q)[3], 0, H
+                elif a[1] == 'utuh': _, ay, _, ah, oh, yc = s.bidang(q); h = ah / float(s.zoom[q]); y = ay + (ah - h) * a[2].get('jangkar', .8); y0 = yc - oh / 2
+                else: continue
+                v.append(y0 + (s.muka[q]['bawah'] * s.i['h'] - y) / h * oh)
+            s._dagu[j] = float(np.median(v)) if v else 0.
+        return s._dagu[j]
+
+    def fokuskan(s, im, topeng, k):     # orangnya sedikit lebih terang, latarnya sedikit lebih gelap dan lembut. Mic di depan orangnya tetap tajam
+        f = float(s.C['fokus']); w, h = W // 2, H // 2; q = cv2.resize(topeng, (w, h), interpolation=cv2.INTER_AREA); l = 1 - np.clip((cv2.GaussianBlur(q, (0, 0), 1.2) - .3) / .65, 0, 1); e = .4 + 2.2 * f; kc = cv2.resize(im, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32)
+        latar = cv2.GaussianBlur(kc * l[..., None], (0, 0), e) / (cv2.GaussianBlur(l, (0, 0), e)[..., None] + 1e-3); latar = cv2.resize(latar, (W, H), interpolation=cv2.INTER_LINEAR)      # warna orangnya tidak ikut bocor ke latar
+        l = cv2.resize(l, (W, H), interpolation=cv2.INTER_LINEAR)[..., None]; d = s.dagu(k); y = np.arange(H, dtype=np.float32); b = l * np.clip((d + 10 - y) / 150, 0, 1).astype(np.float32)[:, None, None]
+        x = im.astype(np.float32); terang = x * (1 + .22 * f * (1 - x / 255)); return np.clip((x * (1 - b) + latar * b) * l * (1 - .32 * f) + terang * (1 - l) + .5, 0, 255).astype(np.uint8)
+
     def besarkan(s, im, b, t):
         u, sisa = t - b['a'], b['z'] - t; a = float(np.clip(sisa / .12, 0, 1)); uk = b['uk']; y = b['y']
         if b.get('angka'): p = float(keluar(u / .9)); teks = b.get('awalan', '') + f"{round(b['ke'] * p):,}".replace(',', '.') + b.get('akhiran', '')
@@ -318,6 +338,7 @@ class Rakit:
                     _, ay, _, ah, oh, yc = s.bidang(k); h = ah / float(s.zoom[k]); q = int(np.clip(yc - oh / 2 + (.56 * s.i['h'] - ay - (ah - h) * s.bentuk(k)[2].get('jangkar', .8)) * oh / h, 80, H))
                 if q == H: im = menyatu(lama, im, (k - m + 1) / (s.nlembut + 1)); continue      # geraknya rata, jadi tidak ada gambar yang terasa berhenti
                 b = np.full((q, 1, 1), 1 - a, np.float32); b[-70:, 0, 0] *= np.linspace(1, 0, 70); im[:q] = (im[:q] * (1 - b) + lama[:q] * b + .5).astype(np.uint8)
+        if s.C.get('fokus') and topeng is not None and k < s.n0: im = s.fokuskan(im, topeng, k)
         im = s.turunkan(im, t); lut = s.warna(); warnai = lambda v: cv2.LUT(cv2.transform(v, lut[1]), lut[0]) if lut else v; im = warnai(im)
         for b in s.besar:
             if b.get('belakang') and b['a'] <= t < b['z'] and topeng is not None: s.dibelakang(im, b, t, topeng, k)
@@ -429,20 +450,23 @@ class Topeng:
 
     def tutup(s): s.d.close()
 
-    def __call__(s, im):
+    def __call__(s, im, baru=False):
+        s.lalu = None if baru else s.lalu      # potongan baru, bayangan lama dibuang
         k = cv2.resize(im, (540, 960), interpolation=cv2.INTER_AREA); m = np.squeeze(s.d.segment(s.mp.Image(image_format=s.mp.ImageFormat.SRGB, data=cv2.cvtColor(k, cv2.COLOR_BGR2RGB))).confidence_masks[0].numpy_view()).astype(np.float32)
         m = m if s.lalu is None else .65 * m + .35 * s.lalu; s.lalu = m; m = cv2.resize(cv2.GaussianBlur(m, (0, 0), 1.5), (W, H), interpolation=cv2.INTER_LINEAR); return np.clip((m - .35) / .4, 0, 1)
 
 
 def jalan():
     if len(sys.argv) < 4 or sys.argv[2] not in ('uji', 'jadi') or (sys.argv[2] == 'jadi' and len(sys.argv) < 5): sys.exit(__doc__)
-    r = Rakit(sys.argv[1], sys.argv[3]); F = float(r.fps); nama = os.path.splitext(os.path.basename(sys.argv[1]))[0]; K = os.path.join(tempfile.gettempdir(), 'stabilo-' + nama); os.makedirs(K, exist_ok=True); blk = [b for b in r.besar if b.get('belakang')]; topeng = Topeng() if blk else None
-    perlu = lambda k: any(b['a'] - .2 <= k / F < b['z'] for b in blk)
+    r = Rakit(sys.argv[1], sys.argv[3]); F = float(r.fps); nama = os.path.splitext(os.path.basename(sys.argv[1]))[0]; K = os.path.join(tempfile.gettempdir(), 'stabilo-' + nama); os.makedirs(K, exist_ok=True); blk = [b for b in r.besar if b.get('belakang')]; topeng = Topeng() if blk or r.C.get('fokus') else None; pindah = {*r.potong, *r.sambung, *r.baca['ganti']}
+    if any('lambat' in b for b in r.broll): sys.exit('"lambat" dikerjakan mulus.py dulu')
+    if not 0 <= float(r.C.get('fokus') or 0) <= 1: sys.exit('fokus: 0 sampai 1')
+    perlu = lambda k: r.C.get('fokus') or any(b['a'] - .2 <= k / F < b['z'] for b in blk)
     if sys.argv[2] == 'uji':
         saat = {0, .3, 1., 1.95, 2.05, r.T - .1} | {x for a in r.potong for x in (a / F, a / F + .5)} | {f['a'] + (f['z'] - f['a']) * .6 for f in r.frasa} | {x for b in r.broll + r.besar for x in (b['a'] + .1, (b['a'] + b['z']) / 2, b['z'] - .1)} | {m / F for m, _ in r.tr}
         lihat = sorted({min(r.N - 1, max(0, round(x * F))) for x in saat}); kol = 8; w, h = 270, 480; L = np.zeros((-(-len(lihat) // kol) * h, kol * w, 3), np.uint8)
         for k, src in enumerate(r.mentah()):
-            m = topeng(r.dasar(k, src)) if topeng and perlu(k) else None
+            m = topeng(r.dasar(k, src), k in pindah) if topeng and perlu(k) else None
             if k not in lihat: continue
             v = cv2.resize(r.gambar(k, src, m), (w, h), interpolation=cv2.INTER_AREA); cv2.putText(v, f'{k / F:.2f}', (6, 24), 0, .7, (0, 0, 0), 5, cv2.LINE_AA); cv2.putText(v, f'{k / F:.2f}', (6, 24), 0, .7, (0, 230, 255), 2, cv2.LINE_AA); j = lihat.index(k); L[j // kol * h:(j // kol + 1) * h, j % kol * w:(j % kol + 1) * w] = v
         cv2.imwrite(f'{K}/uji.png', L); topeng and topeng.tutup(); print(f'Panjang {r.T:.2f} detik, {len(lihat)} gambar. Lihat: {K}/uji.png'); return
@@ -460,7 +484,7 @@ def jalan():
             im = antre.popleft().result(); p.stdin.write(im.tobytes()); sampul = im.copy() if n == ks else sampul; n += 1
         for k, src in enumerate(r.mentah()):
             if k >= r.N: break
-            m = topeng(r.dasar(k, src)) if topeng and perlu(k) else None; antre.append(ex.submit(r.gambar, k, src, m))
+            m = topeng(r.dasar(k, src), k in pindah) if topeng and perlu(k) else None; antre.append(ex.submit(r.gambar, k, src, m))
             if len(antre) >= 10: ambil_satu()
             for b in r.broll:
                 if n > round(b['z'] * F) + 12 and len(b['g']) > 1: b['g'] = b['g'][-1:]      # b-roll yang sudah lewat dibuang dari memori
