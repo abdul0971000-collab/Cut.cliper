@@ -14,7 +14,7 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 
 - **Tujuan utama: penonton betah sampai habis.** Lihat grafik dan "Hari ke hari" di bawah sebelum mulai mengerjakan video.
 - Tidak ada garis hijau di tepi gambar.
-- Begitu kata terakhir selesai diucapkan, langsung tutup hitam.
+- Begitu kata terakhir selesai diucapkan, langsung tutup hitam. "Selesai" artinya bunyinya sudah habis, bukan waktu di `kata.json`: ukur kerasnya suara di detik terakhir, beri sekitar 0,4 detik, baru hitam. Mentah yang suaranya berhenti mendadak diberi gema lembut di ujungnya, ucapannya tidak diubah (26 Desember 2026: pemilik mendengar kata terakhir belum habis).
 - **Jangan membandingkan negara, bangsa, atau kelompok orang** di hook, kartu, caption, maupun kalimat penutup. Pemilik takut akunnya diblokir. Kalau ucapannya sendiri membandingkan, bagian itu dibuang dan pemilik diberi tahu.
 - Dekat akhir, tunjukkan perbandingan singkat supaya bedanya kelihatan. Hanya untuk hal yang aman, misalnya harga atau sebelum dan sesudah.
 - B-roll wajib, harus video dan bukan foto, tapi jangan terlalu dekat.
