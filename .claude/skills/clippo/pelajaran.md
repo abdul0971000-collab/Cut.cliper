@@ -38,6 +38,15 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 
 ## Hari ke hari
 
+**26 Desember 2026 malam, grafik per detik pertama dari TikTok (3 video).**
+
+- Fakta: di ketiganya, 6 sampai 7 dari 10 penonton pergi sebelum detik ke-3. Yang masih ada setelah detik 6 turun jauh lebih pelan.
+- Fakta: dua video terbaru dibuka dengan kalimat pengantar ("Kalau di case gue..."). Kalimat yang dijanjikan hook baru diucapkan di detik 4 dan detik 14, waktu hampir semua orang sudah pergi.
+- Dugaan: pembuka yang lambat ikut membuat orang pergi. Belum pasti, karena video ketiga juga turun cepat dan dua video terbaru penontonnya masih sedikit.
+- **Yang diubah untuk video berikutnya, satu saja: inti hook sudah diucapkan sebelum detik 1,5.** Penulis dan editor memilih `mulai` tepat di kalimat itu dan membuang kalimat pengantarnya ("kalau di case gue", "jadi", "ya mungkin"), selama arti ucapannya tidak berubah dan matanya terbuka. Kalau kalimat intinya ada di tengah klip dan tidak bisa dijadikan awal tanpa mengubah arti, ganti hook atau pilih klip lain.
+- Pemeriksa: cocokkan kata di hook dengan `kata.json`. Kata intinya baru muncul setelah detik 1,5: kembalikan ke editor.
+- Nilai dari grafik setelah 3 sampai 5 video: berapa persen yang masih menonton di detik 3.
+
 **26 Desember 2026, hari pertama jadwal 5 video.** Dari 6 klip yang didengarkan, 4 layak jadi.
 
 - Klip mentah menyimpan **potongan tersembunyi** dari editor aslinya, di tengah kalimat dan hampir tidak terlihat. QC menandainya di "Wajah tidak dobel di sambungan". Cara membereskannya: mulai `adegan` baru tepat di detik itu dengan lebar yang sama, atau tutup dengan b-roll yang mulai setidaknya 0,5 detik sebelumnya.
