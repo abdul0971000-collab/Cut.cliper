@@ -9,7 +9,7 @@ from inti import Wajah, info, pembaca
 from mulus import rife, tulis
 from rakit import Rakit
 
-RENTANG, TUJUAN = .70, .25      # waktu melengkung sepanjang 0,7 detik di sekitar kedip, suara dan bibir bergeser paling banyak 0,04 detik
+RENTANG, TUJUAN, GESER = .70, .24, .05      # waktu melengkung sepanjang 0,7 detik di sekitar kedip, suara dan bibir bergeser paling banyak GESER detik
 
 
 def cari(S, i, r, F):       # mata tertutup yang terlalu lama dan tidak tertutup b-roll, diukur di setiap gambar
@@ -30,7 +30,7 @@ def jalan():
     D = sys.argv[2]; C = json.load(open(sys.argv[1], encoding='utf-8')); r = Rakit(sys.argv[1], D); F = float(r.fps); S = os.path.join(D, C['sumber']); i = info(S); batas = sorted({r.m0 + k / F for k in {*r.potong, *r.sambung, r.n0}}); peta = {}
     if F < 50: sys.exit('Jalankan mulus.py dulu')
     for a, z in cari(S, i, r, F):
-        c, lama = (a + z) / 2, z - a; kuat = min(.04, (lama / TUJUAN - 1) * RENTANG / (2 * math.pi)); jadi = lama / (1 + 2 * math.pi * kuat / RENTANG)      # digeser lebih dari 0,04 detik, bibirnya mulai tidak pas
+        c, lama = (a + z) / 2, z - a; kuat = min(GESER, (lama / TUJUAN - 1) * RENTANG / (2 * math.pi)); jadi = lama - 2 * kuat      # digeser lebih jauh, bibirnya mulai tidak pas
         if jadi > .28: print(f'Mata tertutup {lama:.2f} detik di {a:.2f}: terlalu lama untuk alat ini, tutup dengan b-roll'); continue
         if any(c - RENTANG / 2 - .02 < b < c + RENTANG / 2 + .02 for b in batas): print(f'Kedip di {a:.2f} terlalu dekat potongan, tutup dengan b-roll'); continue
         n = range(math.ceil((c - RENTANG / 2) * F), math.floor((c + RENTANG / 2) * F) + 1)

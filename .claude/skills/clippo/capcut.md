@@ -43,4 +43,4 @@ Aturan:
 - `kedip.py` menolak mata tertutup lebih dari 0,38 detik: tutup dengan b-roll.
 - Lihat setiap potongan gambar demi gambar. QC mesin pernah meluluskan satu gambar yang tercampur di potongan.
 
-**Status:** alatnya terpasang. Contoh pertama masih diuji dan belum dilihat pemilik, jadi belum dipakai di semua video. Jawabannya dicatat di `pelajaran.md`.
+**Status:** alatnya terpasang. Contoh pertama lulus QC dan sudah dikirim (26 Desember 2026), menunggu jawaban pemilik. Belum dipakai di semua video. Jawabannya dicatat di `pelajaran.md`.

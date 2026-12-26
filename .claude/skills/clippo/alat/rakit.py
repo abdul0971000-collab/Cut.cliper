@@ -329,8 +329,8 @@ class Rakit:
 
     simpan = {}
 
-    def gambar(s, k, src, topeng=None):
-        t = k / float(s.fps); im = s.dasar(k, src)
+    def susun(s, k, src):       # gambar orangnya, sesudah potongan dilebur
+        im = s.dasar(k, src)
         for m in s.sambung:     # potongan bicara dilebur, tidak meloncat
             if m <= k < m + s.nlembut and m in s.tahan: 
                 a = float(halus((k - m + 1) / (s.nlembut + 1))); lama = s.dasar(k, s.tahan[m]); q = H
@@ -338,6 +338,10 @@ class Rakit:
                     _, ay, _, ah, oh, yc = s.bidang(k); h = ah / float(s.zoom[k]); q = int(np.clip(yc - oh / 2 + (.56 * s.i['h'] - ay - (ah - h) * s.bentuk(k)[2].get('jangkar', .8)) * oh / h, 80, H))
                 if q == H: im = menyatu(lama, im, (k - m + 1) / (s.nlembut + 1)); continue      # geraknya rata, jadi tidak ada gambar yang terasa berhenti
                 b = np.full((q, 1, 1), 1 - a, np.float32); b[-70:, 0, 0] *= np.linspace(1, 0, 70); im[:q] = (im[:q] * (1 - b) + lama[:q] * b + .5).astype(np.uint8)
+        return im
+
+    def gambar(s, k, src, topeng=None):
+        t = k / float(s.fps); im = s.susun(k, src)
         if s.C.get('fokus') and topeng is not None and k < s.n0: im = s.fokuskan(im, topeng, k)
         im = s.turunkan(im, t); lut = s.warna(); warnai = lambda v: cv2.LUT(cv2.transform(v, lut[1]), lut[0]) if lut else v; im = warnai(im)
         for b in s.besar:
@@ -466,7 +470,7 @@ def jalan():
         saat = {0, .3, 1., 1.95, 2.05, r.T - .1} | {x for a in r.potong for x in (a / F, a / F + .5)} | {f['a'] + (f['z'] - f['a']) * .6 for f in r.frasa} | {x for b in r.broll + r.besar for x in (b['a'] + .1, (b['a'] + b['z']) / 2, b['z'] - .1)} | {m / F for m, _ in r.tr}
         lihat = sorted({min(r.N - 1, max(0, round(x * F))) for x in saat}); kol = 8; w, h = 270, 480; L = np.zeros((-(-len(lihat) // kol) * h, kol * w, 3), np.uint8)
         for k, src in enumerate(r.mentah()):
-            m = topeng(r.dasar(k, src), k in pindah) if topeng and perlu(k) else None
+            m = topeng(r.susun(k, src), k in pindah or any(0 <= k - m < r.nlembut for m in r.sambung)) if topeng and perlu(k) else None
             if k not in lihat: continue
             v = cv2.resize(r.gambar(k, src, m), (w, h), interpolation=cv2.INTER_AREA); cv2.putText(v, f'{k / F:.2f}', (6, 24), 0, .7, (0, 0, 0), 5, cv2.LINE_AA); cv2.putText(v, f'{k / F:.2f}', (6, 24), 0, .7, (0, 230, 255), 2, cv2.LINE_AA); j = lihat.index(k); L[j // kol * h:(j // kol + 1) * h, j % kol * w:(j % kol + 1) * w] = v
         cv2.imwrite(f'{K}/uji.png', L); topeng and topeng.tutup(); print(f'Panjang {r.T:.2f} detik, {len(lihat)} gambar. Lihat: {K}/uji.png'); return
@@ -484,7 +488,7 @@ def jalan():
             im = antre.popleft().result(); p.stdin.write(im.tobytes()); sampul = im.copy() if n == ks else sampul; n += 1
         for k, src in enumerate(r.mentah()):
             if k >= r.N: break
-            m = topeng(r.dasar(k, src), k in pindah) if topeng and perlu(k) else None; antre.append(ex.submit(r.gambar, k, src, m))
+            m = topeng(r.susun(k, src), k in pindah or any(0 <= k - m < r.nlembut for m in r.sambung)) if topeng and perlu(k) else None; antre.append(ex.submit(r.gambar, k, src, m))
             if len(antre) >= 10: ambil_satu()
             for b in r.broll:
                 if n > round(b['z'] * F) + 12 and len(b['g']) > 1: b['g'] = b['g'][-1:]      # b-roll yang sudah lewat dibuang dari memori
