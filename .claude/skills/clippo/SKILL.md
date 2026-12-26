@@ -14,6 +14,7 @@ Bicara ke pemilik: bahasa Indonesia, pendek, tanpa istilah teknis. Ia hanya puny
 | Yang datang | Kerjakan |
 |---|---|
 | Video, link Drive, atau "edit ini" | Alur edit di bawah |
+| Link YouTube, atau "cek link" | `tautan.md` |
 | Cek view harian, jadwal harian | `harian.md` |
 | Foto statistik, "riset", "mana yang rame", jadwal mingguan | `mingguan.md` |
 | Jadwal riset siang | `tim.md` nomor 1 sampai 9, catat di `riset.md` |
