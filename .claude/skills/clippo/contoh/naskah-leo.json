@@ -1,0 +1,124 @@
+{
+ "platform": "tiktok",
+ "warna": "bersih",
+ "orang_min": 0.85,
+ "hook": [
+  "PANTES KLIPNYA RAMAI,",
+  "CUMA FOKUS DUA TOPIK"
+ ],
+ "mulai": 0,
+ "selesai": 16.6,
+ "penting": [
+  "fokus",
+  "niche"
+ ],
+ "sambung": [],
+ "fokus": 0.6,
+ "adegan": [
+  [
+   0,
+   "utuh",
+   {
+    "area": [
+     350,
+     0,
+     900,
+     1080
+    ],
+    "y": 980,
+    "jangkar": 0.25
+   }
+  ],
+  [
+   4.833333333333333,
+   "utuh",
+   {
+    "area": [
+     335,
+     0,
+     900,
+     1080
+    ],
+    "y": 980,
+    "jangkar": 0.25
+   }
+  ],
+  [
+   15.791666666666666,
+   "utuh",
+   {
+    "area": [
+     350,
+     0,
+     900,
+     1080
+    ],
+    "y": 980,
+    "jangkar": 0.25
+   }
+  ]
+ ],
+ "broll": [
+  {
+   "dari": 2.02,
+   "sampai": 3.22,
+   "file": "19217931.mp4",
+   "bentuk": "jauh",
+   "ambil": 4.6,
+   "lambat": 0.6,
+   "isi": "juru kamera merekam"
+  },
+  {
+   "dari": 12.62,
+   "sampai": 13.9,
+   "file": "10374885.mp4",
+   "ambil": 0.6,
+   "lambat": 0.6,
+   "isi": "orang membuka video di HP"
+  }
+ ],
+ "besar": [
+  {
+   "dari": 15.2,
+   "sampai": 16.18,
+   "teks": "gampang ramainya"
+  }
+ ],
+ "sumber": "mentah.mov",
+ "kata": "kata.json",
+ "catatan": "Contoh isian lengkap gaya kartu. Video dan kata.json tidak disimpan di sini.",
+ "kartu": [
+  {
+   "dari": 1.24,
+   "sampai": 4.86,
+   "jenis": "pilihan",
+   "isi": [
+    {
+     "nama": "Akun film",
+     "ikon": "film",
+     "kata": "film"
+    },
+    {
+     "nama": "Akun podcast",
+     "ikon": "mik",
+     "kata": "podcast"
+    }
+   ]
+  },
+  {
+   "dari": 6.93,
+   "sampai": 11.52,
+   "jenis": "batang",
+   "isi": [
+    {
+     "nama": "Followers",
+     "kata": "followers"
+    },
+    {
+     "nama": "Penonton",
+     "kata": "penonton"
+    }
+   ]
+  }
+ ]
+}

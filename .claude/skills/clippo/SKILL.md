@@ -1,6 +1,6 @@
 ---
 name: clippo
-description: Use when pemilik (CLIPPER di Clippo) mengirim video, link Drive, atau foto statistik, atau menyebut TikTok, YouTube Shorts, Instagram Reels, Clippo, campaign, edit, hook, subtitle, zoom, b-roll, caption, viral, viewer, riset mingguan, atau QC video. Juga saat jadwal riset mingguan menyala.
+description: Use when pemilik (CLIPPER di Clippo) mengirim video, link Drive, atau foto statistik, atau menyebut TikTok, YouTube Shorts, Instagram Reels, Clippo, campaign, edit, hook, subtitle, zoom, b-roll, caption, viral, viewer, riset mingguan, naskah, kartu, atau QC video. Juga saat jadwal riset mingguan menyala.
 ---
 
 # Clippo: satu skill untuk TikTok, YouTube Shorts, dan Instagram
@@ -15,6 +15,7 @@ Bicara ke pemilik: bahasa Indonesia, pendek, tanpa istilah teknis. Ia hanya puny
 |---|---|
 | Video, link Drive, atau "edit ini" | Alur edit di bawah |
 | Link YouTube, atau "cek link" | `tautan.md` |
+| Naskah, rencana video, kartu bergerak | `naskah.md` |
 | Alat CapCut, "bikin lebih halus" | `capcut.md` |
 | HyperFrames, efek kartu dan daftar untuk video produk | `hyperframes.md` |
 | Cek view harian, jadwal harian | `harian.md` |
@@ -46,18 +47,21 @@ Namanya tidak muncul di daftar agen sesi ini: jalankan agen umum dengan perintah
 
 ## Alur edit
 
+Pemilik mengirim video = kerjakan semuanya sampai siap posting, tanpa menunggu perintah lagi.
+
 1. **Siapkan alat**, sekali per sesi: `bash alat/pasang.sh`. Semua perintah di bawah memakai `P=~/.cache/clippo/v/bin/python`. File kerja ditaruh di folder sementara, tidak pernah di repo.
 2. **Tentukan campaign dan aplikasi.** Baca `campaign.md`. Aplikasi belum jelas = tanya satu pertanyaan saja.
 3. **Dengarkan:** `$P alat/dengar.py VIDEO kata.json`. Baca hasilnya. Betulkan nama orang dan angka lewat `ganti_kata`.
    Kalau banyak jeda kosong: `$P alat/rapat.py VIDEO kata.json DASAR`. Yang dirapatkan hanya jedanya, tidak ada kata yang dibuang. Selanjutnya pakai `DASAR.mov`, `DASAR.json`, dan isian `sambung` yang dicetaknya. Beri tahu pemilik.
    QC menemukan `gambar dobel` yang jaraknya teratur (tiap 5 gambar): mentahnya 24 gambar per detik yang dipaksa jadi 30, dan itu terlihat patah. Buang ulangannya sebelum `rapat.py`: `ffmpeg -i VIDEO -vf decimate=cycle=5 -c:v libx264 -crf 12 -c:a copy VIDEO24.mp4`. Waktu katanya tidak berubah.
 4. **Lihat videonya** (ambil beberapa gambar). Catat: sudah ada subtitle atau belum, berapa orang, wajah sedekat apa, resolusi.
-5. **Tulis isian JSON.** Mulai dari `contoh/contoh.json`, arti tiap isian ada di `gaya.md`. Tiap video wajib punya semua bagian di daftar bawah.
-   Begitu `mulai`, `kata`, dan `hook` terisi, cek 2 detik pertamanya: `$P alat/pembuka.py isian.json FOLDER`. Harus lulus semua sebelum mengedit sisanya. Cara membetulkannya di bagian Hook di `gaya.md`.
-6. **Lihat dulu:** `$P alat/rakit.py isian.json uji FOLDER`, buka gambarnya, betulkan yang jelek.
-7. **Buat:** `$P alat/rakit.py isian.json jadi FOLDER HASIL.mp4`.
-8. **QC:** `$P alat/periksa.py isian.json FOLDER HASIL.mp4`, lalu buka gambar QC dan lihat sendiri.
-9. **Kirim** videonya bersama caption, hashtag, dan catatan campaign.
+5. **Tulis naskah** menurut `naskah.md`, mulai dari `contoh/naskah-leo.json`. Tiap video wajib punya semua bagian di daftar bawah; arti isian ada di `gaya.md`.
+6. **Cek naskah:** `$P alat/naskah.py cek isian.json FOLDER`. Betulkan sampai `NASKAH LULUS`. Jangan membuat video sebelum itu.
+7. **Buat dan QC:** `$P alat/naskah.py jadi isian.json FOLDER HASIL.mp4`, jalankan di latar.
+8. **Lihat sendiri** gambar QC (`HASIL-qc.png`), lalu serahkan ke `pemeriksa`.
+9. **Kirim** videonya bersama caption, hashtag, lagu, jam tayang, dan catatan campaign.
+
+Video yang **sudah punya subtitle** tidak memakai naskah kartu. Mulai dari `contoh/contoh.json`, cek awalnya dengan `alat/pembuka.py isian.json FOLDER`, lihat dengan `alat/rakit.py isian.json uji FOLDER`, buat dengan `alat/rakit.py isian.json jadi FOLDER HASIL.mp4`, lalu QC dengan `alat/periksa.py isian.json FOLDER HASIL.mp4`.
 
 ## Wajib ada di setiap video
 
@@ -67,10 +71,11 @@ Namanya tidak muncul di daftar agen sesi ini: jalankan agen umum dengan perintah
 | Zoom halus | otomatis, atau `zoom` |
 | Subtitle stabilo per kata | `kata`, `penting` |
 | B-roll **video** yang cocok dengan ucapan, tidak terlalu dekat | `broll` |
-| Satu kata besar atau angka berjalan | `besar` atau `angka` |
+| Satu kata besar | `besar` (`angka` hanya tanpa kartu) |
+| Kartu bergerak kalau ucapannya cocok, paling banyak dua | `kartu` |
 | Warna | `warna` |
 | Zoom halus dari b-roll ke orangnya, sambungan lembut | otomatis, `transisi` boleh kosong |
-| Perbandingan dekat akhir, kalau klipnya membandingkan dua hal | `banding` |
+| Perbandingan, kalau klipnya membandingkan dua hal yang aman | kartu `pilihan`, atau `banding` tanpa kartu |
 | Tutup hitam setelah kata terakhir | otomatis |
 | Suara asli, -14 LUFS | otomatis |
 | Sampul dengan mata terbuka | otomatis, `HASIL-sampul.jpg` |

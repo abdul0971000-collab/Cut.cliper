@@ -80,8 +80,9 @@ def op_lebar(C): return 4 / 3 if C.get('punya_subtitle') else 1.      # perbandi
 
 class Rakit:
     def __init__(s, berkas, folder):
-        C = s.C = json.load(open(berkas, encoding='utf-8')); s.D = folder; kenal = {'platform', 'sumber', 'mulai', 'selesai', 'hook', 'hook_y', 'kata', 'penting', 'ganti_kata', 'punya_subtitle', 'adegan', 'wajah', 'zoom', 'broll', 'besar', 'angka', 'transisi', 'warna', 'label', 'ajakan', 'sub_y', 'efek_suara', 'ekor', 'catatan', 'banding', 'tutup', 'sampul', 'sambung', 'orang_min', 'fokus', 'hook_inti'}
+        C = s.C = json.load(open(berkas, encoding='utf-8')); s.D = folder; kenal = {'platform', 'sumber', 'mulai', 'selesai', 'hook', 'hook_y', 'kata', 'penting', 'ganti_kata', 'punya_subtitle', 'adegan', 'wajah', 'zoom', 'broll', 'besar', 'angka', 'transisi', 'warna', 'label', 'ajakan', 'sub_y', 'efek_suara', 'ekor', 'catatan', 'banding', 'tutup', 'sampul', 'sambung', 'orang_min', 'fokus', 'hook_inti', 'kartu'}
         if set(C) - kenal: sys.exit(f'Isian tidak dikenal: {sorted(set(C) - kenal)}')
+        if 'kartu' in C: C.setdefault('sub_y', 1340); C.setdefault('hook_y', 365)      # tulisannya digambar kartu.py
         if C.get('platform') not in ZONA: sys.exit('platform harus tiktok, shorts, atau instagram')
         s.z = ZONA[C['platform']]; s.S = os.path.join(folder, C['sumber']); s.i = i = info(s.S); s.fps = i['fps']; F = float(s.fps)
         s.m0 = C.get('mulai', 0); habis = min(i['lama'], C.get('selesai') or 1e9); s.baca = periksa_mentah(s.S, s.m0, habis - s.m0 if C.get('selesai') else None)
@@ -463,6 +464,7 @@ class Topeng:
 def jalan():
     if len(sys.argv) < 4 or sys.argv[2] not in ('uji', 'jadi') or (sys.argv[2] == 'jadi' and len(sys.argv) < 5): sys.exit(__doc__)
     r = Rakit(sys.argv[1], sys.argv[3]); F = float(r.fps); nama = os.path.splitext(os.path.basename(sys.argv[1]))[0]; K = os.path.join(tempfile.gettempdir(), 'stabilo-' + nama); os.makedirs(K, exist_ok=True); blk = [b for b in r.besar if b.get('belakang')]; topeng = Topeng() if blk or r.C.get('fokus') else None; pindah = {*r.potong, *r.sambung, *r.baca['ganti']}
+    if 'kartu' in r.C: r.hook, r.frasa, r.besar = None, [], []
     if any('lambat' in b for b in r.broll): sys.exit('"lambat" dikerjakan mulus.py dulu')
     if not 0 <= float(r.C.get('fokus') or 0) <= 1: sys.exit('fokus: 0 sampai 1')
     perlu = lambda k: r.C.get('fokus') or any(b['a'] - .2 <= k / F < b['z'] for b in blk)

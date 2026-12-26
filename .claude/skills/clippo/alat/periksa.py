@@ -12,6 +12,7 @@ from rakit import HOOK, Rakit
 DOBEL, LAJU, LOMPAT, KEDIP = 60, .20, .03, .3      # zoom paling cepat 20% per detik, lompatan ukuran di potongan paling besar 3%, mata tertutup paling lama 0,3 detik
 if len(sys.argv) < 4: sys.exit(__doc__)
 r = Rakit(sys.argv[1], sys.argv[2]); C, V = r.C, sys.argv[3]; i = info(V); F = float(r.fps); baris = []
+if 'kartu' in C: import kartu; r.frasa = [dict(a=f['a'], z=f['z'], teks=' '.join(w[2] for w in f['kata']), y1=(y := kartu.Y if f['kartu'] is None else kartu.YK) - 45, y2=y + 45) for f in kartu.baris(C, r.D, r.T)]      # subtitle yang benar-benar tampil
 cek = lambda nama, ok, ket, saran='': baris.append(('LULUS' if ok else 'GAGAL', nama, ket, '' if ok else saran))
 catat = lambda nama, ket: baris.append(('LIHAT', nama, ket, ''))
 det = lambda k: f'{k / F:.2f}'
@@ -112,6 +113,7 @@ for k, fs in wajah.items():         # dicek di video jadi, jadi berlaku untuk se
     if any(b['a'] - .05 <= t <= b['z'] + .05 and b['bentuk'] != 'belah' for b in r.broll): continue
     turun = 960 - r.sub_y if r.bentuk(min(k, r.N - 1))[1] == 'dua' else 0; ada_besar = any(b['a'] <= t < b['z'] for b in r.besar); kotak = [] if ada_besar else [(f['y1'] + turun, f['y2'] + turun) for f in r.frasa if f['a'] <= t < f['z']]
     kotak += [(b['y'] - b['uk'] * .6, b['y'] + b['uk'] * .6) for b in r.besar if b['a'] <= t < b['z'] and not b.get('belakang')] + ([(r.hook_y - r.hook_h / 2, r.hook_y + r.hook_h / 2)] if r.hook and t < HOOK else [])
+    kotak += [(1066, 1496) for q in C.get('kartu', []) if q['dari'] - r.m0 + .3 <= t < q['sampai'] - r.m0 - .1]
     for f in fs:
         if f['w'] < .12: continue
         mata, mulut = f['mata'] * H, f['mulut'] * H - 14

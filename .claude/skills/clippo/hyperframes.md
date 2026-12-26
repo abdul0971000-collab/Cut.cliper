@@ -2,6 +2,8 @@
 
 Dua jalan. Panel efek HyperFrames (konektor HeyGen) tidak bisa dipakai dari Claude Code: pemilik harus membukanya di chat biasa claude.ai. Versi terbukanya (Apache 2.0, gratis) bisa dijalankan sendiri di sini dan tidak mengirim video ke mana pun.
 
+Untuk klip bicara, semuanya sudah otomatis lewat `naskah.md`. Langkah di bawah hanya untuk kartu khusus, misalnya video produk.
+
 ## Cara menjalankan
 
 1. Di folder kerja sementara, bukan di repo: `npm install --ignore-scripts hyperframes`, lalu `hyperframes init . --example blank --skip-skills --non-interactive`. Setel `HYPERFRAMES_NO_TELEMETRY=1`.
@@ -25,4 +27,4 @@ Dua jalan. Panel efek HyperFrames (konektor HeyGen) tidak bisa dipakai dari Clau
 - Sambungan jeda yang tangannya berbayang: suaranya tetap, gambarnya dipotong di saat tangan diam dan mata terbuka (cari dua gambar yang paling mirip), lalu dihaluskan ulang.
 - Saat menggabung suara, jangan pakai `-shortest`: satu gambar hitam terakhir ikut hilang.
 
-Status: contoh ProtaBumin dan contoh Leo (cerita anak bawa bapaknya) dikirim 26 Desember 2026, menunggu jawaban pemilik.
+Status: contoh ProtaBumin dan contoh Leo (cerita anak bawa bapaknya) dikirim 26 Desember 2026, menunggu jawaban pemilik. Video Leo kedua (fokus dua topik) dikirim 27 Desember 2026, juga belum dijawab tegas. Pemilik bilang tidak cocok: kembali ke `rakit.py`, tinggal hapus isian `kartu`.

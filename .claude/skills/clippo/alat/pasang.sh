@@ -23,4 +23,5 @@ for f in ('LICENSE', 'rife-ncnn-vulkan', 'rife-v4.6/flownet.param', 'rife-v4.6/f
 os.chmod('rife/rife-ncnn-vulkan', 0o755)
 P
 }
+[ -x hf/node_modules/.bin/hyperframes ] && [ -s hf/node_modules/gsap/dist/gsap.min.js ] || { mkdir -p hf; (cd hf; [ -s package.json ] || npm init -y >/dev/null; npm install --silent --no-audit --no-fund hyperframes@0.10.75 gsap@3 >/dev/null); }      # penggambar kartu
 echo "Siap. PYTHON=$A/v/bin/python"

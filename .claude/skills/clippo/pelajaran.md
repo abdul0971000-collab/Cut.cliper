@@ -100,3 +100,4 @@ Belum ada. Riset pertama mengisi bagian ini.
 - Sudah dipakai: cerita "akun yang cuma fokus dua topik, klipnya gampang ramai".
 - Sebelum merender, samakan lebar `area` di semua adegan (beda paling banyak 3%). Kalau tidak, videonya gagal QC dan harus dirender ulang.
 - Kartu kata besar jangan menutup satu layar penuh. Muka Leo harus tetap tampak.
+- **Naskah dulu, baru video** (permintaan pemilik). Pemilik cukup mengirim video; naskah, edit, QC, caption, lagu, dan jam disiapkan sendiri. Semua kesalahan di atas sekarang tertangkap di `naskah.py cek` dalam hitungan detik, sebelum videonya dibuat. Panduannya `naskah.md`.
