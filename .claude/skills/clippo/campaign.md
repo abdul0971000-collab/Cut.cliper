@@ -72,3 +72,5 @@ Cara mengedit bahan yang **sudah jadi** seperti ini (narasi, banyak potongan, tu
 - Bahan yang disebut satu per satu diberi nomor 1 sampai 5.
 
 Nada caption untuk ibu (koreksi pemilik, 26 Desember 2026): isinya **memuji dan menguatkan** ibu. Jangan membandingkan atau membagi ibu jadi kubu ("tim A atau tim B"), jangan menyinggung kekurangan mereka, dan jangan membuat mereka merasa kurang soal ASI. Pertanyaan di akhir mengajak bercerita, bukan menguji.
+
+Caption produk tidak memuat kalimat "tidak dianjurkan" atau peringatan lain (koreksi pemilik, 26 Desember 2026): orang jadi ragu membeli. Nama bahannya tetap ditulis lengkap, termasuk ikan gabus. Kalau ada yang bertanya soal alergi di komentar, jawab jujur sesuai label.
