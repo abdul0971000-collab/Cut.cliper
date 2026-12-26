@@ -70,3 +70,5 @@ Cara mengedit bahan yang **sudah jadi** seperti ini (narasi, banyak potongan, tu
 - Adegan yang matanya menunduk ditutup potongan lain dari video mereka sendiri, bukan b-roll luar.
 - Tulisan kecil bawaannya jangan dihapus dari gambar: tulisan di label botol ikut rusak. Tutup dengan subtitle besar berlatar di tempat yang sama (tinggi 1425 dari 1920), dan zoomnya bertumpu di garis itu supaya tidak mengintip.
 - Bahan yang disebut satu per satu diberi nomor 1 sampai 5.
+
+Nada caption untuk ibu (koreksi pemilik, 26 Desember 2026): isinya **memuji dan menguatkan** ibu. Jangan membandingkan atau membagi ibu jadi kubu ("tim A atau tim B"), jangan menyinggung kekurangan mereka, dan jangan membuat mereka merasa kurang soal ASI. Pertanyaan di akhir mengajak bercerita, bukan menguji.
