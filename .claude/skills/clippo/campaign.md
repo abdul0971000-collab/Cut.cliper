@@ -50,4 +50,15 @@ Dari rekaman layar brief, 26 Desember 2026. **Hanya TikTok. Belum boleh diedit**
 - Saran hook di brief: "ASI Booster Andalan Shenina Cinnamon", "ProtaBumin Nutrimom, Pelancar ASI Favorit Shenina Cinnamon", "Rahasia ASI Shenina Cinnamon Deras dan Kental".
 - Dilarang: gambar seksi atau vulgar, menyebut atau menyinggung merek lain, bot.
 - Pilihan kita: hook pertama, karena keyword-nya sudah masuk dan tidak menjanjikan khasiat. Bagian "dokter bilang" dan "hasilnya beneran nyata" tidak dijadikan hook, dan tidak ada janji khasiat baru di caption.
-- Potongan yang disiapkan: detik 16,8 sampai 37,2, lalu ajakan 42,8 sampai 46,6.
+- Potongan yang disiapkan: detik 16,8 sampai habis (sekitar 30 detik), utuh.
+
+Aturan dari halaman Clippo (rekaman layar kedua, 26 Desember 2026). **Satu saja dilanggar, tidak dibayar:**
+
+- Ini campaign Awareness, dihitung dari views organik.
+- Bagian yang membahas produknya **tidak boleh dipotong**: detik 20,9 sampai habis dibiarkan utuh.
+- Hanya memakai gambar yang disediakan. Jadi **tanpa b-roll Pexels**; tulis `broll` di `catatan`. Pengganti geraknya: zoom halus dan kata besar.
+- Minimal 15 detik. Hook boleh sampai 5 detik pertama; punya kita tetap hilang di detik 2.
+- Dilarang mengunggah ulang tanpa editan tambahan.
+- Dilarang: hook yang menyerang, negatif, atau tidak nyambung; membandingkan dengan merek lain; membuat merek atau kreatornya terlihat buruk; SARA.
+- Ajakan di akhir: tidak diminta.
+- Tombol "Join Campaign" di rekaman terlihat abu-abu. Pastikan pemilik sudah bisa ikut sebelum mengedit.
