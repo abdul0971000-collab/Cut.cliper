@@ -17,5 +17,10 @@ Dua jalan. Panel efek HyperFrames (konektor HeyGen) tidak bisa dipakai dari Clau
 - Jangan menganimasikan `clipPath` langsung: sudutnya mendadak kotak. Animasikan variabel CSS (`--a`, `--b`).
 - Kartu penutup harus habis satu gambar sebelum layar hitam.
 - Kilau cukup sekali lewat dan tipis. Kartu pembuka sudah utuh di detik 0 dan hilang di detik 2.
+- Subtitle dengan stabilo yang meluncur dari kata ke kata: huruf putih di bawah, salinan huruf gelap di dalam stabilo, posisi dan lebarnya variabel CSS (`--x`, `--w`). Beri jarak antar kata 1,5 kali biasa supaya stabilonya tidak menyentuh kata sebelah.
+- Cerita dua orang ("kukira bapaknya, ternyata anaknya"): kartu dengan dua sosok dan tanda yang berpindah tepat saat namanya disebut. Kata "ternyata" boleh memenuhi layar sekitar 0,6 detik, sekaligus menutup pergantian kamera dan mata yang merem.
+- Mata orang di b-roll juga harus terbuka. Lihat dari dekat, bukan dari lembar kecil: kacamata yang memantulkan laptop kelihatan seperti merem.
+- B-roll berbaju atau berlatar putih: beri bayangan gelap tipis di belakang subtitle.
+- Render HyperFrames dimulai hanya setelah video dasarnya benar-benar baru. Cek jam filenya, jangan mengandalkan tulisan di log.
 
 Status: contoh ProtaBumin dikirim 26 Desember 2026, menunggu jawaban pemilik.
