@@ -61,4 +61,11 @@ Aturan dari halaman Clippo (rekaman layar kedua, 26 Desember 2026). **Satu saja 
 - Dilarang mengunggah ulang tanpa editan tambahan.
 - Dilarang: hook yang menyerang, negatif, atau tidak nyambung; membandingkan dengan merek lain; membuat merek atau kreatornya terlihat buruk; SARA.
 - Ajakan di akhir: tidak diminta.
-- Tombol "Join Campaign" di rekaman terlihat abu-abu. Pastikan pemilik sudah bisa ikut sebelum mengedit.
+- Pemilik bilang sudah ikut (26 Desember 2026) dan mengizinkan mengedit.
+
+Cara mengedit bahan yang **sudah jadi** seperti ini (narasi, banyak potongan, tulisan kecil menempel di gambar):
+
+- `rakit.py` tidak cocok, karena dibuat untuk satu orang yang bicara. Susun gambarnya per potongan, suaranya utuh dari awal sampai habis.
+- Adegan yang matanya menunduk ditutup potongan lain dari video mereka sendiri, bukan b-roll luar.
+- Tulisan kecil bawaannya jangan dihapus dari gambar: tulisan di label botol ikut rusak. Tutup dengan subtitle besar berlatar di tempat yang sama (tinggi 1425 dari 1920), dan zoomnya bertumpu di garis itu supaya tidak mengintip.
+- Bahan yang disebut satu per satu diberi nomor 1 sampai 5.
