@@ -59,7 +59,10 @@ kasar = [k for k in range(len(z2)) if k not in potong and max(gerak[k], z2[k]) >
 ditutup = lambda k: any(b['bentuk'] != 'belah' and (b['a'] + .2) * F <= k <= (b['z'] - .5) * F for b in r.broll)
 laju = np.abs(np.diff(np.log(skala))) * F; cepat = [k for k in range(min(len(laju), r.n0 - 2)) if laju[k] > LAJU and not {k, k + 1} & {q for c in r.potong for q in (c - 1, c, c + 1)} and not ditutup(k)]
 cek('Zoom pelan', not cepat, f'paling cepat {max([laju[k] for k in range(min(len(laju), r.n0 - 2)) if k + 1 not in r.potong] or [0]) * 100:.0f}% per detik, batas {LAJU * 100:.0f}%', f"terlalu cepat di detik {', '.join(det(k) for i, k in enumerate(cepat) if not i or k - cepat[i - 1] > 3)}. Pakai zoom otomatis atau perpanjang lamanya")
-lompat = [(k, skala[k] / skala[k - 1] - 1) for k in r.potong if 0 < k < r.n0 and r.bentuk(k)[1] == r.bentuk(k - 1)[1] and abs(np.log(skala[k] / skala[k - 1])) > LOMPAT and not ditutup(k)]
+def kamera_lain(k):        # sudut kamera yang lain: ukuran wajah di mentahnya sendiri sudah beda jauh, jadi lompatannya wajar
+    if k not in r.baca['ganti']: return False
+    s1, s2 = ([r.muka[q]['w'] for q in r.muka if a <= q < b] for a, b in ((k - 1.5 * F, k), (k, k + 1.5 * F))); return bool(s1 and s2) and abs(np.log(np.median(s1) / np.median(s2))) > .25
+lompat = [(k, skala[k] / skala[k - 1] - 1) for k in r.potong if 0 < k < r.n0 and r.bentuk(k)[1] == r.bentuk(k - 1)[1] and abs(np.log(skala[k] / skala[k - 1])) > LOMPAT and not ditutup(k) and not kamera_lain(k)]
 cek('Ukuran orang tidak melompat', not lompat, ', '.join(f'{det(k)} ({v * 100:+.0f}%)' for k, v in lompat) or 'rata', 'samakan lebar "area" di kedua adegan, atau tutup potongannya dengan b-roll')
 loncat = [k for k in range(1, min(n, r.n0 - 3)) if k not in potong and d[k] > 14 and d[k] > 5 * np.median(d[max(1, k - 8):k + 9]) and not any(abs(k - m) <= F * .15 for m, _ in r.tr) and not any(min(abs(k / F - b['a']), abs(k / F - b['z'])) < .45 for b in r.broll) and not any(min(abs(k / F - b['a']), abs(k / F - b['z'])) < .35 for b in r.besar) and abs(k / F - HOOK) > .1]
 cek('Tidak ada loncatan aneh', not loncat, ', '.join(det(k) for k in loncat[:5]) or 'tidak ada', 'lihat gambar di detik itu')
