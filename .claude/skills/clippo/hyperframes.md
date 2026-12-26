@@ -1,0 +1,21 @@
+# HyperFrames
+
+Dua jalan. Panel efek HyperFrames (konektor HeyGen) tidak bisa dipakai dari Claude Code: pemilik harus membukanya di chat biasa claude.ai. Versi terbukanya (Apache 2.0, gratis) bisa dijalankan sendiri di sini dan tidak mengirim video ke mana pun.
+
+## Cara menjalankan
+
+1. Di folder kerja sementara, bukan di repo: `npm install --ignore-scripts hyperframes`, lalu `hyperframes init . --example blank --skip-skills --non-interactive`. Setel `HYPERFRAMES_NO_TELEMETRY=1`.
+2. Cari efek: `hyperframes catalog --json`. Pasang: `hyperframes add <nama>`.
+3. Contoh yang sudah jadi: `contoh/hyperframes-produk.html`. Taruh video, suara, huruf, dan `gsap.min.js` di `assets/` (gsap diambil dari npm, bukan dari internet saat render).
+4. `hyperframes check --json`, lalu `hyperframes snapshot --at ...` dan lihat gambarnya, baru `hyperframes render -f 30 --crf 15 --video-frame-format png --sdr`. Video 30 detik butuh sekitar 2 menit; jalankan di latar.
+5. Suara akhirnya diambil utuh dari versi yang sudah beres, bukan dari hasil render.
+
+## Pelajaran
+
+- Render dulu video dasar tanpa kartu yang akan digambar HyperFrames, supaya tulisan tidak dobel.
+- Daftar bahan: kotak subtitle melebar menjadi kartu, tiap baris dicentang saat disebut, lalu mengecil lagi menjadi subtitle. Subtitle bahan dimatikan selama kartu tampil.
+- Jangan menganimasikan `clipPath` langsung: sudutnya mendadak kotak. Animasikan variabel CSS (`--a`, `--b`).
+- Kartu penutup harus habis satu gambar sebelum layar hitam.
+- Kilau cukup sekali lewat dan tipis. Kartu pembuka sudah utuh di detik 0 dan hilang di detik 2.
+
+Status: contoh ProtaBumin dikirim 26 Desember 2026, menunggu jawaban pemilik.

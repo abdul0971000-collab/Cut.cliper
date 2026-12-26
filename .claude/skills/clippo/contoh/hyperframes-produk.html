@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Jakarta";src:url("assets/fonts/PlusJakarta.ttf");font-weight:200 800}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Jakarta";font-weight:800}
+#dasar{position:absolute;inset:0;width:1080px;height:1920px}
+.lapis{position:absolute;left:0;width:1080px;display:flex;flex-direction:column;align-items:center}
+.k{position:relative;overflow:hidden;border-radius:20px;padding:0 30px;line-height:1;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.b{filter:drop-shadow(0 8px 9px rgba(0,0,0,.42))}
+.kilau{position:absolute;top:-20%;height:140%;width:150px;left:-260px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.62),rgba(255,255,255,0))}
+#hook{top:235px} #hook .k{height:95px;font-size:72px}
+#lima{top:326px} #lima .k{height:188px;font-size:150px;background:#1b7a3d;color:#fff}
+#ajak{top:206px} #ajak .k{height:77px;font-size:58px}
+#kartu{position:absolute;left:180px;top:1000px;width:720px;height:532px}
+#isi{--a:365px;--b:47px;clip-path:inset(var(--a) 0px var(--b) 0px round 40px);width:720px;height:532px;background:#fff;padding:36px 44px;color:#103821}
+.row{height:92px;display:flex;align-items:center;gap:26px;font-size:56px;white-space:nowrap}
+.dot{position:relative;flex:none;width:64px;height:64px;border-radius:50%;background:#b9cfc1;color:#fff;font-size:38px;display:flex;align-items:center;justify-content:center}
+.dot svg{position:absolute;inset:0;width:64px;height:64px}
+.tick{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:46;stroke-dashoffset:46}
+.nama{opacity:.34}
+.cahaya{position:absolute;inset:0;overflow:hidden}
+.pita{position:absolute;top:-300px;left:-900px;width:520px;height:2500px;background:linear-gradient(90deg,rgba(255,250,235,0),rgba(255,250,235,.34),rgba(255,250,235,0))}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="30.3667" data-width="1080" data-height="1920">
+<video id="dasar" class="clip" src="assets/dasar.mp4" muted playsinline data-start="0" data-duration="30.3667" data-track-index="0"></video>
+<audio id="suara" src="assets/suara.wav" data-start="0" data-duration="30.3667" data-track-index="1"></audio>
+<div id="sinar1" class="clip cahaya" data-start="7.4" data-duration="1.2" data-track-index="2" data-layout-allow-overflow><div class="pita" id="pita1"></div></div>
+<div id="sinar2" class="clip cahaya" data-start="25.75" data-duration="1.2" data-track-index="2" data-layout-allow-overflow><div class="pita" id="pita2"></div></div>
+<div id="hook" class="clip lapis" data-start="0" data-duration="2" data-track-index="3"><div class="b" id="hookb"><div class="lapis" style="position:relative;gap:4px">
+<div class="k" style="background:#c6ff2e;color:#0c0c0c">ASI BOOSTER ANDALAN<i class="kilau" id="s1"></i></div><div class="k" style="background:#0c0c0c;color:#fff">SHENINA CINNAMON<i class="kilau" id="s2" style="opacity:.6"></i></div></div></div></div>
+<div id="lima" class="clip lapis" data-start="13.1333" data-duration="1.6" data-track-index="3"><div class="b" id="limab"><div class="k">5 in 1<i class="kilau" id="s3"></i></div></div></div>
+<div id="kartu" class="clip" data-start="14.9333" data-duration="4.0667" data-track-index="3"><div class="b"><div id="isi"><div class="row" id="b0"><span class="dot"><span class="num">1</span><svg viewBox="0 0 64 64"><path class="tick" id="t0" d="M18 33 L28 43 L47 22"/></svg></span><span class="nama">Ekstrak ikan gabus</span></div><div class="row" id="b1"><span class="dot"><span class="num">2</span><svg viewBox="0 0 64 64"><path class="tick" id="t1" d="M18 33 L28 43 L47 22"/></svg></span><span class="nama">Daun katuk</span></div><div class="row" id="b2"><span class="dot"><span class="num">3</span><svg viewBox="0 0 64 64"><path class="tick" id="t2" d="M18 33 L28 43 L47 22"/></svg></span><span class="nama">Bayam</span></div><div class="row" id="b3"><span class="dot"><span class="num">4</span><svg viewBox="0 0 64 64"><path class="tick" id="t3" d="M18 33 L28 43 L47 22"/></svg></span><span class="nama">Kelor</span></div><div class="row" id="b4"><span class="dot"><span class="num">5</span><svg viewBox="0 0 64 64"><path class="tick" id="t4" d="M18 33 L28 43 L47 22"/></svg></span><span class="nama">Almond</span></div></div></div></div>
+<div id="ajak" class="clip lapis" data-start="27.6" data-duration="2.35" data-track-index="3"><div class="b" id="ajakb"><div class="lapis" style="position:relative;gap:4px">
+<div class="k" style="background:#fff;color:#103821">ASI Booster</div><div class="k" style="background:#1b7a3d;color:#fff">ProtaBumin Nutrimom<i class="kilau" id="s4"></i></div></div></div></div>
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+gsap.set('.pita',{rotation:18}); gsap.set('.kilau',{skewX:-18});
+const sapu=(id,t,x,d)=>tl.fromTo(id,{x:0},{x:x,duration:d,ease:'sine.inOut'},t);
+sapu('#pita1',7.4,2350,1.15); sapu('#pita2',25.75,2350,1.15);
+sapu('#s1',.35,1450,1.15); sapu('#s2',.5,1300,1.15);
+tl.to('#hookb',{opacity:0,y:-18,filter:'blur(8px)',duration:.25,ease:'power2.in'},1.72);
+tl.fromTo('#limab',{opacity:0,y:28,scale:.92,filter:'blur(14px)'},{opacity:1,y:0,scale:1,filter:'blur(0px)',duration:.4,ease:'power3.out'},13.1333);
+sapu('#s3',13.55,1000,.85);
+tl.to('#limab',{opacity:0,y:-16,filter:'blur(8px)',duration:.24,ease:'power2.in'},14.48);
+tl.fromTo('#isi',{'--a':'365px','--b':'47px'},{'--a':'0px','--b':'0px',duration:.5,ease:'power3.inOut'},14.9333);
+tl.fromTo('#isi .row',{opacity:0},{opacity:1,duration:.3,ease:'power2.out',stagger:.03},14.94);
+
+tl.to('#b0 .nama',{opacity:1,duration:.3,ease:'power2.out'},14.9333);
+tl.to('#b0 .dot',{backgroundColor:'#1b7a3d',duration:.3,ease:'power2.out'},14.9333);
+tl.to('#b0 .num',{opacity:0,duration:.18},14.9333);
+tl.to('#t0',{strokeDashoffset:0,duration:.35,ease:'power2.out'},15.0133);
+tl.to('#b1 .nama',{opacity:1,duration:.3,ease:'power2.out'},16.3333);
+tl.to('#b1 .dot',{backgroundColor:'#1b7a3d',duration:.3,ease:'power2.out'},16.3333);
+tl.to('#b1 .num',{opacity:0,duration:.18},16.3333);
+tl.to('#t1',{strokeDashoffset:0,duration:.35,ease:'power2.out'},16.4133);
+tl.to('#b2 .nama',{opacity:1,duration:.3,ease:'power2.out'},17.1333);
+tl.to('#b2 .dot',{backgroundColor:'#1b7a3d',duration:.3,ease:'power2.out'},17.1333);
+tl.to('#b2 .num',{opacity:0,duration:.18},17.1333);
+tl.to('#t2',{strokeDashoffset:0,duration:.35,ease:'power2.out'},17.2133);
+tl.to('#b3 .nama',{opacity:1,duration:.3,ease:'power2.out'},17.8333);
+tl.to('#b3 .dot',{backgroundColor:'#1b7a3d',duration:.3,ease:'power2.out'},17.8333);
+tl.to('#b3 .num',{opacity:0,duration:.18},17.8333);
+tl.to('#t3',{strokeDashoffset:0,duration:.35,ease:'power2.out'},17.9133);
+tl.to('#b4 .nama',{opacity:1,duration:.3,ease:'power2.out'},18.4333);
+tl.to('#b4 .dot',{backgroundColor:'#1b7a3d',duration:.3,ease:'power2.out'},18.4333);
+tl.to('#b4 .num',{opacity:0,duration:.18},18.4333);
+tl.to('#t4',{strokeDashoffset:0,duration:.35,ease:'power2.out'},18.5133);
+tl.to('#isi .row',{opacity:0,duration:.16,ease:'power2.in'},18.8);
+tl.to('#isi',{'--a':'365px','--b':'47px',duration:.22,ease:'power2.inOut'},18.78);
+tl.fromTo('#ajakb',{opacity:0,y:24,filter:'blur(12px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.4,ease:'power3.out'},27.6);
+sapu('#s4',28.2,1200,1.1);
+window.__timelines["main"]=tl; tl.seek(0);
+</script></body></html>
