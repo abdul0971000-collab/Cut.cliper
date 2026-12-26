@@ -6,7 +6,7 @@ Susunan dari pemilik (26 Desember 2026): pemilik = bos, Claude = bos kedua yang 
 
 | Bagian | Pemegang menurut pemilik | Kalau ia belum bisa dipanggil |
 |---|---|---|
-| Menonton link YouTube, mengusulkan potongan (menit mulai dan selesai) | Gemini, lewat `alat/tonton.py`. Paling banyak 3 link sehari, satu panggilan per link | Kunci belum ada: bilang ke pemilik, jangan mengarang isi video |
+| Menonton link YouTube, mengusulkan potongan (menit mulai dan selesai) | Gemini, lewat `alat/tonton.py`. Paling banyak 3 link sehari, satu panggilan per link | Tanpa kunci (pilihan pemilik saat ini): ia menekan **Suruh Gemini** di tab Link, menempel perintahnya di aplikasi Gemini, lalu mengirim jawabannya ke chat. Jangan menyuruhnya mengurus kunci lagi kecuali ia yang bertanya. Jangan mengarang isi video |
 | Memilih detik yang bikin betah | ChatGPT | Belum bisa dipanggil dari sini tanpa bayar: Claude yang memilih, dari ucapan yang sudah didengarkan |
 | Mengedit halus seperti profesional | CapCut | Tidak bisa disuruh dari sini: alat edit kita sendiri, termasuk `alat/mulus.py` |
 | QC akhir | Claude | Selalu Claude, juga untuk hasil yang datang dari ChatGPT atau CapCut |

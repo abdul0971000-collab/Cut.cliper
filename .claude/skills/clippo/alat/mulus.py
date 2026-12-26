@@ -45,6 +45,20 @@ def tulis(f, w, h, suara=None):
         '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', f], stdin=subprocess.PIPE)
 
 
+def orang(S, T, i, F, potong, x0, x1):
+    p = tulis(T + '.mov', i['w'], i['h'], S); ke = lambda k: math.ceil(k * Fraction(KE) / F)
+
+    def buang(isi, awal, akhir, lanjut=()):
+        for q, im in zip(range(ke(awal), ke(akhir)), ruas([v[:, x0:x1] for v in [*isi, *lanjut]], F, awal)): penuh = isi[min(len(isi) - 1, int(q * F / KE) - awal)].copy(); penuh[:, x0:x1] = im; p.stdin.write(penuh.tobytes())
+    isi, k, awal = [], 0, 0
+    for im in pembaca(S, i):
+        if isi and (k in potong or len(isi) >= 121 and k % 2 == 0): buang(isi, awal, k, () if k in potong else (im,)); isi, awal = [], k      # ruas panjang dibagi, gambar berikutnya ikut dipakai supaya tidak ada yang berhenti
+        isi.append(im); k += 1
+    buang(isi, awal, k); p.stdin.close()
+    if p.wait(): sys.exit('Gagal menulis video 60')
+    os.replace(T + '.mov', T)
+
+
 def jalan():
     if len(sys.argv) < 4: sys.exit(__doc__)
     C = json.load(open(sys.argv[1], encoding='utf-8')); D = sys.argv[2]; r = Rakit(sys.argv[1], D); F = r.fps
@@ -55,35 +69,21 @@ def jalan():
     if all(a[1] == 'utuh' for a in r.adegan):       # yang dihitung hanya bagian yang tampil, supaya cepat
         ar = [a[2].get('area') for a in r.adegan]
         if all(ar): x0, x1 = max(0, int(min(a[0] for a in ar)) - 32) // 2 * 2, min(i['w'], int(max(a[0] + a[2] for a in ar)) + 32) // 2 * 2
-    nama = f'{dasar}-60.mov'; p = tulis(os.path.join(D, nama), i['w'], i['h'], S); isi, k, n = [], 0, 0
-
-    def buang(isi, awal):
-        nonlocal n
-        for q, im in enumerate(ruas([v[:, x0:x1] for v in isi], F, awal)):
-            penuh = isi[min(len(isi) - 1, int((math.ceil(awal * Fraction(KE) / F) + q) * F / KE) - awal)].copy(); penuh[:, x0:x1] = im; p.stdin.write(penuh.tobytes()); n += 1
-    awal = 0
-    for im in pembaca(S, i):
-        if isi and (k in potong or len(isi) >= 121 and k % 2 == 0): 
-            if k in potong: buang(isi, awal); isi, awal = [], k
-            else:           # ruas panjang dibagi, gambar pertama ruas berikutnya ikut dipakai supaya tidak ada yang berhenti
-                q = ruas([v[:, x0:x1] for v in isi + [im]], F, awal); banyak = math.ceil(k * Fraction(KE) / F) - math.ceil(awal * Fraction(KE) / F)
-                for z in range(banyak): penuh = isi[min(len(isi) - 1, int((math.ceil(awal * Fraction(KE) / F) + z) * F / KE) - awal)].copy(); penuh[:, x0:x1] = q[z]; p.stdin.write(penuh.tobytes()); n += 1
-                isi, awal = [], k
-        isi.append(im); k += 1
-    buang(isi, awal); p.stdin.close(); p.wait() and sys.exit('Gagal menulis video 60')
+    nama = f'{dasar}-60.mov'; T = os.path.join(D, nama)
+    if not (os.path.exists(T) and os.path.getmtime(T) > os.path.getmtime(S)): orang(S, T, i, F, potong, x0, x1)
     for b in C.get('broll', []):
         f = os.path.join(D, b['file'])
         if f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')) or (v := info(f))['fps'] >= 50: continue
-        sk = min(1, max(W / v['w'], H / v['h']) * 1.15); w, h = round(v['w'] * sk / 2) * 2, round(v['h'] * sk / 2) * 2; lama = b['sampai'] - b['dari'] + .5; g, lalu = [], None
+        penuh = b.get('bentuk', 'penuh') == 'penuh'; w1 = min(v['w'], round(v['h'] * W / H)) if penuh else v['w']; x1 = round((v['w'] - w1) * b.get('x', .5)); sk = min(1, max(W / w1, H / v['h'] if penuh else 0) * 1.15); w, h = round(w1 * sk / 2) * 2, round(v['h'] * sk / 2) * 2; lama = b['sampai'] - b['dari'] + .5; g = []
         for im in pembaca(f, v, b.get('ambil', 0), lama):
-            im = cv2.resize(im, (w, h), interpolation=cv2.INTER_AREA); g.append(im)
+            g.append(cv2.resize(im[:, x1:x1 + w1], (w, h), interpolation=cv2.INTER_AREA))      # hanya bagian yang tampil
         baru = f"{os.path.splitext(b['file'])[0]}-60-{b.get('ambil', 0)}.mp4"; p = tulis(os.path.join(D, baru), w, h)
         for im in ruas(g, v['fps'], 0): p.stdin.write(im.tobytes())
         p.stdin.close(); p.wait(); b['file'] = baru; b['ambil'] = 0
     C['sumber'] = nama; C['mulai'] = jepit(r.m0)
     for a in C.get('adegan', []): a[0] = jepit(a[0])
     C['sambung'] = sorted({math.ceil((m0 + k) * Fraction(KE) / F) / KE for k in r.sambung})
-    json.dump(C, open(sys.argv[3], 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print(f'{nama}: {n} gambar. Lanjut: rakit.py {sys.argv[3]}')
+    json.dump(C, open(sys.argv[3], 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print(f'{nama} siap. Lanjut: rakit.py {sys.argv[3]}')
 
 
 if __name__ == '__main__': jalan()
