@@ -42,7 +42,7 @@ for b in r.broll: cek(f"B-roll tajam {b['dari']}", b['tajam'] >= (.55 if b['bent
 pts = np.array([float(x) for x in subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'packet=pts_time', '-of', 'csv=p=0', V], capture_output=True, text=True, check=True).stdout.replace(',', ' ').split()]); jarak = np.diff(np.sort(pts))
 cek('Jarak gambar rata', len(jarak) and np.ptp(jarak) < .002 and abs(1 / jarak.mean() - F) < .05, f'{1 / jarak.mean():.2f} gambar per detik', 'buat ulang dengan rakit.py')
 dobel = []
-efek = {k for m, _ in r.tr for k in range(m - 4, m + 6)} | {k for b in r.broll for k in list(range(round(b['a'] * F), round((b['a'] + .4) * F))) + list(range(round((b['z'] - .62) * F), round(b['z'] * F) + 2))} | set(r.potong)
+efek = {k for m, _ in r.tr for k in range(m - 4, m + 6)} | {k for b in r.broll for k in list(range(round(b['a'] * F), round((b['a'] + .4) * F))) + list(range(round((b['z'] - .62) * F), round(b['z'] * F) + 2))} | {c - q for c in r.potong for q in (0, 1, 2)}      # hasil penghalusan mengulang satu gambar tepat sebelum potongan, tidak terlihat
 tenang = [k for k in range(1, min(n, r.n0 - 3)) if k not in efek]      # patokan gerak tidak boleh diambil dari kilat atau pudar, nanti gambar biasa disangka dobel
 for k in tenang:
     s = np.array([d[q] for q in [q for q in tenang if q < k][-5:] + [q for q in tenang if q > k][:5] if abs(q - k) <= F]); m = np.median(s) if len(s) else 0
