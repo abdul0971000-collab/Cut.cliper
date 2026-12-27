@@ -20,6 +20,10 @@ IKON = {
     'kerja': '<path class="ln" d="M38 30v-9h24v9"/><rect x="14" y="30" width="72" height="50" rx="8"/><path class="grs" d="M14 54h72"/>',
     'ide': '<path d="M50 12a27 27 0 0 0-15 49.500V68h30v-6.500A27 27 0 0 0 50 12z"/><path class="ln" d="M38 78h24M43 88h14"/>',
     'play': '<rect x="12" y="24" width="76" height="52" rx="14"/><path class="lub" d="M42 37l24 13-24 13z"/>',
+    'akar': '<path class="ln tebal" d="M50 14v34M50 48C46 62 32 62 22 82M50 48C54 62 68 62 78 82M50 46v42"/><path class="ln" d="M14 44h24M62 44h24M35 65l-17 1M65 65l17 1"/>',
+    'dahan': '<path class="ln tebal" d="M50 90V38M50 66C40 58 28 56 20 40M50 56C62 50 72 46 80 28"/><path class="ln" d="M50 40L38 16M50 40l10-26M31 55l-15 5M69 45l16 4"/>',
+    'batang': '<path d="M36 12h28c-3 24-3 44 8 76H28c11-32 11-52 8-76z"/><path class="grs" d="M46 26v18M55 38v22M45 56v20"/>',
+    'daun': '<path d="M18 82C14 40 42 16 84 16c2 44-22 70-66 66z"/><path class="grs" d="M26 74L66 34M44 56V38M54 46h16"/>',
     'centang': '<path class="ln tebal" d="M22 52l19 19 38-42"/>',
     'silang': '<path class="ln tebal" d="M28 28l44 44M72 28L28 72"/>',
 }

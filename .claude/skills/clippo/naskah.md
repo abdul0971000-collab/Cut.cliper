@@ -39,7 +39,7 @@ Semua isian di `gaya.md` tetap berlaku. Isian `kartu` (boleh `[]`) menyalakan ga
 ```
 
 - `kata` = kata yang diucapkan di antara `dari` dan `sampai`; di saat itu isinya menyala.
-- `ikon`: film, mik, orang, hp, uang, jam, kerja, ide, play, centang, silang.
+- `ikon`: film, mik, orang, hp, uang, jam, kerja, ide, play, centang, silang, akar, dahan, batang, daun.
 - `besar`: `teks` harus memuat semua kata yang diucapkan selama ia tampil.
 - `isi` di `broll`: keterangan singkat gambarnya, supaya tabel naskah enak dibaca.
 - `sub_y` dan `hook_y` tidak perlu diisi. Subtitle 2 sampai 4 kata dibagi otomatis; tanda baca di `kata.json` memutus baris.
