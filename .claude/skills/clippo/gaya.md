@@ -99,6 +99,7 @@ Semua waktu memakai detik **video mentah**.
 | `efek_suara` | `true`, wajib kalau ada b-roll. Suaranya di `alat/sfx/`, bebas pakai (CC0) |
 | `susun` | `[["kecil atas", "besar", "kecil bawah"], ...]`. Semua kata yang diucapkan harus masuk, berurutan. Baris boleh `""`. Tidak bisa bersama `besar` atau isi `kartu`; tulis `"kartu": []`. Contoh utuh: `contoh/susun-isi.json` |
 | `pindah` | `{"masuk": "BokehDissolve", "keluar": "BokehDissolve", "lama": 0.4, "atur": {"threshold": 1.0}}`. Ada 501 efek di `~/.cache/clippo/glt/transitions`. Lihat dulu di gambar aslinya: `$P alat/pindah.py DARI.png KE.png HASIL.png NAMA NAMA`. `atur` = nama `uniform` di berkas efeknya |
+| `kalimat_utuh` | `true` kalau pembukaannya sengaja dimulai dari awal kalimat, misalnya "seperti yang kita tahu, ...". Inti hook boleh diucapkan sampai detik 2, sebelum hook hilang |
 | `pancing` | `{"dari", "teks": ["baris 1", "baris 2"]}`, tampil di tempat hook sampai sebelum layar hitam |
 | `catatan` | alasan kalau ada bagian yang sengaja dikosongkan |
 | `orang_min` | bagian video yang harus memperlihatkan orangnya, 0 sampai 1, kalau brief memintanya. Contoh `0.85`. B-roll `penuh` dan `jauh` menguranginya, `belah` tidak |

@@ -24,7 +24,7 @@ def pembuka(C, folder='.', kata=None):         # -> daftar (nama, lulus, keteran
     inti = bersih(C['hook_inti']) if C.get('hook_inti') else [w for w in bersih(' '.join(C.get('hook', []))) if w not in UMUM and len(w) > 2]
     if inti:
         kena = [(t, w) for t, w in K if akar(w) in {akar(x) for x in inti}]; t, w = kena[0] if kena else (None, '')
-        out.append(('Inti hook cepat diucapkan', t is not None and t <= INTI, f'"{w}" di detik {max(0, t):.2f}' if kena else f'tidak ada yang mengucapkan: {", ".join(inti)}', 'mulai dari kalimat itu, atau ganti hook. Hook memakai kata lain yang artinya sama: isi "hook_inti" dengan kata yang memang diucapkan'))
+        out.append(('Inti hook cepat diucapkan', t is not None and t <= (2 if C.get('kalimat_utuh') else INTI), f'"{w}" di detik {max(0, t):.2f}' if kena else f'tidak ada yang mengucapkan: {", ".join(inti)}', 'mulai dari kalimat itu, atau ganti hook. Hook memakai kata lain yang artinya sama: isi "hook_inti" dengan kata yang memang diucapkan'))
     return out
 
 

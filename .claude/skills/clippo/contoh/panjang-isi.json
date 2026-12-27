@@ -1,0 +1,307 @@
+{
+ "platform": "tiktok",
+ "warna": "bersih",
+ "sub_y": 1340,
+ "hook_y": 365,
+ "orang_min": 0.8,
+ "sumber": "a4.mov",
+ "kata": "a4.json",
+ "mulai": 0,
+ "selesai": 48.0,
+ "hook": [
+  "SATU VIDEO FYP,",
+  "YANG LAIN IKUT NAIK?"
+ ],
+ "penting": [
+  "fyp",
+  "meledak",
+  "juta",
+  "keangkat"
+ ],
+ "sambung": [
+  36.8667
+ ],
+ "efek_suara": true,
+ "kartu": [],
+ "adegan": [
+  [
+   0,
+   "utuh",
+   {
+    "area": [
+     440,
+     0,
+     600,
+     720
+    ],
+    "y": 1015,
+    "jangkar": 0.25
+   }
+  ],
+  [
+   10.0,
+   "utuh",
+   {
+    "area": [
+     130,
+     0,
+     600,
+     720
+    ],
+    "y": 980,
+    "jangkar": 0.25
+   }
+  ],
+  [
+   13.7333,
+   "utuh",
+   {
+    "area": [
+     340,
+     0,
+     600,
+     720
+    ],
+    "y": 980,
+    "jangkar": 0.25
+   }
+  ],
+  [
+   46.5,
+   "utuh",
+   {
+    "area": [
+     170,
+     0,
+     600,
+     720
+    ],
+    "y": 980,
+    "jangkar": 0.25
+   }
+  ]
+ ],
+ "broll": [
+  {
+   "dari": 2.92,
+   "sampai": 4.12,
+   "file": "px/13801273.mp4",
+   "ambil": 2.9,
+   "lambat": 0.8,
+   "isi": "dua orang girang lihat HP"
+  },
+  {
+   "dari": 8.67,
+   "sampai": 11.2,
+   "file": "px8/6617461.mp4",
+   "ambil": 13.9,
+   "lambat": 0.8,
+   "bentuk": "jauh",
+   "x": 0.33,
+   "tengah": 985,
+   "isi": "orang bikin konten pakai HP"
+  },
+  {
+   "dari": 23.18,
+   "sampai": 24.7,
+   "file": "px/6689671.mp4",
+   "ambil": 6,
+   "lambat": 0.7,
+   "isi": "orang kecewa lihat HP"
+  },
+  {
+   "dari": 28.9,
+   "sampai": 30.2,
+   "file": "px/7326812.mp4",
+   "ambil": 3,
+   "lambat": 0.7,
+   "isi": "orang senang lihat HP"
+  },
+  {
+   "dari": 42.7,
+   "sampai": 44.2,
+   "file": "px/4495519.mp4",
+   "ambil": 1.0,
+   "lambat": 0.8,
+   "bentuk": "jauh",
+   "x": 0.75,
+   "tengah": 985,
+   "isi": "orang senang lihat layar"
+  },
+  {
+   "dari": 45.73,
+   "sampai": 47.36,
+   "file": "px9/7792232.mp4",
+   "ambil": 1.2,
+   "lambat": 0.8,
+   "bentuk": "jauh",
+   "x": 0.62,
+   "tengah": 985,
+   "isi": "orang pusing sendirian di depan laptop"
+  }
+ ],
+ "susun": [
+  [
+   "seperti yang",
+   "kita tahu",
+   ""
+  ],
+  [
+   "kalau misalnya ada",
+   "satu konten",
+   "kita yang"
+  ],
+  [
+   "",
+   "FYP",
+   "di TikTok"
+  ],
+  [
+   "biasanya konten itu",
+   "akan membantu",
+   ""
+  ],
+  [
+   "",
+   "mengangkat view",
+   ""
+  ],
+  [
+   "dari",
+   "konten-konten",
+   "lain"
+  ],
+  [
+   "yang mungkin nggak",
+   "ke FYP",
+   ""
+  ],
+  [
+   "itu jadi",
+   "alasan",
+   "kenapa gue bilang"
+  ],
+  [
+   "",
+   "kuantiti konten",
+   "kalian itu"
+  ],
+  [
+   "harus",
+   "banyak",
+   ""
+  ],
+  [
+   "anggap aja ini adalah",
+   "feed akun",
+   "kalian"
+  ],
+  [
+   "kalian udah posting",
+   "9 video",
+   "oke?"
+  ],
+  [
+   "katakanlah ini",
+   "10 view",
+   ""
+  ],
+  [
+   "",
+   "100 view",
+   ""
+  ],
+  [
+   "",
+   "50 view",
+   ""
+  ],
+  [
+   "nggak ada yang",
+   "FYP",
+   ""
+  ],
+  [
+   "terus tiba-tiba",
+   "postingan terbaru",
+   "kalian ini"
+  ],
+  [
+   "",
+   "meledak",
+   "FYP"
+  ],
+  [
+   "katakanlah dapat",
+   "1 juta",
+   "view"
+  ],
+  [
+   "nah, biasanya",
+   "konten ini",
+   "akan mengangkat"
+  ],
+  [
+   "view dari",
+   "video-video",
+   "kalian yang lain"
+  ],
+  [
+   "nah, makanya",
+   "kenapa",
+   "harus ada"
+  ],
+  [
+   "",
+   "kuantitinya",
+   ""
+  ],
+  [
+   "supaya ketika",
+   "satu konten",
+   "ini FYP"
+  ],
+  [
+   "yang lain bisa",
+   "setidaknya",
+   ""
+  ],
+  [
+   "ikut",
+   "keangkat",
+   ""
+  ],
+  [
+   "kalau kontennya",
+   "cuma dia",
+   "sendiri"
+  ],
+  [
+   "ya nggak ada",
+   "video lain",
+   ""
+  ],
+  [
+   "yang bisa",
+   "terbantu",
+   "gitu loh"
+  ]
+ ],
+ "catatan": "Papan dibersihkan dulu, tulisan bawaan dihapus. Mentah cuma 720p.",
+ "pindah": {
+  "masuk": "BokehDissolve",
+  "keluar": "BokehDissolve",
+  "lama": 0.4,
+  "atur": {
+   "threshold": 1.0
+  }
+ },
+ "sampul": 0.75,
+ "mata_dicek": [
+  [
+   16.9,
+   17.5
+  ]
+ ],
+ "kalimat_utuh": true
+}
