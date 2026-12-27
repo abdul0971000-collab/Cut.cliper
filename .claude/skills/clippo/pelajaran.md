@@ -126,6 +126,8 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 - Bagian yang cuma membacakan angka sambil menulis dibuang. Sambungannya ditutup b-roll.
 - B-roll harus sama dengan ucapannya: kecewa lihat HP untuk "nggak ada yang FYP", senang lihat HP untuk "1 juta view".
 - Yang diperiksa setelah papan dibersihkan: noda terang bekas tangan, jari yang tertimpa tulisan bawaan, dan sisa tulisan di pergantian b-roll. Lihat gambarnya tiap 0,2 detik dari dekat, jangan cuma beberapa contoh.
+- 27 Desember 2026: sisa tulisan bawaan masih nempel di **tangan** 2 sampai 8 gambar saja, jadi lolos di pemeriksaan tiap 0,2 detik. Perbesar bagian tangan 15 gambar per detik di seluruh bidikan papan. Yang pendek diisi gambar antara (RIFE) dari gambar bersih sebelum dan sesudahnya, yang panjang ditutup b-roll yang cocok dengan ucapannya.
+- Skrip yang mengambil gambar mentah per nomor tidak boleh memakai `round` di angka setengah: gambarnya jadi dobel lalu loncat dan geraknya tersendat. Pakai `floor`. QC "gambar dobel" gagal berarti ukur dulu gerak mentahnya, jangan langsung menganggap mentahnya yang patah.
 - **Jangan pakai "Lanjut Part 2"** di akhir video, dan Part 2-nya tidak dibuat.
 - **Jangan mulai dari tengah kalimat.** Leo bilang "Kalian udah posting 9 video, oke?", potongannya mulai dari "9 video". Pemilik langsung merasa tidak nyambung. Baca lagi 3 detik transkrip mentah sebelum titik mulai, dan mulai dari kata pertama kalimatnya.
 - Pertanyaan ke penonton di layar saat pembicaranya masih bicara membuat dua tulisan berebut perhatian. Pindahkan ke caption.

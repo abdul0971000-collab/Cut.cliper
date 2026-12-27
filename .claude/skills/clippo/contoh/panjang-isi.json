@@ -84,15 +84,15 @@
  "broll": [
   {
    "dari": 2.92,
-   "sampai": 4.12,
+   "sampai": 4.1,
    "file": "px/13801273.mp4",
    "ambil": 2.9,
    "lambat": 0.8,
    "isi": "dua orang girang lihat HP"
   },
   {
-   "dari": 8.67,
-   "sampai": 11.2,
+   "dari": 8.72,
+   "sampai": 11.08,
    "file": "px8/6617461.mp4",
    "ambil": 13.9,
    "lambat": 0.8,
@@ -102,8 +102,16 @@
    "isi": "orang bikin konten pakai HP"
   },
   {
-   "dari": 23.18,
-   "sampai": 24.7,
+   "dari": 14.95,
+   "sampai": 16.13,
+   "file": "px8/5446389.mp4",
+   "ambil": 1.0,
+   "lambat": 0.8,
+   "isi": "orang buka HP, lihat akun"
+  },
+  {
+   "dari": 23.1,
+   "sampai": 24.36,
    "file": "px/6689671.mp4",
    "ambil": 6,
    "lambat": 0.7,
@@ -111,14 +119,14 @@
   },
   {
    "dari": 28.9,
-   "sampai": 30.2,
+   "sampai": 30.08,
    "file": "px/7326812.mp4",
    "ambil": 3,
    "lambat": 0.7,
    "isi": "orang senang lihat HP"
   },
   {
-   "dari": 42.7,
+   "dari": 42.86,
    "sampai": 44.2,
    "file": "px/4495519.mp4",
    "ambil": 1.0,
@@ -130,7 +138,7 @@
   },
   {
    "dari": 45.73,
-   "sampai": 47.36,
+   "sampai": 46.92,
    "file": "px9/7792232.mp4",
    "ambil": 1.2,
    "lambat": 0.8,
