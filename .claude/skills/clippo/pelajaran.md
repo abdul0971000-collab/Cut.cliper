@@ -123,3 +123,4 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 - Bagian yang cuma membacakan angka sambil menulis dibuang. Sambungannya ditutup b-roll.
 - B-roll harus sama dengan ucapannya: kecewa lihat HP untuk "nggak ada yang FYP", senang lihat HP untuk "1 juta view".
 - Yang diperiksa setelah papan dibersihkan: noda terang bekas tangan, jari yang tertimpa tulisan bawaan, dan sisa tulisan di pergantian b-roll. Lihat gambarnya tiap 0,2 detik dari dekat, jangan cuma beberapa contoh.
+- **Jangan pakai "Lanjut Part 2"** di akhir video, dan Part 2-nya tidak dibuat. Gantinya pertanyaan pendek ke penonton.

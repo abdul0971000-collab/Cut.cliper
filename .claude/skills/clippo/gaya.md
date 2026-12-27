@@ -13,7 +13,7 @@ Gaya milik sendiri. Cirinya: kata yang sedang diucapkan **distabilo hijau-kuning
 | B-roll ke pembicara | Zoom halus yang nyambung, otomatis. Tidak ada potongan keras |
 | SFX b-roll | Wajib dua kali: wus waktu masuk ke b-roll, tarikan dan pop waktu balik ke pembicara. `"efek_suara": true` |
 | Papan tulis | Harus terang dan kebaca. Bayangan hitam cuma di pinggir kanan dan bawah. Tulisan bawaan yang menutupi papan dihapus dulu dengan `alat/bersih.py` |
-| Detik-detik terakhir | Pancingan penasaran yang jujur, isian `pancing`. Lanjutannya harus benar-benar dibuat |
+| Detik-detik terakhir | Pertanyaan pendek ke penonton, isian `pancing`. **Jangan menulis "Part 2" atau "lanjut"** (pemilik menolak, 27 Des 2026) |
 | Garis | Tidak ada garis hijau di tepi gambar. Tepi memudar ke latar gelap. Hijau hanya untuk stabilo di belakang tulisan |
 | Dekat akhir | Perbandingan singkat, kalau isi klipnya memang membandingkan dua hal |
 | Penutup | Hitam, langsung setelah kata terakhir |
