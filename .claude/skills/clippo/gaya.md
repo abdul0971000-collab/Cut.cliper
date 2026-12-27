@@ -6,11 +6,14 @@ Gaya milik sendiri. Cirinya: kata yang sedang diucapkan **distabilo hijau-kuning
 |---|---|
 | Warna ciri | Stabilo `#D6FF3A`, tulisan hitam di atasnya. Tidak memakai merah |
 | Huruf | Plus Jakarta Sans tebal |
-| Subtitle | 2 sampai 5 kata sekali tampil, maksimal 2 baris, huruf biasa (bukan kapital semua) |
+| Subtitle | Bertumpuk rapi di tengah bawah: baris atas **kecil**, tengah **BESAR** warna stabilo, bawah **kecil**. Yang besar selalu di tinggi yang sama. Isian `susun` |
 | Hook | KAPITAL, baris 1 putih, baris 2 distabilo, maksimal 8 kata |
-| Zoom | Maju pelan **satu arah**, 2% per detik. Tidak pernah mundur lagi, tidak menyentak. Ulang dari awal hanya di balik b-roll (otomatis) |
+| Zoom | Maju pelan **satu arah**, 2% per detik. Tidak pernah mundur lagi, tidak menyentak, **tidak bergeser ke samping**. Ulang dari awal hanya di balik b-roll (otomatis) |
 | B-roll | Wajib **video, bukan foto**. 1,5 sampai 3 detik, tepat saat bendanya disebut, gambarnya **diambil dari jauh** |
 | B-roll ke pembicara | Zoom halus yang nyambung, otomatis. Tidak ada potongan keras |
+| SFX b-roll | Wajib dua kali: wus waktu masuk ke b-roll, tarikan dan pop waktu balik ke pembicara. `"efek_suara": true` |
+| Papan tulis | Harus terang dan kebaca. Bayangan hitam cuma di pinggir kanan dan bawah. Tulisan bawaan yang menutupi papan dihapus dulu dengan `alat/bersih.py` |
+| Detik-detik terakhir | Pancingan penasaran yang jujur, isian `pancing`. Lanjutannya harus benar-benar dibuat |
 | Garis | Tidak ada garis hijau di tepi gambar. Tepi memudar ke latar gelap. Hijau hanya untuk stabilo di belakang tulisan |
 | Dekat akhir | Perbandingan singkat, kalau isi klipnya memang membandingkan dua hal |
 | Penutup | Hitam, langsung setelah kata terakhir |
@@ -92,7 +95,9 @@ Semua waktu memakai detik **video mentah**.
 | `fokus` | 0 sampai 1, kosong = mati. Orangnya sedikit lebih terang, latarnya lebih gelap dan lembut. Aturan di `capcut.md` |
 | `label`, `ajakan` | tulisan kecil di atas, dan ajakan di 2,6 detik terakhir. Hanya kalau campaign memintanya |
 | `sub_y`, `hook_y` | tinggi tulisan, hanya kalau letak otomatisnya kurang pas |
-| `efek_suara` | mati. Nyalakan hanya kalau pemilik minta |
+| `efek_suara` | `true`, wajib kalau ada b-roll. Suaranya di `alat/sfx/`, bebas pakai (CC0) |
+| `susun` | `[["kecil atas", "besar", "kecil bawah"], ...]`. Semua kata yang diucapkan harus masuk, berurutan. Baris boleh `""`. Tidak bisa bersama `besar` atau isi `kartu`; tulis `"kartu": []`. Contoh utuh: `contoh/susun-isi.json` |
+| `pancing` | `{"dari", "teks": ["baris 1", "baris 2"]}`, tampil di tempat hook sampai sebelum layar hitam |
 | `catatan` | alasan kalau ada bagian yang sengaja dikosongkan |
 | `orang_min` | bagian video yang harus memperlihatkan orangnya, 0 sampai 1, kalau brief memintanya. Contoh `0.85`. B-roll `penuh` dan `jauh` menguranginya, `belah` tidak |
 
@@ -107,7 +112,7 @@ Semua waktu memakai detik **video mentah**.
 1. Pakai `utuh` dengan `"area": [x, 0, 600, 720]` untuk mentah 1280x720 (atau 900x1080 untuk 1920x1080), `"y": 980`, `"hook_y": 365`, `"jangkar": 0.25`, `sub_y` 1340. Hook setinggi itu karena halaman profil TikTok memotong gambar di atas y 240; lebih tinggi, baris pertamanya hilang di sana. Orangnya besar, ruang hitamnya sedikit, dan masih cukup tajam.
 2. `x` dipilih supaya wajahnya di tengah. Beda kamera, beda `x`: ganti `adegan` **tepat di gambar pergantian kameranya**.
 3. `banding` pakai `"turun": 205`, supaya kartunya tidak menutup rambut.
-4. Orangnya merem lebih dari 0,3 detik: taruh b-roll di situ, asal ucapannya nyambung.
+4. Orangnya merem lebih dari 2 detik sesudah detik 0: taruh b-roll di situ, asal ucapannya nyambung.
 5. Kata pendek yang tampil kurang dari 0,3 detik ("oke", "gitu"): gabung dengan kata sebelahnya dengan menghapus koma atau titik di file katanya.
 6. **Potongan yang posenya jauh berbeda jangan dilebur**, wajahnya jadi dobel (QC `Wajah tidak dobel di sambungan`). Mulai `adegan` baru tepat di potongan itu dengan lebar `area` yang **sama** (beda paling banyak 3%, lebih dari itu orangnya terlihat melompat), atau tutup dengan b-roll. Kalau matanya merem di gambar pertama, tutup dengan b-roll pendek.
 7. **Cek tiap detik di `sambung` satu per satu**, 0,2 detik sebelum sampai sesudahnya. Kalau tangannya sedang bergerak, tangannya bisa terlihat dobel dan QC mesin tidak menangkapnya. Tutup dengan b-roll yang mulai minimal 0,5 detik sebelumnya.

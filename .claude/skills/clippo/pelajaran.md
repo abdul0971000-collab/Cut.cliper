@@ -27,7 +27,7 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 - Klip sudah dipotong, tinggal diedit.
 - Tidak suka video yang matanya merem, buram, atau patah-patah.
 - **Target: 20.000 view tambahan per minggu di TikTok** (26 Desember 2026). Kejar dengan isi yang bagus, bukan bot. Jangan menjanjikan angkanya; laporkan apa adanya sudah sampai mana.
-- **Mata terbuka sepanjang video**, bukan cuma di awal. Merem lebih dari 0,3 detik ditutup b-roll atau bagiannya tidak dipakai. Kedip biasa tidak bisa dihilangkan.
+- **Mata wajib terbuka di detik 0** (termasuk orang di b-roll). Sesudah itu kedip dan melihat ke papan boleh. Merem lebih dari 2 detik ditutup b-roll.
 - **Kepala orangnya harus kelihatan utuh.** Gambar yang menyorot badan atau dada, dengan kepala terpotong di pinggir, tidak dipakai walaupun itu bahan dari campaign (26 Desember 2026, detik 10 video produk). Ganti dengan gambar lain yang wajahnya penuh, atau gambar produknya saja.
 - **Gerak layar satu arah saja.** Dalam satu gambar, zoom tidak boleh mundur lalu maju. Pakai maju pelan sekitar 2% per detik dari awal sampai habis. Gambar yang kamera atau tangannya sudah bergerak: tanpa zoom tambahan. Zoom cepat bawaan video mentah ikut dipelankan (26 Desember 2026: pemilik menegur gerak layar video produk, tiap gambar mundur 9% per detik lalu berbalik).
 - **Zoom halus artinya pelan.** Video "makin gede" dibilang kasar: zoom 18% dalam 0,4 detik dan ukuran orang melompat 8% di potongan. QC sekarang menolak keduanya.
@@ -63,7 +63,6 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 - Tangan yang tiba-tiba muncul setelah potongan: ambil beberapa gambar lagi dari mentah saat tangannya mulai naik, taruh di jeda yang tidak ada ucapannya.
 - Hook hanya boleh memakai perasaan yang benar-benar diucapkan. Dua hook diganti karena memuat kata yang tidak pernah dikatakan.
 - Judul file kembali tidak cocok dengan isinya, termasuk satu yang ternyata mengulang video lama. Salin lebih banyak dari yang dibutuhkan hanya kalau pemilik mengizinkan.
-- Klip yang orangnya sering menunduk (merem 0,4 detik di banyak tempat) langsung dilewati, jangan dipaksa ditutup b-roll.
 
 **26 Desember 2026, hasil riset (lihat `riset.md`).**
 
@@ -116,3 +115,11 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 - Jangan menjalankan dua `naskah.py jadi` di folder yang sama. Hasilnya bertabrakan dan waktunya jadi tiga kali lebih lama.
 - **Zoom otomatis dulu bolak-balik.** Pemilik menegur zoom Leo-KayakPohon: ternyata ganti arah 5 kali dalam 14 detik, sampai 14% per detik, padahal aturan satu arah sudah ditulis di atas. Sekarang `rakit.py` memang cuma maju 2% per detik, dan QC punya baris `Zoom satu arah`.
 - **Jeda napas di tengah kalimat jangan dipotong habis.** `rapat.py` membuang 0,75 detik antara "harus" dan "jadi", lalu pemilik bilang bicaranya cepat. Pembicara yang memang cepat: pakai mentah tanpa `rapat.py`, asal matanya terbuka di jeda itu. Suaranya tidak dipelankan.
+
+## 27 Desember 2026: papan tulis dan aturan baru pemilik
+
+- Mata di detik 0 **wajib** terbuka. Sesudah itu kedip atau melihat ke papan boleh. Kalau kalimat pembukanya bagus tapi matanya merem, tahan gambar pertama yang matanya terbuka paling lama 0,2 detik.
+- Klip ClipPods punya bayangan hitam dan tulisan bawaan di atas papan. `alat/bersih.py` mengisi papan dari gambar yang bersih dan mengangkat bayangannya. Hanya untuk kamera yang diam; ukur dulu gerak kameranya.
+- Bagian yang cuma membacakan angka sambil menulis dibuang. Sambungannya ditutup b-roll.
+- B-roll harus sama dengan ucapannya: kecewa lihat HP untuk "nggak ada yang FYP", senang lihat HP untuk "1 juta view".
+- Yang diperiksa setelah papan dibersihkan: noda terang bekas tangan, jari yang tertimpa tulisan bawaan, dan sisa tulisan di pergantian b-roll. Lihat gambarnya tiap 0,2 detik dari dekat, jangan cuma beberapa contoh.

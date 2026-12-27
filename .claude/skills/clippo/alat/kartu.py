@@ -8,7 +8,7 @@ Isian "kartu": [{"dari", "sampai", "jenis": "pilihan"|"batang", "isi": [{"nama",
 import html, json, os, re, sys
 from PIL import ImageFont
 
-Y, UK, YK, UKK, LEBAR, HOOK = 1340, 66, 1138, 60, 790, 2.      # tinggi dan besar huruf: subtitle biasa, subtitle di dalam kartu
+Y, UK, YK, UKK, LEBAR, HOOK, YS = 1340, 66, 1138, 60, 790, 2., 1396      # tinggi dan besar huruf: subtitle biasa, subtitle di dalam kartu
 EKOR = .04                                                        # semua tulisan habis sedikit sebelum layar hitam
 IKON = {
     'film': '<path d="M22 44h56v32a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6z"/><path d="M20 30l55-13 3.4 13.5-55 13z"/><path class="grs" d="M33 27l9 10M50 23l9 10M67 19l9 10"/>',
@@ -41,8 +41,29 @@ def kata_isian(C, folder):      # [mulai, selesai, kata] dalam detik video jadi,
     return [[max(0, a - m0), b - m0, g.get(x.strip('.,!?…"').lower(), x)] for a, b, x in sorted(k) if m0 - .05 <= a < (C.get('selesai') or 1e9) and g.get(x.strip('.,!?…"').lower(), x)]
 
 
+def tumpuk(C, folder, T):
+    """Subtitle bertumpuk: kecil, BESAR, kecil. "susun": [["kecil di atas", "BESAR", "kecil di bawah"], ...] berurutan, semua kata yang diucapkan harus masuk."""
+    K = kata_isian(C, folder); habis = T - C.get('ekor', .5) - EKOR; n = 0; out = []
+    for tiga in C['susun']:
+        B = []
+        for j, teks in enumerate(tiga):
+            ws = teks.split()
+            for w in ws:
+                if n >= len(K) or polos(K[n][2]) != polos(w): sys.exit(f'susun: "{w}" tidak cocok dengan ucapan "{K[n][2] if n < len(K) else "(habis)"}"')
+                n += 1
+            if ws:
+                uk = 124 if j == 1 else 58; isi = [w.upper() if j == 1 else w for w in ws]
+                while sum(lebar(w.strip('.,'), uk) for w in isi) + sela(uk) * (len(isi) - 1) > LEBAR: uk -= 2
+                B.append(dict(j=j, uk=uk, kata=[(K[n - len(ws) + i][0] - .04, w.strip('.,')) for i, w in enumerate(isi)]))
+        out.append(dict(a=max(0, B[0]['kata'][0][0]), isi=B, u=K[n - 1][1], kata=K[n - sum(len(b['kata']) for b in B):n], kartu=None))
+    if n < len(K): sys.exit(f'susun: belum memuat "{" ".join(k[2] for k in K[n:])}"')
+    for i, b in enumerate(out): b['z'] = min(habis, out[i + 1]['a'] if i + 1 < len(out) else habis, b['u'] + .7)
+    return out
+
+
 def baris(C, folder, T):
     """Subtitle satu baris, 2 sampai 4 kata: putus di tanda baca, jeda, tepi kartu, dan kata besar. -> [{a, z, kata, kartu}]"""
+    if C.get('susun'): return tumpuk(C, folder, T)
     m0 = C.get('mulai', 0); K = kata_isian(C, folder); B = [(b['dari'] - m0, b['sampai'] - m0) for b in C.get('besar', [])]; Q = [(q['dari'] - m0, q['sampai'] - m0) for q in C.get('kartu', [])]; habis = T - C.get('ekor', .5) - EKOR
     di = lambda a, R: next((n for n, (x, z) in enumerate(R) if x - .06 <= a < z - .06), None); kel = []
     for w in K:
@@ -103,6 +124,7 @@ def periksa_kartu(C, folder):       # -> daftar masalah
             if not any(polos(w[2]) == polos(i.get('kata', '')) and a - .06 <= w[0] < z for w in K): salah.append(f"{nama}: kata \"{i.get('kata', '')}\" tidak diucapkan di situ")
             if q.get('jenis') == 'pilihan' and i.get('ikon') not in IKON: salah.append(f"{nama}: ikon \"{i.get('ikon')}\" tidak ada. Pilih: {', '.join(IKON)}")
             if lebar(i.get('nama', ''), 38) > (330 if len(isi) < 3 else 236): salah.append(f"{nama}: nama \"{i.get('nama')}\" kepanjangan")
+    if C.get('susun') and (C.get('besar') or C.get('kartu')): salah.append('"susun" tidak bisa bersama "besar" atau "kartu"')
     if C.get('sub_y', Y) != Y: salah.append(f'sub_y harus {Y} untuk gaya kartu')
     for k in ('punya_subtitle', 'banding', 'label', 'ajakan'):
         if C.get(k): salah.append(f'"{k}" belum bisa bersama gaya kartu. Hapus "{k}", atau hapus "kartu" dan pakai rakit.py')
@@ -120,7 +142,8 @@ GAYA = '''@font-face{font-family:"Jakarta";src:url("assets/fonts/PlusJakarta.ttf
 .st{position:absolute;top:0;left:0;height:100%;width:var(--w);transform:translateX(var(--x));overflow:hidden;background:#d6ff3a;border-radius:16px}
 .ge{color:#0d100a;right:auto;transform:translateX(calc(-1*var(--x)))} .nyata .st{border-radius:34px}
 .glap{position:absolute;left:0;top:1080px;width:1080px;height:520px;z-index:2} .glap i{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse 62% 50% at 50% 50%,rgba(0,0,0,.62),rgba(0,0,0,.38) 45%,rgba(0,0,0,0) 100%)}
-#hook{position:absolute;left:0;top:HOOKYpx;width:1080px;z-index:4} #hookb{display:flex;flex-direction:column;align-items:center;gap:6px}
+.tm{position:absolute;inset:0;z-index:3} .tm span{position:absolute;white-space:pre;transform-origin:50% 60%} .tk{color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.65)} .tb{color:#d6ff3a;text-shadow:0 6px 26px rgba(0,0,0,.6),0 2px 5px rgba(0,0,0,.6)}
+.pc{position:absolute;left:0;top:HOOKYpx;width:1080px;z-index:4} #hook{position:absolute;left:0;top:HOOKYpx;width:1080px;z-index:4} #hookb,#pcb{display:flex;flex-direction:column;align-items:center;gap:6px}
 .h1{height:82px;line-height:82px;font-size:70px;color:#fff;white-space:nowrap;text-shadow:0 4px 16px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.7)}
 .h2{position:relative;overflow:hidden;height:92px;line-height:90px;font-size:68px;color:#0d100a;background:#d6ff3a;border-radius:18px;padding:0 26px;white-space:nowrap}
 .kilau{position:absolute;top:-20%;left:-240px;height:140%;width:150px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.7),rgba(255,255,255,0))}
@@ -145,7 +168,18 @@ def halaman(C, folder, T):
             t = max(a, S[j]); d = max(.04, min(.17, S[j + 1] - t - .004)) if j + 1 < len(S) else .17
             if j or masuk: J.append(f"tl.to('#{id}s',{{'--x':'{q - pad:.1f}px','--w':'{l + 2 * pad:.1f}px',duration:{d:.3f},ease:'power2.inOut'}},{t:.3f});")
         J.append(f"tl.to('#{id}i',{{opacity:0,duration:.09,ease:'power1.in'}},{z - .09:.3f});")
-    for n, f in enumerate(baris(C, folder, T)):
+    for n, b in enumerate(tumpuk(C, folder, T) if C.get('susun') else []):       # kecil, BESAR, kecil. Yang besar selalu di tinggi yang sama
+        s = ''; tb = next((q['uk'] for q in b['isi'] if q['j'] == 1), 100)
+        for q in b['isi']:
+            sp = sela(q['uk']); L = [lebar(w, q['uk']) for _, w in q['kata']]; x = 540 - (sum(L) + sp * (len(L) - 1)) / 2; y = YS + (0 if q['j'] == 1 else (q['j'] - 1) * (tb * .5 + 47)); h = round(q['uk'] * 1.3)
+            for i, ((t, w), l) in enumerate(zip(q['kata'], L)):
+                d = f"t{n}{q['j']}{i}"; s += f'<span id="{d}" class="{"tb" if q["j"] == 1 else "tk"}" style="left:{x:.1f}px;top:{y - h / 2:.1f}px;height:{h}px;line-height:{h}px;font-size:{q["uk"]}px">{e(w)}</span>'; x += l + sp
+                J.append(f"tl.fromTo('#{d}',{{opacity:0,{'scale:.78' if q['j'] == 1 else 'y:12'}}},{{opacity:1,{'scale:1' if q['j'] == 1 else 'y:0'},duration:{.26 if q['j'] == 1 else .16},ease:'{'back.out(1.7)' if q['j'] == 1 else 'power2.out'}'}},{max(b['a'], t):.3f});")
+        H.append(f'<div class="clip tm" data-start="{b["a"]:.3f}" data-duration="{b["z"] - b["a"]:.3f}" data-track-index="4"><div id="tm{n}">{s}</div></div>'); J.append(f"tl.to('#tm{n}',{{opacity:0,duration:.09,ease:'power1.in'}},{b['z'] - .09:.3f});")
+    if C.get('pancing'):       # ajakan penasaran di detik-detik terakhir, di tempat hook
+        a = C['pancing']['dari'] - m0; z = T - C.get('ekor', .5) - EKOR; t1, t2 = C['pancing']['teks']
+        H.append(f'<div class="clip pc" data-start="{a:.3f}" data-duration="{z - a:.3f}" data-track-index="9"><div id="pcb"><div class="h1">{e(t1)}</div><div class="h2">{e(t2)}</div></div></div>'); J.append(f"tl.fromTo('#pcb',{{opacity:0,y:26}},{{opacity:1,y:0,duration:.35,ease:'power3.out'}},{a:.3f}); tl.to('#pcb',{{opacity:0,duration:.1,ease:'power1.in'}},{z - .1:.3f});")
+    for n, f in enumerate([] if C.get('susun') else baris(C, folder, T)):
         dalam = f['kartu'] is not None; tulis([w[2].strip('.,…"') for w in f['kata']], [w[0] - .05 for w in f['kata']], YK if dalam else Y, UKK if dalam else UK, f['a'], f['z'], f's{n}', 'dik' if dalam else '', not (n == 0 and f['a'] == 0))
     for n, b in enumerate(besar(C, folder)):
         h = round(b['uk'] * 1.36); m = len(b['isi']); th = m * h + (m - 1) * 8; ya = 1285 - th // 2; atas, bawah = ya - 40, 1920 - (ya + th + 40); mulai = max(0, b['a'] - .1)

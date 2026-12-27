@@ -9,7 +9,7 @@ from inti import H, W, Wajah, batas_pejam, beda, info, pembaca
 from pembuka import pembuka
 from rakit import HOOK, Rakit
 
-DOBEL, LAJU, LOMPAT, KEDIP = 60, .20, .03, .3      # zoom paling cepat 20% per detik, lompatan ukuran di potongan paling besar 3%, mata tertutup paling lama 0,3 detik
+DOBEL, LAJU, LOMPAT, KEDIP = 60, .20, .03, 2.      # zoom paling cepat 20% per detik, lompatan ukuran di potongan paling besar 3%, sesudah detik 0 kedip dan menunduk boleh, paling lama 2 detik (aturan pemilik 27 Des 2026)
 if len(sys.argv) < 4: sys.exit(__doc__)
 r = Rakit(sys.argv[1], sys.argv[2]); C, V = r.C, sys.argv[3]; i = info(V); F = float(r.fps); baris = []
 if 'kartu' in C: import kartu; r.frasa = [dict(a=f['a'], z=f['z'], teks=' '.join(w[2] for w in f['kata']), y1=(y := kartu.Y if f['kartu'] is None else kartu.YK) - 45, y2=y + 45) for f in kartu.baris(C, r.D, r.T)]      # subtitle yang benar-benar tampil
@@ -137,11 +137,15 @@ if not C.get('punya_subtitle'):
     P = {str(x).lower() for x in C.get('penting', [])}; ada = {re.sub(r'[.,!?…"]', '', x).lower() for *_, x in K}; cek('Kata penting ditandai', P and P <= ada, f'{len(P)} kata', f'isi "penting" dengan kata yang memang diucapkan. Tidak ketemu: {sorted(P - ada)[:5]}')
 
 # 6. isi editing lengkap, jangan ada yang ketinggalan
-asli = C.get('punya_subtitle'); z = r.zoom; cek('Ada zoom', np.ptp(z) > .03, f'{z.min():.2f}-{z.max():.2f}', 'isi "zoom" atau biarkan otomatis')
+asli = C.get('punya_subtitle'); z = r.zoom; tengah = [(lambda b: (b[0] + b[2] / 2) / b[2])(r.bidang(k)) for k in range(r.n0)]
+samping = max([abs(tengah[k + round(F / 2)] - tengah[k]) * 2 for k in range(0, r.n0 - round(F / 2), 3) if not any(k < c <= k + F / 2 for c in r.potong)] or [0]); cek('Kamera tidak geser ke samping', samping <= .05, f'paling jauh {samping:.0%} per detik', 'pakai adegan "utuh" dengan "area" tetap')
+if r.broll: cek('Ada SFX masuk dan keluar b-roll', bool(C.get('efek_suara')), 'ada' if C.get('efek_suara') else 'mati', 'isi "efek_suara": true')
+cek('Ada zoom', np.ptp(z) > .03, f'{z.min():.2f}-{z.max():.2f}', 'isi "zoom" atau biarkan otomatis')
 cek('Ada b-roll', bool(r.broll) or 'broll' in C.get('catatan', ''), f'{len(r.broll)} potong', 'tambah b-roll. Kalau brief melarang, tulis alasannya di "catatan" dengan kata broll'); cek('Ada warna', 'warna' in C, C.get('warna', 'belum dipilih'), 'pilih "warna"'); cek('Ada transisi', bool(r.tr) or len(r.broll) > 0, f'{len(r.tr)} transisi', 'isi "transisi"')
 if C.get('orang_min'): tampak = 1 - sum(b['z'] - b['a'] for b in r.broll if b['bentuk'] != 'belah') / r.T; cek('Orangnya cukup lama terlihat', tampak >= C['orang_min'], f"{tampak:.0%} dari video, minimal {C['orang_min']:.0%}", 'kurangi atau pendekkan b-roll, atau pakai bentuk "belah" supaya orangnya tetap terlihat')
-cek('Ada kata besar atau angka', bool(r.besar) or asli, f'{len(r.besar)}', 'tambah satu "besar" atau "angka" di kalimat terkuat')
-celah = sorted([0.] + [x for b in r.broll + r.besar for x in (b['a'], b['z'])] + [x for q in C.get('kartu', []) for x in [q['dari'] - r.m0] + [w[0] - r.m0 for w in r._kata() for i in q['isi'] if kartu.polos(w[2]) == kartu.polos(i.get('kata', '')) and q['dari'] <= w[0] < q['sampai']]] + [m / F for m, _ in r.tr] + [c / F for c in r.potong] + [k / F for k in range(1, r.N - 1) if abs(z[k + 1] - z[k]) > .0004] + [r.T]); sepi = [(a, b) for a, b in zip(celah, celah[1:]) if b - a > 5]; cek('Tidak ada bagian sepi', not sepi, ', '.join(f'{a:.1f}-{b:.1f}' for a, b in sepi) or 'selalu ada gerak', 'tambah zoom atau b-roll di situ')
+tump = kartu.tumpuk(C, r.D, r.T) if C.get('susun') else []
+cek('Ada kata besar atau angka', bool(r.besar) or asli or bool(tump), f'{len(r.besar) + len(tump)}', 'tambah satu "besar" atau "angka" di kalimat terkuat')
+celah = sorted([0.] + [b['a'] for b in tump] + [x for b in r.broll + r.besar for x in (b['a'], b['z'])] + [x for q in C.get('kartu', []) for x in [q['dari'] - r.m0] + [w[0] - r.m0 for w in r._kata() for i in q['isi'] if kartu.polos(w[2]) == kartu.polos(i.get('kata', '')) and q['dari'] <= w[0] < q['sampai']]] + [m / F for m, _ in r.tr] + [c / F for c in r.potong] + [k / F for k in range(1, r.N - 1) if abs(z[k + 1] - z[k]) > .0004] + [r.T]); sepi = [(a, b) for a, b in zip(celah, celah[1:]) if b - a > 5]; cek('Tidak ada bagian sepi', not sepi, ', '.join(f'{a:.1f}-{b:.1f}' for a, b in sepi) or 'selalu ada gerak', 'tambah zoom atau b-roll di situ')
 
 # 7. suara
 s = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', V, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr

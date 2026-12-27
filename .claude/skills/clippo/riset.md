@@ -79,4 +79,14 @@ Sumbernya tiga panduan pembuat aplikasi edit, jadi ini kebiasaan kerja mereka, b
 - Tiap lapisan punya satu tugas. Kalau tidak ada yang berubah di layar, tidak perlu SFX.
 - SFX: wush untuk b-roll masuk dan zoom, pop untuk kartu atau tulisan besar. Puncak bunyinya tepat di gambar berganti, jadi filenya mulai 2 sampai 5 gambar lebih awal. Lebih pelan 8 sampai 15 dB dari suara orangnya, jangan menimpa kata inti.
 - Zoom hanya di beberapa momen. Zoom keluar di akhir b-roll adalah kebiasaan kita sendiri, tidak disebut di sumber.
-- `efek_suara` di alat kita baru punya wush di b-roll dan transisi, belum ada pop. Tetap mati sampai pemilik mendengar contohnya dan setuju.
+- `efek_suara` sekarang memakai suara asli CC0: wus masuk, tarikan dan pop waktu balik. Daftar SFX yang sedang tren di TikTok **tidak ketemu** dari sumber yang bisa dipercaya.
+
+## View berhenti di sekitar 200 (27 Desember 2026)
+
+- **Itu hasil yang paling umum, bukan tanda dihukum.** Penelitian atas 5,1 juta postingan dalam satu jam: view yang paling sering muncul sekitar 100 ([Just Another Hour on TikTok](https://arxiv.org/html/2504.13279v4), lewat [Cut.Pro](https://cut.pro/en/blog/tiktok-stuck-at-200-views-2026)). Titik tengah 11,4 juta postingan: 459 sampai 506 view (Buffer, lewat artikel yang sama).
+- TikTok tidak pernah mengumumkan "tahap 200 orang". Angka semacam itu dari blog.
+- **Cara membedakan**, di Analitik video, bagian sumber trafik:
+  - "Untuk Anda" besar, penonton jatuh di detik 2 sampai 3 = hook kalah. Perbaiki pembukanya.
+  - "Untuk Anda" hampir 0% = tidak disebarkan. Baru curiga dibatasi: cek Status akun dan Pemeriksaan akun, baca alasannya, lalu ajukan banding kalau keliru.
+- Jangan membuat akun baru untuk menghindari pembatasan. TikTok menganggapnya pelanggaran.
+- **Resmi:** video yang diambil dari tempat lain tanpa editan baru yang kreatif tidak disebarkan ke "Untuk Anda", dan tanda air termasuk cirinya ([TikTok](https://www.tiktok.com/safety/en/policies-and-engagement/integrity-authenticity)). Untuk clipper, inilah alasan subtitle, b-roll, dan potongannya harus buatan sendiri.

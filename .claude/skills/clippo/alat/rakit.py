@@ -80,7 +80,7 @@ def op_lebar(C): return 4 / 3 if C.get('punya_subtitle') else 1.      # perbandi
 
 class Rakit:
     def __init__(s, berkas, folder):
-        C = s.C = json.load(open(berkas, encoding='utf-8')); s.D = folder; kenal = {'platform', 'sumber', 'mulai', 'selesai', 'hook', 'hook_y', 'kata', 'penting', 'ganti_kata', 'punya_subtitle', 'adegan', 'wajah', 'zoom', 'broll', 'besar', 'angka', 'transisi', 'warna', 'label', 'ajakan', 'sub_y', 'efek_suara', 'ekor', 'catatan', 'banding', 'tutup', 'sampul', 'sambung', 'orang_min', 'mata_dicek', 'fokus', 'hook_inti', 'kartu'}
+        C = s.C = json.load(open(berkas, encoding='utf-8')); s.D = folder; kenal = {'platform', 'sumber', 'mulai', 'selesai', 'hook', 'hook_y', 'kata', 'penting', 'ganti_kata', 'punya_subtitle', 'adegan', 'wajah', 'zoom', 'broll', 'besar', 'angka', 'transisi', 'warna', 'label', 'ajakan', 'sub_y', 'efek_suara', 'ekor', 'catatan', 'banding', 'tutup', 'sampul', 'sambung', 'orang_min', 'mata_dicek', 'fokus', 'hook_inti', 'kartu', 'susun', 'pancing'}
         if set(C) - kenal: sys.exit(f'Isian tidak dikenal: {sorted(set(C) - kenal)}')
         if 'kartu' in C: C.setdefault('sub_y', 1340); C.setdefault('hook_y', 365)      # tulisannya digambar kartu.py
         if C.get('platform') not in ZONA: sys.exit('platform harus tiktok, shorts, atau instagram')
@@ -422,10 +422,14 @@ def suara(r, tujuan):         # suara asli tidak diubah, hanya dikeraskan atau d
     ff = lambda *a: subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-y', *a], capture_output=True, text=True, check=True).stderr
     if not r.i['suara']: ff('-f', 'lavfi', '-i', f'anullsrc=r={R}:cl=stereo', '-t', f'{r.T:.5f}', tujuan); return 0.
     mentah = tujuan + '.0.wav'; ff('-ss', f'{r.m0:.4f}', '-i', r.S, '-vn', '-ac', '2', '-ar', str(R), '-af', f'apad,atrim=0:{r.T:.5f},afade=t=out:st={max(0, r.n0 / float(r.fps) - .03):.4f}:d=0.03', '-c:a', 'pcm_f32le', mentah)
-    if r.C.get('efek_suara'):       # angin pelan di transisi dan b-roll, hanya kalau diminta
-        x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', mentah, '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy(); g = np.random.default_rng(5); n = int(.42 * R); u = np.linspace(0, 1, n); f = np.fft.rfftfreq(n, 1 / R)
-        e = sum(np.fft.irfft(np.fft.rfft(g.standard_normal(n)) * np.exp(-((np.log2(np.maximum(f, 1) / c)) ** 2) * 2.2), n) * np.exp(-((u - p) / .2) ** 2) for c, p in ((500, .32), (1400, .45), (3200, .58))); e /= np.abs(e).max(); kuat = .16 * np.percentile(np.abs(x), 99)
-        for t in [m / float(r.fps) for m, _ in r.tr] + [b['a'] for b in r.broll]: p = max(0, int((t - .19) * R)); q = min(n, len(x) - p); x[p:p + q] += (e[:q] * kuat)[:, None].astype(np.float32)
+    if r.C.get('efek_suara'):       # sfx/: wus masuk ke b-roll dan transisi, tarikan plus pop waktu balik ke orangnya. Puncak bunyinya pas di gambar berganti
+        import wave
+        x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', mentah, '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy(); kuat = np.percentile(np.abs(x), 99); F = float(r.fps)
+        def taruh(nama, t, keras):
+            w = wave.open(f'{os.path.dirname(os.path.abspath(__file__))}/sfx/{nama}.wav'); e = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32); e /= np.abs(e).max(); g = np.sqrt(np.convolve(e ** 2, np.ones(960) / 960, 'same')); p = int(t * R) - int(g.argmax()); d = max(0, -p); p = max(0, p); q = min(len(e) - d, len(x) - p)
+            if q > 0: x[p:p + q] += (e[d:d + q] * kuat * keras)[:, None]
+        for t in [m / F for m, _ in r.tr] + [b['a'] + .05 for b in r.broll]: taruh('masuk', t, .34)
+        for b in r.broll: taruh('kembali', b['z'] - .12, .26); taruh('pop', b['z'] - .06, .2)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(R), '-ac', '2', '-i', '-', '-c:a', 'pcm_f32le', mentah], input=x.tobytes(), check=True)
     s = ff('-i', mentah, '-af', 'ebur128=peak=true', '-f', 'null', '-'); s = s[s.rindex('Summary'):]; I, P = float(re.search(r'I:\s+(-?[\d.]+|-inf)', s)[1]), float(re.search(r'Peak:\s+(-?[\d.]+|-inf)', s)[1])
     g = 0 if I < -60 else float(np.clip(-14 - I, -20, 24)); lim = [f'aresample=192000,alimiter=limit={10 ** (-1.6 / 20):.4f}:attack=2:release=60:level=0,aresample={R}'] if P + g > -1.5 else []

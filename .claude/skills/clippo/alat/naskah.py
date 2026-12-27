@@ -13,7 +13,7 @@ import kartu
 from pembuka import pembuka
 
 HF = os.path.expanduser('~/.cache/clippo/hf'); BIN = f'{HF}/node_modules/.bin/hyperframes'
-TULISAN = ('kartu', 'besar', 'hook', 'hook_inti', 'catatan')        # berubah di sini saja = gambar dasar tetap dipakai
+TULISAN = ('kartu', 'besar', 'susun', 'pancing', 'hook', 'hook_inti', 'catatan')        # berubah di sini saja = gambar dasar tetap dipakai
 RAWAN = set('negara indonesia malaysia singapura cina china amerika india jepang korea islam kristen hindu buddha agama suku ras presiden partai politik judi slot bunuh mati mampus goblok bego tolol miskin bodoh'.split())
 baca = lambda f: json.load(open(f, encoding='utf-8'))
 
