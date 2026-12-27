@@ -2,6 +2,15 @@
 
 Terbaru di atas, simpan 7 hari terakhir saja. Hanya pola: tanpa nama akun pemilik, jumlah view, atau penghasilan. Yang belum terbukti ditulis "dugaan".
 
+**27 Desember 2026 malam, riset dengan angka asli** (3 pencarian TikTok minggu ini lewat Firecrawl, 23 video, 4 sampul dilihat; videonya tidak ditonton)
+
+- **Ramai:** dua klip Leo dari akun kecil 2.081 pengikut masih naik: [fitur TikTok, 514 ribu, 29 detik](https://www.tiktok.com/@getsclipp/video/7721901627040386322) dan [hook, 295 ribu, 29 detik](https://www.tiktok.com/@getsclipp/video/7721562625322093831). Sehari sebelumnya yang pertama 444 ribu.
+- **Sepi:** 11 video "cara cepat FYP" berisi daftar tips umum, semuanya di bawah 550 view. Tiga klip podcast "capek" juga di bawah 600. Jadi topiknya sama, yang beda cara membukanya.
+- **Pola hook yang ramai:** satu hal yang jelas, ditambah hal yang tidak disangka. Di sampulnya: "TERNYATA! Ini fitur TikTok yang bikin konten naik WALAU VIDEONYA JELEK".
+- **Pola kedua, dari Leo sendiri hari ini:** memanggil orangnya, "Pesan untuk kalian yang MASIH PUNYA KERJAAN!". Umurnya belum sehari, jadi belum bisa dinilai.
+- **Lagu:** Leo mengunggah daftar sound viral [23 Desember](https://www.tiktok.com/@leo_giovannii/video/7722467622696013076) dan [26 Desember](https://www.tiktok.com/@leo_giovannii/video/7723506551947906325). Judul lagunya tidak terbaca dari sampul.
+- **Diubah mulai video berikutnya:** hook wajib punya bagian yang tidak disangka (walau, padahal, ternyata), bukan judul topik. Calon, dipakai hanya kalau memang diucapkan: "SATU KEBIASAAN INI / BIKIN AKUN RUSAK", "VIEW NAIK, / AKUNNYA MALAH RUSAK?", "UDAH RAJIN POSTING, / KOK MASIH SEPI?".
+
 **27 Desember 2026, riset siang** (2 pencarian web, hanya judul dan cuplikan yang dibaca, tidak ada video yang ditonton dan tidak ada angka view)
 
 - Topik dan hook: resolusi tahun baru yang dibalik jadi perasaan, contohnya ["bukan new year, new me", tapi tidak membawa kamu ke 2027](https://www.tiktok.com/@ag.styleee/photo/7721615020529847572). Dugaan: cocok untuk ucapan Leo soal meninggalkan kebiasaan lama, kalau memang diucapkan.

@@ -36,6 +36,7 @@ Satu saja ditemukan salah oleh nomor 19 atau 20: balik ke `editor`, dibetulkan, 
 
 ## Hemat token
 
-- Riset harian: paling banyak 2 pencarian dan laporan 6 baris. Tidak ada yang baru = satu baris.
+- Riset harian: paling banyak 3 pencarian TikTok dengan angka asli (Firecrawl, `scrapecreators` `tiktok/search-videos`, 1 kredit sekali cari) dan laporan 4 baris. Judul dan cuplikan web saja tidak cukup.
+- Tiap hari harus ada hasilnya: **satu perubahan** untuk video berikutnya dan 3 calon hook. Pemilik memintanya (27 Desember 2026).
 - Baca hanya file yang dibutuhkan tugasnya. Hasil riset yang sudah ada di `riset.md` tidak dicari ulang.
 - Video dibuat sekali setelah gambar uji benar, bukan berkali-kali.
