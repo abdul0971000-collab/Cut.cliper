@@ -17,6 +17,7 @@ Bicara ke pemilik: bahasa Indonesia, pendek, tanpa istilah teknis. Ia hanya puny
 | Link YouTube, atau "cek link" | `tautan.md` |
 | Naskah, rencana video, kartu bergerak | `naskah.md` |
 | Alat CapCut, "bikin lebih halus" | `capcut.md` |
+| Meja edit, website editing, tambah efek atau template di situ | `meja.md` |
 | HyperFrames, efek kartu dan daftar untuk video produk | `hyperframes.md` |
 | Cek view harian, jadwal harian | `harian.md` |
 | Foto statistik, "riset", "mana yang rame", jadwal mingguan | `mingguan.md` |
