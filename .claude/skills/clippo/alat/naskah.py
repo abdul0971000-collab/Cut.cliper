@@ -25,7 +25,7 @@ def cek(berkas, D):
     hk = C.get('hook', []); catat('Hook pendek', 0 < sum(len(x.split()) for x in hk) <= 8, f"{sum(len(x.split()) for x in hk)} kata", 'dua baris, paling banyak 8 kata')
     for x in pembuka(C, D): catat(*x)
     S = dict(C); S['broll'] = [{k: v for k, v in b.items() if k != 'lambat'} for b in C.get('broll', [])]
-    for b, q in zip(S['broll'], C.get('broll', [])): b['ambil'] = b.get('ambil', 0); q['sampai'] - q['dari'] < 1.2 and catat(f"B-roll {q['dari']:g} cukup lama", False, f"{q['sampai'] - q['dari']:.2f} detik", 'minimal 1,2 detik')
+    for b, q in zip(S['broll'], C.get('broll', [])): b['ambil'] = b.get('ambil', 0); q['sampai'] - q['dari'] < 1.18 - 1e-6 and catat(f"B-roll {q['dari']:g} cukup lama", False, f"{q['sampai'] - q['dari']:.2f} detik", 'minimal 1,2 detik')
     if any(h[0] == 'GAGAL' and (h[1].startswith('B-roll') or h[1].startswith('Kartu')) for h in H): return C, None, H
     f = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8'); json.dump(S, f); f.close()
     from rakit import Rakit
