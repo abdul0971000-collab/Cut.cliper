@@ -2,6 +2,22 @@
 
 Terbaru di atas, simpan 7 hari terakhir saja. Hanya pola: tanpa nama akun pemilik, jumlah view, atau penghasilan. Yang belum terbukti ditulis "dugaan".
 
+**27 Desember 2026, riset mingguan** (2 pencarian TikTok lewat Hermoso, view dan 6 sampul dilihat; videonya tidak ditonton)
+
+- **Klip Leo minggu ini:** hasil pencarian cuma 9, dan dua yang teratas masih klip tips dari akun kecil yang sama, 1.849 pengikut: [fitur TikTok yang bikin konten naik, 473 ribu, 29 detik](https://www.tiktok.com/@getsclipp/video/7721901627040386322) dan [3 detik pertama, 271 ribu, 29 detik](https://www.tiktok.com/@getsclipp/video/7721562625322093831). Akun itu juga: [tips 52 detik, cuma 3.600](https://www.tiktok.com/@getsclipp/video/7722781770994797831). Dugaan: di bawah 30 detik lebih aman.
+- **Klip podcast umum:** perasaan menang. [Untuk yang lagi struggling, 524 ribu](https://www.tiktok.com/@starrynightsss28/video/7721360463983840530) dari 2.072 pengikut, dan [level tertinggi mencintai seseorang, 344 ribu, 19 detik](https://www.tiktok.com/@faridzz601/video/7721960795713719553) dari 102 pengikut. Keduanya sekitar 20 suka tiap 100 view. Nasihat umum soal gagal dan sukses: 800.
+- Satu klip punya 18 ribu view tapi cuma 30 suka. Tidak wajar, jangan dijadikan contoh.
+- **Lagu:** Leo sendiri mengunggah daftar [sound viral akhir Desember](https://www.tiktok.com/@leo_giovannii/video/7723506551947906325) (26 Desember). Judul lagunya tidak terbaca dari sini; pemilik bisa membukanya sebelum memilih lagu.
+- **Jam:** Metricool tidak berubah. Jadwal 5 jam tetap.
+
+**Gaya edit yang sedang dipakai, 27 Desember 2026**
+
+| Gaya | Ciri | Dari mana | Kita punya? |
+|---|---|---|---|
+| Kartu judul berita | Kotak putih tepat di bawah dagu, huruf tebal hitam, 2 sampai 3 kata kunci merah, wajah besar, latar gelap | Terlihat di sampul dua klip Leo teratas di atas. Belum tahu berapa lama kartunya tampil | Belum. **Calon contoh minggu ini**, tampil 2 detik saja |
+| Podcast di dalam pemandangan malam | Video lebar di tengah, atas bawah rekaman kota malam, subtitle satu baris kecil, satu kata kuning | Terlihat di sampul klip "struggling" di atas | Sebagian: atas bawah kita gambar buram |
+| Tulisan dan kartu di depan dan di belakang orangnya | Kata besar di belakang orang, daftar tercentang saat disebut | Kata sumber, [Atlas Cloud, 18 Desember](https://www.atlascloud.ai/id/blog/tips/talking-head-video-effects). Mereka menjual alatnya | Sudah: `besar` dengan `belakang` dan `kartu` |
+
 **26 Desember 2026 malam, klip Leo yang ramai dan yang sepi** (data TikTok lewat Firecrawl: view, caption, panjang, dan sebagian sampul. Videonya tidak ditonton)
 
 - 26 klip Leo dari akun clipper lain, sekitar 30 hari terakhir. Yang di atas 20 ribu view ada 5, dan 3 di antaranya **tips TikTok yang menjawab masalah penonton**: [fitur baru dan algoritma, 444 ribu](https://www.tiktok.com/@getsclipp/video/7721901627040386322), [hook yang bikin berhenti scroll, 258 ribu](https://www.tiktok.com/@getsclipp/video/7721562625322093831), [akun mogok, 21 ribu](https://www.tiktok.com/@misaki_zacky/video/7713377708809407765).

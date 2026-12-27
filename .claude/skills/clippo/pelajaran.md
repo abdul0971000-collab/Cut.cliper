@@ -92,7 +92,13 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 
 ## Minggu ke minggu
 
-Belum ada. Riset pertama mengisi bagian ini.
+**27 Desember 2026, riset pertama** (rinciannya di `riset.md`). Angka Metricool berhenti di 25 Desember, jadi video yang naik sesudahnya belum bisa dinilai dan target minggu ini belum bisa dihitung.
+
+- Fakta: yang paling ramai soal mengejar uang atau dampak, dan yang kedua soal orang introvert. Keduanya paling pendek (21 sampai 22 detik). Yang paling sepi di antara video yang sudah cukup umur: bahasan kontroversi, sekitar 4 kali lebih sepi, lalu cara mencari momen podcast.
+- Fakta: di akun lain, tips TikTok untuk semua orang ramai. Di akun kita, bahasan khusus clipper sepi. Itu dua hal yang berbeda.
+- Dugaan: yang ramai menyentuh keadaan penonton dan selesai di bawah 30 detik.
+- **Rencana minggu ini:** 5 video sehari dibagi 2 tips untuk semua pengguna TikTok dan 3 cerita atau perasaan. Panjang di bawah 30 detik kalau ceritanya tetap utuh.
+- **Tidak ada perubahan edit baru.** "Inti hook sebelum detik 1,5" masih dinilai. Kartu judul berita hanya dibuat sebagai satu contoh, menunggu persetujuan pemilik.
 
 ## 27 Desember 2026: klip Drive sering kembar
 
