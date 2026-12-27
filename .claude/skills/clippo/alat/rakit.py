@@ -233,7 +233,7 @@ class Rakit:
         for b in s.C.get('broll', []):
             a, z = (round(s.det(b[q]) * F) / F for q in ('dari', 'sampai')); f = os.path.join(s.D, b['file']); bt = b.get('bentuk', 'penuh')
             if bt not in ('penuh', 'jauh', 'belah'): sys.exit('bentuk b-roll: penuh, jauh, atau belah')
-            if z - a < (.6 if bt == 'belah' else 1.2) - .02: sys.exit('b-roll minimal 1,2 detik (belah 0,6), kurang dari itu terasa kedip')      # .02: selisih pembulatan ke 60 gambar
+            if z - a < (.6 if bt == 'belah' else 1.2) - .035: sys.exit('b-roll minimal 1,2 detik (belah 0,6), kurang dari itu terasa kedip')      # .035: selisih pembulatan satu gambar di mentah 30
             if bt == 'belah':       # tinggi panel mengikuti wajah, supaya mulut tidak tertutup subtitle. Kalau tidak muat jadi penuh
                 q = [v for v in (s.muka_jadi(k) for k in range(round(a * F), min(s.n0, round(z * F)), 4)) if v]; bt = 'penuh'
                 if q: rambut, mulut = min(v[0] - .22 * (v[2] - v[0]) for v in q), max(v[3] for v in q); panel = int(min(780, s.sub_y - 175 - (mulut - rambut))); geser = panel - rambut + 10; bt = 'belah' if panel >= 460 and 0 <= geser <= panel else 'penuh'
