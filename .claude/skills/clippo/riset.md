@@ -5,7 +5,7 @@ Terbaru di atas, simpan 7 hari terakhir saja. Hanya pola: tanpa nama akun pemili
 **27 Desember 2026 malam, riset dengan angka asli** (3 pencarian TikTok minggu ini lewat Firecrawl, 23 video, 4 sampul dilihat; videonya tidak ditonton)
 
 - **Ramai:** dua klip Leo dari akun kecil 2.081 pengikut masih naik: [fitur TikTok, 514 ribu, 29 detik](https://www.tiktok.com/@getsclipp/video/7721901627040386322) dan [hook, 295 ribu, 29 detik](https://www.tiktok.com/@getsclipp/video/7721562625322093831). Sehari sebelumnya yang pertama 444 ribu.
-- **Sepi:** 11 video "cara cepat FYP" berisi daftar tips umum, semuanya di bawah 550 view. Tiga klip podcast "capek" juga di bawah 600. Jadi topiknya sama, yang beda cara membukanya.
+- **Sepi:** 10 video dari pencarian "cara fyp", kebanyakan daftar tips umum, semuanya di bawah 450 view. Tiga klip podcast "capek" juga di bawah 600. Umurnya baru 0 sampai 5 hari, jadi sebagian masih bisa naik. Dugaan: topiknya sama, yang beda cara membukanya.
 - **Pola hook yang ramai:** satu hal yang jelas, ditambah hal yang tidak disangka. Di sampulnya: "TERNYATA! Ini fitur TikTok yang bikin konten naik WALAU VIDEONYA JELEK".
 - **Pola kedua, dari Leo sendiri hari ini:** memanggil orangnya, "Pesan untuk kalian yang MASIH PUNYA KERJAAN!". Umurnya belum sehari, jadi belum bisa dinilai.
 - **Lagu:** Leo mengunggah daftar sound viral [23 Desember](https://www.tiktok.com/@leo_giovannii/video/7722467622696013076) dan [26 Desember](https://www.tiktok.com/@leo_giovannii/video/7723506551947906325). Judul lagunya tidak terbaca dari sampul.
