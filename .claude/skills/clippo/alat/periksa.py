@@ -92,7 +92,7 @@ if W1:
         if m0 is not None and k - akhir > .35 * F:        # wajah sempat tidak terlihat (membelakangi kamera), itu bukan merem
             if (akhir - m0) / F > KEDIP: lama.append((m0, akhir))
             m0 = None
-        if k < 10 ** 9 and W1[k]['pejam'] > batas and not tertutup(k): m0 = k if m0 is None else m0; akhir = k
+        if k < 10 ** 9 and W1[k]['pejam'] > batas and not tertutup(k) and not any(a <= r.m0 + k / F <= b for a, b in C.get('mata_dicek', [])): m0 = k if m0 is None else m0; akhir = k
         elif m0 is not None:
             if (akhir - m0) / F > KEDIP: lama.append((m0, akhir))
             m0 = None
@@ -108,6 +108,9 @@ if r.hook and C['platform'] == 'tiktok': cek('Hook utuh di halaman profil', r.ho
 Z = r.z; atas = r.hook_y - r.hook_h / 2 if r.hook else 999; cek('Tulisan di tempat aman', atas >= Z['atas'] - 40 and all(f['y1'] > Z['atas'] and f['y2'] < Z['bawah'] for f in r.frasa), f"platform {C['platform']}", 'pindahkan hook_y atau sub_y')
 if r.hook and r.frasa: cek('Hook tidak menabrak subtitle', r.hook_y + r.hook_h / 2 < min([f['y1'] for f in r.frasa if f['a'] < HOOK] or [9999]), 'terpisah', 'naikkan hook_y')
 kena = set()
+def menetap(k, f):      # telapak tangan kadang sekejap terbaca sebagai wajah; wajah sungguhan terbaca terus di tempat yang sama
+    dekat = [q for q in wajah if abs(q - k) <= .25 * F]
+    return 3 * sum(any(abs(o['x'] - f['x']) < .6 * f['w'] and abs(o['mata'] - f['mata']) < .6 * f['h'] for o in wajah[q] or []) for q in dekat) >= len(dekat)
 for k, fs in wajah.items():         # dicek di video jadi, jadi berlaku untuk semua bentuk adegan
     t = k / F
     if any(b['a'] - .05 <= t <= b['z'] + .05 and b['bentuk'] != 'belah' for b in r.broll): continue
@@ -115,7 +118,7 @@ for k, fs in wajah.items():         # dicek di video jadi, jadi berlaku untuk se
     kotak += [(b['y'] - b['uk'] * .6, b['y'] + b['uk'] * .6) for b in r.besar if b['a'] <= t < b['z'] and not b.get('belakang')] + ([(r.hook_y - r.hook_h / 2, r.hook_y + r.hook_h / 2)] if r.hook and t < HOOK else [])
     kotak += [(1066, 1496) for q in C.get('kartu', []) if q['dari'] - r.m0 + .3 <= t < q['sampai'] - r.m0 - .1]
     for f in fs:
-        if f['w'] < .12: continue
+        if f['w'] < .12 or not menetap(k, f): continue
         mata, mulut = f['mata'] * H, f['mulut'] * H - 14
         if any(a < mata + 22 and b > mata - 22 for a, b in kotak): kena.add('mata ' + det(k))
         if any(a < mulut < b for a, b in kotak): kena.add('mulut ' + det(k))

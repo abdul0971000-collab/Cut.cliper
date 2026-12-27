@@ -80,7 +80,7 @@ def op_lebar(C): return 4 / 3 if C.get('punya_subtitle') else 1.      # perbandi
 
 class Rakit:
     def __init__(s, berkas, folder):
-        C = s.C = json.load(open(berkas, encoding='utf-8')); s.D = folder; kenal = {'platform', 'sumber', 'mulai', 'selesai', 'hook', 'hook_y', 'kata', 'penting', 'ganti_kata', 'punya_subtitle', 'adegan', 'wajah', 'zoom', 'broll', 'besar', 'angka', 'transisi', 'warna', 'label', 'ajakan', 'sub_y', 'efek_suara', 'ekor', 'catatan', 'banding', 'tutup', 'sampul', 'sambung', 'orang_min', 'fokus', 'hook_inti', 'kartu'}
+        C = s.C = json.load(open(berkas, encoding='utf-8')); s.D = folder; kenal = {'platform', 'sumber', 'mulai', 'selesai', 'hook', 'hook_y', 'kata', 'penting', 'ganti_kata', 'punya_subtitle', 'adegan', 'wajah', 'zoom', 'broll', 'besar', 'angka', 'transisi', 'warna', 'label', 'ajakan', 'sub_y', 'efek_suara', 'ekor', 'catatan', 'banding', 'tutup', 'sampul', 'sambung', 'orang_min', 'mata_dicek', 'fokus', 'hook_inti', 'kartu'}
         if set(C) - kenal: sys.exit(f'Isian tidak dikenal: {sorted(set(C) - kenal)}')
         if 'kartu' in C: C.setdefault('sub_y', 1340); C.setdefault('hook_y', 365)      # tulisannya digambar kartu.py
         if C.get('platform') not in ZONA: sys.exit('platform harus tiktok, shorts, atau instagram')

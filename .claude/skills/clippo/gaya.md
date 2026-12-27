@@ -85,6 +85,7 @@ Semua waktu memakai detik **video mentah**.
 | `angka` | `[{"dari", "sampai", "ke": 1000000, "awalan": "Rp"}]`, angka berjalan naik |
 | `banding` | `{"dari", "kiri": [JUDUL, besar, kecil, uang], "kanan": [...]}`. Dua kartu di atas orangnya, yang kanan distabilo. Taruh saat orangnya mulai menyimpulkan. Angkanya harus dari ucapan di klip |
 | `tutup` | `"hitam"` otomatis. `"asli"` hanya kalau pemilik minta |
+| `mata_dicek` | `[[dari, sampai]]`, bagian yang ditandai merem oleh mesin padahal matanya terbuka (wajah kecil atau menyamping). Hanya diisi sesudah **setiap** gambar di bagian itu diperbesar dan dilihat, dan matanya tertutup kurang dari 0,3 detik |
 | `sampul` | detik untuk gambar sampul (di dalam 2 detik pertama), kalau yang otomatis tulisannya setengah pudar |
 | `transisi` | `[{"saat", "jenis"}]`. `kilat` = cahaya, `sapu` = geser cepat, paling banyak 3. Boleh kosong: zoom keluar b-roll dan sambungan lembut sudah otomatis. Untuk pembicara tenang, kosongkan |
 | `warna` | `bersih` (umum), `hangat` (cerita, podcast), `sinema` (serius), `asli` |

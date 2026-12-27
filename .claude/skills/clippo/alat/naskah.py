@@ -39,7 +39,7 @@ def cek(berkas, D):
     catat('Ukuran orang tidak melompat', not l, ', '.join(f'{k / F:.2f} ({v * 100:+.0f}%)' for k, v in l) or 'rata', 'samakan lebar "area" di semua adegan')
     ks = sorted(r.muka); lama, m0, z0 = [], None, None
     for k in ks + [10 ** 9]:
-        merem = k < 10 ** 9 and r.muka[k]['pejam'] > r.pejam and not any(b['bentuk'] != 'belah' and b['a'] <= k / F <= b['z'] for b in r.broll)
+        merem = k < 10 ** 9 and r.muka[k]['pejam'] > r.pejam and not any(a <= r.m0 + k / F <= b for a, b in C.get('mata_dicek', [])) and not any(b['bentuk'] != 'belah' and b['a'] <= k / F <= b['z'] for b in r.broll)
         if m0 is not None and (not merem or k - z0 > .35 * F):
             if (z0 - m0) / F > .38: lama.append((m0, z0))
             m0 = None

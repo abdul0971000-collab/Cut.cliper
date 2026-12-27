@@ -107,3 +107,10 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 - Sebelum merender, samakan lebar `area` di semua adegan (beda paling banyak 3%). Kalau tidak, videonya gagal QC dan harus dirender ulang.
 - Kartu kata besar jangan menutup satu layar penuh. Muka Leo harus tetap tampak.
 - **Naskah dulu, baru video** (permintaan pemilik). Pemilik cukup mengirim video; naskah, edit, QC, caption, lagu, dan jam disiapkan sendiri. Semua kesalahan di atas sekarang tertangkap di `naskah.py cek` dalam hitungan detik, sebelum videonya dibuat. Panduannya `naskah.md`.
+
+## 27 Desember 2026: klip kamera lebar
+
+- Mentah yang tiap gambar kelimanya dobel (24 jadi 30 gambar per detik) dibersihkan **sebelum** `rapat.py`: `ffmpeg -i MENTAH -vf decimate=cycle=5 -c:a pcm_s16le BERSIH.mov`. Kalau tidak, gerakannya tersendat dan gagal QC.
+- Ujung mentah dipotong tepat sesudah suara terakhir habis sebelum `rapat.py`, supaya tidak ada sambungan dobel di detik terakhir.
+- Kamera lebar yang memperlihatkan sampai sepatu: pakai `area` sekitar 570x684 supaya orangnya besar.
+- Jangan menjalankan dua `naskah.py jadi` di folder yang sama. Hasilnya bertabrakan dan waktunya jadi tiga kali lebih lama.
