@@ -61,6 +61,7 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 
 - Klip mentah menyimpan **potongan tersembunyi** dari editor aslinya, di tengah kalimat dan hampir tidak terlihat. QC menandainya di "Wajah tidak dobel di sambungan". Cara membereskannya: mulai `adegan` baru tepat di detik itu dengan lebar yang sama, atau tutup dengan b-roll yang mulai setidaknya 0,5 detik sebelumnya.
 - Kalimat yang diulang karena salah mulai dan jeda kosong saat matanya merem dibuang. Dengarkan ulang sambungannya setelah dipotong.
+- **Lihat 4 gambar per detik di seluruh video sebelum dikirim.** 27 Desember 2026: QC mesin lulus, padahal ada noda sekejap di sambungan dan tangan tembus pandang di gerakan cepat. Yang dilebur alat (`sambung`) dilihat setiap gambarnya.
 - **Tangan dobel tidak tertangkap QC mesin.** Sambungan yang dilebur (`sambung`) terlihat dobel kalau tangannya sedang bergerak. Di situ pakai `adegan` baru dengan lebar yang sama (potong biasa), atau tutup b-roll. Lihat 10 gambar berurutan di tiap sambungan sebelum mengirim.
 - Tangan yang tiba-tiba muncul setelah potongan: ambil beberapa gambar lagi dari mentah saat tangannya mulai naik, taruh di jeda yang tidak ada ucapannya.
 - Hook hanya boleh memakai perasaan yang benar-benar diucapkan. Dua hook diganti karena memuat kata yang tidak pernah dikatakan.

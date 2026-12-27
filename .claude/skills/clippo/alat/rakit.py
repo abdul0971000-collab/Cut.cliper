@@ -81,7 +81,7 @@ def op_lebar(C): return 4 / 3 if C.get('punya_subtitle') else 1.      # perbandi
 
 class Rakit:
     def __init__(s, berkas, folder):
-        C = s.C = json.load(open(berkas, encoding='utf-8')); s.D = folder; kenal = {'platform', 'sumber', 'mulai', 'selesai', 'hook', 'hook_y', 'kata', 'penting', 'ganti_kata', 'punya_subtitle', 'adegan', 'wajah', 'zoom', 'broll', 'besar', 'angka', 'transisi', 'warna', 'label', 'ajakan', 'sub_y', 'efek_suara', 'ekor', 'catatan', 'banding', 'tutup', 'sampul', 'sambung', 'orang_min', 'mata_dicek', 'fokus', 'hook_inti', 'kartu', 'susun', 'pancing', 'pindah', 'kalimat_utuh'}
+        C = s.C = json.load(open(berkas, encoding='utf-8')); s.D = folder; kenal = {'platform', 'sumber', 'mulai', 'selesai', 'hook', 'hook_y', 'kata', 'penting', 'ganti_kata', 'punya_subtitle', 'adegan', 'wajah', 'zoom', 'broll', 'besar', 'angka', 'transisi', 'warna', 'label', 'ajakan', 'sub_y', 'efek_suara', 'ekor', 'catatan', 'banding', 'tutup', 'sampul', 'sambung', 'orang_min', 'mata_dicek', 'fokus', 'hook_inti', 'kartu', 'susun', 'pancing', 'pindah', 'kalimat_utuh', 'sambung_saja'}
         if set(C) - kenal: sys.exit(f'Isian tidak dikenal: {sorted(set(C) - kenal)}')
         if 'kartu' in C: C.setdefault('sub_y', 1340); C.setdefault('hook_y', 365)      # tulisannya digambar kartu.py
         if C.get('platform') not in ZONA: sys.exit('platform harus tiktok, shorts, atau instagram')
@@ -391,7 +391,7 @@ class Rakit:
         def loncat(x, k): q = np.concatenate([x[max(1, k - 6):k], x[k + 1:k + 7]]); return x[k] > 1.5 and x[k] > 3.5 * float(np.median(q))
         pasti = {round(s.det(t, 'sambung') * float(s.fps)) for t in s.C.get('sambung', []) if s.m0 < t < s.m0 + s.n0 / float(s.fps)}      # sambungan dari rapat.py
         for k in range(2, s.n0 - 1):
-            if (k in pasti or any(loncat(x, k) for x in X)) and not any(abs(k - n) < s.nlembut for n in s.potong) and not any(abs(k - n) < s.nlembut for n, _ in s.tr) and k - (s.sambung or [-99])[-1] >= s.nlembut: s.sambung.append(k)
+            if (k in pasti or not s.C.get('sambung_saja') and any(loncat(x, k) for x in X)) and not any(abs(k - n) < s.nlembut for n in s.potong) and not any(abs(k - n) < s.nlembut for n, _ in s.tr) and k - (s.sambung or [-99])[-1] >= s.nlembut: s.sambung.append(k)
 
     def _banding(s):
         s.kartu = []; b = s.C.get('banding')
