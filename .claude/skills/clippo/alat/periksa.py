@@ -56,11 +56,16 @@ for k in range(1, n + 1):
         mulai = None
 cek('Tidak ada gambar dobel', not dobel, f"{len(dobel)} gambar" + (f" di detik {', '.join(det(k) for k in dobel[:12])}" if dobel else ''), 'tutup bagian itu dengan b-roll, atau minta mentah yang tidak patah')
 cek('Tidak membeku', not beku, ', '.join(f'{det(a)}-{det(b)}' for a, b in beku) or 'lancar', 'tutup dengan b-roll atau minta mentah yang utuh')
-p = np.stack([np.array([r.kotak(k)[0], r.kotak(k)[2]]) for k in range(r.N)]); gerak = np.abs(np.diff(p[:, 0] / p[:, 1] * W, n=2, axis=0)); gerak[[k for k in range(len(gerak)) if r.bentuk(k)[1] != 'penuh' or k >= r.n0 - 4]] = 0; skala = np.array([r.zoom[k] * (r.i['w'] / r.bidang(k)[2] if r.bentuk(k)[1] == 'utuh' else 1.8) for k in range(r.N)]); z2 = np.abs(np.diff(skala * W / 2 / skala.mean(), n=2)); y2 = np.abs(np.diff([r.bidang(k)[5] if r.bentuk(k)[1] == 'utuh' else 0 for k in range(r.N)], n=2)); z2 = np.maximum(z2, y2); potong = {q for c in r.potong for q in range(c - 3, c + 3)}
+p = np.stack([np.array([r.kotak(k)[0], r.kotak(k)[2]]) for k in range(r.N)]); gerak = np.abs(np.diff(p[:, 0] / p[:, 1] * W, n=2, axis=0)); gerak[[k for k in range(len(gerak)) if r.bentuk(k)[1] != 'penuh' or k >= r.n0 - 4]] = 0; skala = np.array([r.zoom[k] * (r.i['w'] / r.bidang(k)[2] if r.bentuk(k)[1] == 'utuh' else 1.8) for k in range(r.N)]); z2 = np.abs(np.diff(skala * W / 2 / skala.mean(), n=2)); y2 = np.abs(np.diff([r.bidang(k)[5] if r.bentuk(k)[1] == 'utuh' else 0 for k in range(r.N)], n=2)); z2 = np.maximum(z2, y2); potong = {q for c in r.potong + r.ulang for q in range(c - 3, c + 3)}
 kasar = [k for k in range(len(z2)) if k not in potong and max(gerak[k], z2[k]) > 9 * 30 / F]; cek('Zoom dan geser halus', not kasar, f'sentakan terbesar {max([max(gerak[k], z2[k]) for k in range(len(z2)) if k not in potong] or [0]):.1f} titik', f"kasar di detik {', '.join(det(k) for k in kasar[:5])}. Perpanjang lamanya zoom")
 ditutup = lambda k: any(b['bentuk'] != 'belah' and (b['a'] + .2) * F <= k <= (b['z'] - .5) * F for b in r.broll)
 laju = np.abs(np.diff(np.log(skala))) * F; cepat = [k for k in range(min(len(laju), r.n0 - 2)) if laju[k] > LAJU and not {k, k + 1} & {q for c in r.potong for q in (c - 1, c, c + 1)} and not ditutup(k)]
-cek('Zoom pelan', not cepat, f'paling cepat {max([laju[k] for k in range(min(len(laju), r.n0 - 2)) if k + 1 not in r.potong] or [0]) * 100:.0f}% per detik, batas {LAJU * 100:.0f}%', f"terlalu cepat di detik {', '.join(det(k) for i, k in enumerate(cepat) if not i or k - cepat[i - 1] > 3)}. Pakai zoom otomatis atau perpanjang lamanya")
+cek('Zoom pelan', not cepat, f'paling cepat {max([laju[k] for k in range(min(len(laju), r.n0 - 2)) if k + 1 not in r.potong and not ditutup(k)] or [0]) * 100:.0f}% per detik, batas {LAJU * 100:.0f}%', f"terlalu cepat di detik {', '.join(det(k) for i, k in enumerate(cepat) if not i or k - cepat[i - 1] > 3)}. Pakai zoom otomatis atau perpanjang lamanya")
+bolak = []; batas = sorted({0, r.n0 - 2, *r.potong, *r.ulang})      # dalam satu gambar zoom cuma boleh satu arah
+for a, b in zip(batas, batas[1:]):
+    v = np.diff(np.log(skala[a:b])) if b - a > 2 else np.zeros(1); v = np.array([0. if ditutup(a + q) else x for q, x in enumerate(v)]); maju, mundur = v[v > 0].sum(), -v[v < 0].sum()
+    if min(maju, mundur) > .004: bolak.append((a, b))
+cek('Zoom satu arah', not bolak, ', '.join(f'{det(a)}-{det(b)}' for a, b in bolak) or 'tidak bolak-balik', 'kosongkan "zoom" supaya otomatis, atau ulang dari awal di balik b-roll')
 def kamera_lain(k):        # sudut kamera yang lain: ukuran wajah di mentahnya sendiri sudah beda jauh, jadi lompatannya wajar
     if k not in r.baca['ganti']: return False
     s1, s2 = ([r.muka[q]['w'] for q in r.muka if a <= q < b] for a, b in ((k - 1.5 * F, k), (k, k + 1.5 * F))); return bool(s1 and s2) and abs(np.log(np.median(s1) / np.median(s2))) > .25
@@ -109,8 +114,8 @@ Z = r.z; atas = r.hook_y - r.hook_h / 2 if r.hook else 999; cek('Tulisan di temp
 if r.hook and r.frasa: cek('Hook tidak menabrak subtitle', r.hook_y + r.hook_h / 2 < min([f['y1'] for f in r.frasa if f['a'] < HOOK] or [9999]), 'terpisah', 'naikkan hook_y')
 kena = set()
 def menetap(k, f):      # telapak tangan kadang sekejap terbaca sebagai wajah; wajah sungguhan terbaca terus di tempat yang sama
-    dekat = [q for q in wajah if abs(q - k) <= .25 * F]
-    return 3 * sum(any(abs(o['x'] - f['x']) < .6 * f['w'] and abs(o['mata'] - f['mata']) < .6 * f['h'] for o in wajah[q] or []) for q in dekat) >= len(dekat)
+    adegan = lambda q: sum(c <= q for c in r.potong); dekat = [q for q in wajah if abs(q - k) <= .5 * F and adegan(q) == adegan(k) and not tertutup(q)]
+    return 2 * sum(any(abs(o['x'] - f['x']) < .6 * f['w'] and abs(o['mata'] - f['mata']) < .6 * f['h'] for o in wajah[q] or []) for q in dekat) >= len(dekat)
 for k, fs in wajah.items():         # dicek di video jadi, jadi berlaku untuk semua bentuk adegan
     t = k / F
     if any(b['a'] - .05 <= t <= b['z'] + .05 and b['bentuk'] != 'belah' for b in r.broll): continue
@@ -119,6 +124,7 @@ for k, fs in wajah.items():         # dicek di video jadi, jadi berlaku untuk se
     kotak += [(1066, 1496) for q in C.get('kartu', []) if q['dari'] - r.m0 + .3 <= t < q['sampai'] - r.m0 - .1]
     for f in fs:
         if f['w'] < .12 or not menetap(k, f): continue
+        if any(q['dari'] - r.m0 <= t < q['sampai'] - r.m0 for q in C.get('kartu', [])) and (f['y'] - f['h'] / 2) * H > 1066 and (f['y'] + f['h'] / 2) * H < 1496: continue      # kartunya tidak tembus pandang: "wajah" di dalamnya cuma ikon
         mata, mulut = f['mata'] * H, f['mulut'] * H - 14
         if any(a < mata + 22 and b > mata - 22 for a, b in kotak): kena.add('mata ' + det(k))
         if any(a < mulut < b for a, b in kotak): kena.add('mulut ' + det(k))
@@ -135,7 +141,7 @@ asli = C.get('punya_subtitle'); z = r.zoom; cek('Ada zoom', np.ptp(z) > .03, f'{
 cek('Ada b-roll', bool(r.broll) or 'broll' in C.get('catatan', ''), f'{len(r.broll)} potong', 'tambah b-roll. Kalau brief melarang, tulis alasannya di "catatan" dengan kata broll'); cek('Ada warna', 'warna' in C, C.get('warna', 'belum dipilih'), 'pilih "warna"'); cek('Ada transisi', bool(r.tr) or len(r.broll) > 0, f'{len(r.tr)} transisi', 'isi "transisi"')
 if C.get('orang_min'): tampak = 1 - sum(b['z'] - b['a'] for b in r.broll if b['bentuk'] != 'belah') / r.T; cek('Orangnya cukup lama terlihat', tampak >= C['orang_min'], f"{tampak:.0%} dari video, minimal {C['orang_min']:.0%}", 'kurangi atau pendekkan b-roll, atau pakai bentuk "belah" supaya orangnya tetap terlihat')
 cek('Ada kata besar atau angka', bool(r.besar) or asli, f'{len(r.besar)}', 'tambah satu "besar" atau "angka" di kalimat terkuat')
-celah = sorted([0.] + [x for b in r.broll + r.besar for x in (b['a'], b['z'])] + [m / F for m, _ in r.tr] + [c / F for c in r.potong] + [k / F for k in range(1, r.N - 1) if abs(z[k + 1] - z[k]) > .0004] + [r.T]); sepi = [(a, b) for a, b in zip(celah, celah[1:]) if b - a > 5]; cek('Tidak ada bagian sepi', not sepi, ', '.join(f'{a:.1f}-{b:.1f}' for a, b in sepi) or 'selalu ada gerak', 'tambah zoom atau b-roll di situ')
+celah = sorted([0.] + [x for b in r.broll + r.besar for x in (b['a'], b['z'])] + [x for q in C.get('kartu', []) for x in [q['dari'] - r.m0] + [w[0] - r.m0 for w in r._kata() for i in q['isi'] if kartu.polos(w[2]) == kartu.polos(i.get('kata', '')) and q['dari'] <= w[0] < q['sampai']]] + [m / F for m, _ in r.tr] + [c / F for c in r.potong] + [k / F for k in range(1, r.N - 1) if abs(z[k + 1] - z[k]) > .0004] + [r.T]); sepi = [(a, b) for a, b in zip(celah, celah[1:]) if b - a > 5]; cek('Tidak ada bagian sepi', not sepi, ', '.join(f'{a:.1f}-{b:.1f}' for a, b in sepi) or 'selalu ada gerak', 'tambah zoom atau b-roll di situ')
 
 # 7. suara
 s = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', V, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr

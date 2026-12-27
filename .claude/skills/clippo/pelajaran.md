@@ -114,3 +114,5 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 - Ujung mentah dipotong tepat sesudah suara terakhir habis sebelum `rapat.py`, supaya tidak ada sambungan dobel di detik terakhir.
 - Kamera lebar yang memperlihatkan sampai sepatu: pakai `area` sekitar 570x684 supaya orangnya besar.
 - Jangan menjalankan dua `naskah.py jadi` di folder yang sama. Hasilnya bertabrakan dan waktunya jadi tiga kali lebih lama.
+- **Zoom otomatis dulu bolak-balik.** Pemilik menegur zoom Leo-KayakPohon: ternyata ganti arah 5 kali dalam 14 detik, sampai 14% per detik, padahal aturan satu arah sudah ditulis di atas. Sekarang `rakit.py` memang cuma maju 2% per detik, dan QC punya baris `Zoom satu arah`.
+- **Jeda napas di tengah kalimat jangan dipotong habis.** `rapat.py` membuang 0,75 detik antara "harus" dan "jadi", lalu pemilik bilang bicaranya cepat. Pembicara yang memang cepat: pakai mentah tanpa `rapat.py`, asal matanya terbuka di jeda itu. Suaranya tidak dipelankan.

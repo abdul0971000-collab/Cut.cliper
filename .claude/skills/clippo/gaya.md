@@ -8,7 +8,7 @@ Gaya milik sendiri. Cirinya: kata yang sedang diucapkan **distabilo hijau-kuning
 | Huruf | Plus Jakarta Sans tebal |
 | Subtitle | 2 sampai 5 kata sekali tampil, maksimal 2 baris, huruf biasa (bukan kapital semua) |
 | Hook | KAPITAL, baris 1 putih, baris 2 distabilo, maksimal 8 kata |
-| Zoom | Mulai pelan, berhenti pelan. Tidak pernah menyentak |
+| Zoom | Maju pelan **satu arah**, 2% per detik. Tidak pernah mundur lagi, tidak menyentak. Ulang dari awal hanya di balik b-roll (otomatis) |
 | B-roll | Wajib **video, bukan foto**. 1,5 sampai 3 detik, tepat saat bendanya disebut, gambarnya **diambil dari jauh** |
 | B-roll ke pembicara | Zoom halus yang nyambung, otomatis. Tidak ada potongan keras |
 | Garis | Tidak ada garis hijau di tepi gambar. Tepi memudar ke latar gelap. Hijau hanya untuk stabilo di belakang tulisan |

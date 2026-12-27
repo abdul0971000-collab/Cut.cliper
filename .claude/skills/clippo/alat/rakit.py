@@ -18,7 +18,7 @@ HOOK, R = 2.0, 48000                                    # hook hilang tepat di d
 STABILO, HITAM, PUTIH = (214, 255, 58), (13, 16, 10), (255, 255, 255)
 # tempat aman tiap aplikasi: hook & subtitle (titik tengah), batas atas-bawah yang tidak tertutup tombol
 ZONA = {'tiktok': dict(hook=330, sub=1330, atas=150, bawah=1490), 'shorts': dict(hook=350, sub=1310, atas=170, bawah=1450), 'instagram': dict(hook=390, sub=1140, atas=270, bawah=1240)}
-KELUAR, TEPI, LEMBUT = .6, 80, .27                      # b-roll keluar dengan zoom halus, tepi gambar memudar, sambungan potongan
+KELUAR, TEPI, LEMBUT, MAJU = .6, 80, .27, .02                      # b-roll keluar dengan zoom halus, tepi gambar memudar, sambungan potongan
 LEBAR = 800                                             # lebar tulisan, supaya tidak kena tombol di kanan
 halus = lambda u: (lambda u: u * u * u * (u * (6 * u - 15) + 10))(np.clip(u, 0, 1))      # mulai pelan, berhenti pelan
 keluar = lambda u: 1 - (1 - np.clip(u, 0, 1)) ** 3
@@ -136,33 +136,19 @@ class Rakit:
 
     # --- zoom ---
     def _zoom(s):
-        C, F = s.C, float(s.fps); s.maks = 1.10 if C.get('punya_subtitle') else 1.32 if s.lebar < .55 else 1.08; kunci = C.get('zoom', 'otomatis'); s.zoom_awal = 1.
-        if kunci == 'otomatis':
-            p = [] if C.get('punya_subtitle') else [(s.det(a), s.det(b)) for a, b in s._penting()]; kecil = min(.05, (s.maks - 1) * .6); s.zoom_awal = 1 + min(.06, s.maks - 1); kunci = [[0, 1., 1.6]]; akhir = 1.6; naik = True
-            for a, b in p + [(s.T, s.T)]:
-                a = max(akhir, a - .12)
-                while a - akhir > 1.6:      # jeda panjang: dorong pelan masuk, lalu pelan keluar
-                    d = min(3.4, a - akhir) if a - akhir < 5 else 3.4; kunci.append([akhir, 1 + kecil if naik else 1., d]); akhir += d; naik = not naik
-                if b > a and max(b, a + 1) + 1.4 < s.T: kunci += [[a, min(1.07, s.maks), 1.], [max(b, a + 1.) + .2, 1., 1.2]]; akhir = max(b, a + 1.) + 1.4; naik = True
-        else: kunci = [[s.det(t, 'zoom'), z, d] for t, z, d in kunci]
-        z = np.full(s.N, float(s.zoom_awal)); kini, lepas = s.zoom_awal, 0
+        C, F = s.C, float(s.fps); s.maks = 1.10 if C.get('punya_subtitle') else 1.32 if s.lebar < .55 else 1.08; kunci = C.get('zoom', 'otomatis')
+        if kunci == 'otomatis':         # satu arah: maju pelan 2% per detik. Ulang dari awal hanya saat gambarnya tertutup b-roll
+            z = np.ones(s.N); mulai = sorted({0.} | {(s.det(b['dari']) + .24 + s.det(b['sampai']) - KELUAR) / 2 for b in C.get('broll', []) if b.get('bentuk') != 'belah'})
+            for a, e in zip(mulai, mulai[1:] + [s.T]): q = (s.t >= a - 1e-6) & (s.t <= e + 1e-6); z[q] = 1 + min(MAJU, (s.maks - 1) / max(e - a, .1)) * (s.t[q] - a)
+            s.ulang = [round(a * F) for a in mulai[1:]]; s.zoom = z; return
+        s.ulang = []; kunci = [[s.det(t, 'zoom'), z, d] for t, z, d in kunci]
+        z = np.ones(s.N); kini, lepas = 1., 0
         for t, ke, d in sorted(kunci):
             if t < lepas - 1e-6: sys.exit(f'Zoom di detik {t + s.m0:.2f} mulai sebelum zoom sebelumnya selesai')
             if not 1 <= ke <= s.maks: sys.exit(f'Zoom {ke} harus antara 1 dan {s.maks}')
             if abs(ke - kini) / max(d, .01) > .08: sys.exit(f'Zoom di detik {t + s.m0:.2f} terlalu cepat, nanti terasa patah. Lamanya minimal {abs(ke - kini) / .079:.2f} detik')
             z = np.where(s.t >= t, kini + (ke - kini) * halus((s.t - t) / d), z); kini, lepas = ke, t + d
-        for b in C.get('broll', []):
-            if b.get('bentuk') == 'belah': continue
-            a = s.det(b['sampai']) - KELUAR; z = z * (1 + .06 * halus((s.t - a) / 1.4) * (1 - halus((s.t - a - 1.4) / 2.2)))
         s.zoom = z
-
-    def _penting(s):
-        P = [str(x) for x in s.C.get('penting', [])]; out = []
-        for w in s._kata():
-            if w[2].strip('.,!?…"').lower() in {p.lower() for p in P}:
-                if out and w[0] - out[-1][1] < .8: out[-1][1] = w[1]
-                else: out.append([w[0], w[1]])
-        return out
 
     # --- tulisan ---
     def _kata(s):
@@ -350,7 +336,7 @@ class Rakit:
         for b in s.broll:
             if not b['a'] - 1e-6 <= t < b['z'] - 1e-6: continue
             u, sisa = t - b['a'], b['z'] - t; g = b['g'][min(len(b['g']) - 1, k - b['k0'])]; e = float(np.clip(1 - sisa / KELUAR, 0, 1)) if b['bentuk'] != 'belah' else 0.
-            z = (1.01 + b.get('kuat', .05) * u / max(1, b['z'] - b['a'])) * (1 + .16 * e ** 2.2); h0, w0 = g.shape[:2]; r = b['ow'] / b['oh']; w = min(w0, h0 * r) / z; p = ambil(g, (w0 - w) * b.get('x', .5), (h0 - w / r) * b.get('y', .5), w, w / r, b['ow'], b['oh'])
+            z = (1.01 + b.get('kuat', .05) * u / max(1, b['z'] - b['a'])) * (1 + .07 * e ** 2); h0, w0 = g.shape[:2]; r = b['ow'] / b['oh']; w = min(w0, h0 * r) / z; p = ambil(g, (w0 - w) * b.get('x', .5), (h0 - w / r) * b.get('y', .5), w, w / r, b['ow'], b['oh'])
             if b['bentuk'] == 'jauh': p = s.jendela(p, b.get('tengah', 848), s.buram(g))
             p = warnai(p) if b.get('warnai', True) else p
             if b['bentuk'] != 'belah': a = float(min(halus((u + .5 / float(s.fps)) / .24), 1 - halus((e - .12) / .88))); cv2.addWeighted(p, a, im, 1 - a, 0, dst=im)
