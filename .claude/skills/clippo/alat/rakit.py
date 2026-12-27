@@ -13,6 +13,7 @@ import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from inti import ALAT, H, W, batas_pejam, beda, info, pembaca, periksa_mentah, utama
+from pindah import SAMPING, Pindah
 
 HOOK, R = 2.0, 48000                                    # hook hilang tepat di detik 2
 STABILO, HITAM, PUTIH = (214, 255, 58), (13, 16, 10), (255, 255, 255)
@@ -80,7 +81,7 @@ def op_lebar(C): return 4 / 3 if C.get('punya_subtitle') else 1.      # perbandi
 
 class Rakit:
     def __init__(s, berkas, folder):
-        C = s.C = json.load(open(berkas, encoding='utf-8')); s.D = folder; kenal = {'platform', 'sumber', 'mulai', 'selesai', 'hook', 'hook_y', 'kata', 'penting', 'ganti_kata', 'punya_subtitle', 'adegan', 'wajah', 'zoom', 'broll', 'besar', 'angka', 'transisi', 'warna', 'label', 'ajakan', 'sub_y', 'efek_suara', 'ekor', 'catatan', 'banding', 'tutup', 'sampul', 'sambung', 'orang_min', 'mata_dicek', 'fokus', 'hook_inti', 'kartu', 'susun', 'pancing'}
+        C = s.C = json.load(open(berkas, encoding='utf-8')); s.D = folder; kenal = {'platform', 'sumber', 'mulai', 'selesai', 'hook', 'hook_y', 'kata', 'penting', 'ganti_kata', 'punya_subtitle', 'adegan', 'wajah', 'zoom', 'broll', 'besar', 'angka', 'transisi', 'warna', 'label', 'ajakan', 'sub_y', 'efek_suara', 'ekor', 'catatan', 'banding', 'tutup', 'sampul', 'sambung', 'orang_min', 'mata_dicek', 'fokus', 'hook_inti', 'kartu', 'susun', 'pancing', 'pindah'}
         if set(C) - kenal: sys.exit(f'Isian tidak dikenal: {sorted(set(C) - kenal)}')
         if 'kartu' in C: C.setdefault('sub_y', 1340); C.setdefault('hook_y', 365)      # tulisannya digambar kartu.py
         if C.get('platform') not in ZONA: sys.exit('platform harus tiktok, shorts, atau instagram')
@@ -223,6 +224,10 @@ class Rakit:
 
     # --- b-roll dan transisi ---
     def _sisipan(s):
+        q = s.C.get('pindah')
+        if q:
+            salah = [x for x in (q['masuk'], q['keluar']) if SAMPING.search(x)]; s._pindah, s._utas = None, ThreadPoolExecutor(1)
+            if salah: sys.exit(f"pindah: {', '.join(salah)} menggeser gambar ke samping, pilih yang lain")
         s.broll = []; F = float(s.fps); s.tr = [(round(s.det(t['saat']) * F), t.get('jenis', 'kilat')) for t in s.C.get('transisi', [])]
         if any(j not in ('kilat', 'sapu') for _, j in s.tr): sys.exit('transisi: kilat atau sapu')
         for b in s.C.get('broll', []):
@@ -327,6 +332,12 @@ class Rakit:
                 b = np.full((q, 1, 1), 1 - a, np.float32); b[-70:, 0, 0] *= np.linspace(1, 0, 70); im[:q] = (im[:q] * (1 - b) + lama[:q] * b + .5).astype(np.uint8)
         return im
 
+    def efek(s, nama, dari, ke, maju):      # kartu gambarnya cuma boleh dipegang satu utas, padahal gambar() jalan di banyak utas
+        def kerja():
+            if s._pindah is None: s._pindah = Pindah(W, H)
+            return s._pindah(nama, dari, ke, maju, **s.C['pindah'].get('atur', {}))
+        return s._utas.submit(kerja).result()
+
     def gambar(s, k, src, topeng=None):
         t = k / float(s.fps); im = s.susun(k, src)
         if s.C.get('fokus') and topeng is not None and k < s.n0: im = s.fokuskan(im, topeng, k)
@@ -339,7 +350,13 @@ class Rakit:
             z = (1.01 + b.get('kuat', .05) * u / max(1, b['z'] - b['a'])) * (1 + .07 * e ** 2); h0, w0 = g.shape[:2]; r = b['ow'] / b['oh']; w = min(w0, h0 * r) / z; p = ambil(g, (w0 - w) * b.get('x', .5), (h0 - w / r) * b.get('y', .5), w, w / r, b['ow'], b['oh'])
             if b['bentuk'] == 'jauh': p = s.jendela(p, b.get('tengah', 848), s.buram(g))
             p = warnai(p) if b.get('warnai', True) else p
-            if b['bentuk'] != 'belah': a = float(min(halus((u + .5 / float(s.fps)) / .24), 1 - halus((e - .12) / .88))); cv2.addWeighted(p, a, im, 1 - a, 0, dst=im)
+            buka = b['a'] < .05      # b-roll pembuka langsung penuh dari gambar pertama
+            if b['bentuk'] != 'belah' and s.C.get('pindah'):      # efek pindah dari GL Transitions, lihat pindah.py
+                q = s.C['pindah']; L = q.get('lama', .4); st = .5 / float(s.fps)
+                if u + st < L and not buka: im = s.efek(q['masuk'], im, p, (u + st) / L)
+                elif sisa - st < L: im = s.efek(q['keluar'], p, im, 1 - (sisa - st) / L)
+                else: im = p.copy()
+            elif b['bentuk'] != 'belah': a = float(min(1. if buka else halus((u + .5 / float(s.fps)) / .24), 1 - halus((e - .12) / .88))); cv2.addWeighted(p, a, im, 1 - a, 0, dst=im)
             else:
                 a = float(min(halus((u + .5 / float(s.fps)) / .36), halus((sisa + .5 / float(s.fps)) / .3))); im = cv2.warpAffine(im, np.float32([[1, 0, 0], [0, 1, b['geser'] * a]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); n = b['oh'] * a; q = cv2.warpAffine(p, np.float32([[1, 0, 0], [0, 1, n - b['oh']]]), (W, b['oh']), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); im[:int(n)] = q[:int(n)]
         for m, jenis in s.tr:
@@ -428,8 +445,9 @@ def suara(r, tujuan):         # suara asli tidak diubah, hanya dikeraskan atau d
         def taruh(nama, t, keras):
             w = wave.open(f'{os.path.dirname(os.path.abspath(__file__))}/sfx/{nama}.wav'); e = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32); e /= np.abs(e).max(); g = np.sqrt(np.convolve(e ** 2, np.ones(960) / 960, 'same')); p = int(t * R) - int(g.argmax()); d = max(0, -p); p = max(0, p); q = min(len(e) - d, len(x) - p)
             if q > 0: x[p:p + q] += (e[d:d + q] * kuat * keras)[:, None]
-        for t in [m / F for m, _ in r.tr] + [b['a'] + .05 for b in r.broll]: taruh('masuk', t, .34)
-        for b in r.broll: taruh('kembali', b['z'] - .12, .26); taruh('pop', b['z'] - .06, .2)
+        L = r.C['pindah'].get('lama', .4) / 2 if r.C.get('pindah') else 0      # dengan efek pindah, gambarnya berganti di tengah efek
+        for t in [m / F for m, _ in r.tr] + [b['a'] + (L or .05) for b in r.broll if b['a'] >= .05]: taruh('masuk', t, .34)
+        for b in r.broll: taruh('kembali', b['z'] - (L or .12), .26); taruh('pop', b['z'] - (L - .06 if L else .06), .2)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(R), '-ac', '2', '-i', '-', '-c:a', 'pcm_f32le', mentah], input=x.tobytes(), check=True)
     s = ff('-i', mentah, '-af', 'ebur128=peak=true', '-f', 'null', '-'); s = s[s.rindex('Summary'):]; I, P = float(re.search(r'I:\s+(-?[\d.]+|-inf)', s)[1]), float(re.search(r'Peak:\s+(-?[\d.]+|-inf)', s)[1])
     g = 0 if I < -60 else float(np.clip(-14 - I, -20, 24)); lim = [f'aresample=192000,alimiter=limit={10 ** (-1.6 / 20):.4f}:attack=2:release=60:level=0,aresample={R}'] if P + g > -1.5 else []
@@ -469,7 +487,7 @@ def jalan():
     naik = suara(r, f'{K}/suara.wav'); hasil = sys.argv[4]
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(r.fps), '-i', '-', '-i', f'{K}/suara.wav', '-map', '0:v', '-map', '1:a', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-maxrate', '24M', '-bufsize', '48M', '-profile:v', 'high',
         '-g', str(round(F * 2)), '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-ar', str(R), '-movflags', '+faststart', f'{K}/jadi.mp4'], stdin=subprocess.PIPE)
-    sampul = None; cocok = [k for k, f in r.muka.items() if .5 * F <= k < (HOOK - .1) * F and f['pejam'] <= r.pejam - .06]; ks = min(cocok, key=lambda k: r.muka[k]['pejam']) if cocok else min(r.N - 1, round(1.2 * F))
+    sampul = None; cocok = [k for k, f in r.muka.items() if .5 * F <= k < (HOOK - .1) * F and f['pejam'] <= r.pejam - .06 and not any(b['a'] <= k / F <= b['z'] for b in r.broll)]; ks = min(cocok, key=lambda k: r.muka[k]['pejam']) if cocok else min(r.N - 1, round(1.2 * F))
     if 'sampul' in r.C: ks = int(np.clip(round(r.det(r.C['sampul']) * F), 0, r.N - 1))
     cv2.setNumThreads(1)
     with ThreadPoolExecutor(os.cpu_count() or 2) as ex:

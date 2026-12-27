@@ -123,4 +123,7 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 - Bagian yang cuma membacakan angka sambil menulis dibuang. Sambungannya ditutup b-roll.
 - B-roll harus sama dengan ucapannya: kecewa lihat HP untuk "nggak ada yang FYP", senang lihat HP untuk "1 juta view".
 - Yang diperiksa setelah papan dibersihkan: noda terang bekas tangan, jari yang tertimpa tulisan bawaan, dan sisa tulisan di pergantian b-roll. Lihat gambarnya tiap 0,2 detik dari dekat, jangan cuma beberapa contoh.
-- **Jangan pakai "Lanjut Part 2"** di akhir video, dan Part 2-nya tidak dibuat. Gantinya pertanyaan pendek ke penonton.
+- **Jangan pakai "Lanjut Part 2"** di akhir video, dan Part 2-nya tidak dibuat.
+- **Jangan mulai dari tengah kalimat.** Leo bilang "Kalian udah posting 9 video, oke?", potongannya mulai dari "9 video". Pemilik langsung merasa tidak nyambung. Baca lagi 3 detik transkrip mentah sebelum titik mulai, dan mulai dari kata pertama kalimatnya.
+- Pertanyaan ke penonton di layar saat pembicaranya masih bicara membuat dua tulisan berebut perhatian. Pindahkan ke caption.
+- Pemilik minta tahu dulu **detik buka dan detik tutup** sebelum videonya dibuat: pembukaan sampai detik berapa, suara terakhir habis di detik berapa, layar hitam mulai kapan. Ukur dari suaranya, jangan dikira-kira.

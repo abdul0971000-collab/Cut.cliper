@@ -5,7 +5,7 @@ A=~/.cache/clippo; mkdir -p "$A"; cd "$A"
 command -v ffmpeg >/dev/null || { apt-get update -q >/dev/null; apt-get install -y -q ffmpeg >/dev/null; }
 ldconfig -p | grep -q libEGL.so.1 || { apt-get install -y -q libegl1 libgles2 >/dev/null 2>&1 || { apt-get update -q >/dev/null; apt-get install -y -q libegl1 libgles2 >/dev/null; }; }
 [ -x v/bin/python ] || python3 -m venv v
-v/bin/python -c 'import cv2, mediapipe, PIL, sherpa_onnx, numpy' 2>/dev/null || v/bin/python -m pip -q install --disable-pip-version-check opencv-python-headless mediapipe pillow sherpa-onnx numpy
+v/bin/python -c 'import cv2, mediapipe, PIL, sherpa_onnx, numpy, moderngl' 2>/dev/null || v/bin/python -m pip -q install --disable-pip-version-check opencv-python-headless mediapipe pillow sherpa-onnx numpy moderngl==5.12.0
 ambil() { [ -s "$1" ] || { curl -fsSL --retry 3 -o "$1.x" "$2"; mv "$1.x" "$1"; }; }
 G=https://storage.googleapis.com/mediapipe-models
 ambil face_landmarker.task $G/face_landmarker/face_landmarker/float16/1/face_landmarker.task
@@ -24,4 +24,5 @@ os.chmod('rife/rife-ncnn-vulkan', 0o755)
 P
 }
 [ -x hf/node_modules/.bin/hyperframes ] && [ -s hf/node_modules/gsap/dist/gsap.min.js ] || { mkdir -p hf; (cd hf; [ -s package.json ] || npm init -y >/dev/null; npm install --silent --no-audit --no-fund hyperframes@0.10.75 gsap@3 >/dev/null); }      # penggambar kartu
+[ -s glt/transitions/BokehDissolve.glsl ] || { mkdir -p glt; curl -fsSL --retry 3 https://registry.npmjs.org/gl-transitions/-/gl-transitions-3.9.0.tgz | tar xz -C glt --strip-components=1 package/transitions package/LICENSE; }      # efek pindah gambar, MIT
 echo "Siap. PYTHON=$A/v/bin/python"

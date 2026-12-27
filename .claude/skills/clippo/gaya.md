@@ -10,10 +10,11 @@ Gaya milik sendiri. Cirinya: kata yang sedang diucapkan **distabilo hijau-kuning
 | Hook | KAPITAL, baris 1 putih, baris 2 distabilo, maksimal 8 kata |
 | Zoom | Maju pelan **satu arah**, 2% per detik. Tidak pernah mundur lagi, tidak menyentak, **tidak bergeser ke samping**. Ulang dari awal hanya di balik b-roll (otomatis) |
 | B-roll | Wajib **video, bukan foto**. 1,5 sampai 3 detik, tepat saat bendanya disebut, gambarnya **diambil dari jauh** |
-| B-roll ke pembicara | Zoom halus yang nyambung, otomatis. Tidak ada potongan keras |
+| Masuk dan keluar b-roll | Efek dari GL Transitions, isian `pindah`. Bawaan: `BokehDissolve` (memburam lalu tajam lagi, seperti kamera mencari fokus). **Tidak boleh yang menggeser, menyapu, atau menggoyang gambar ke samping** (otomatis ditolak) |
+| Pembukaan | Kalimat pertama harus **utuh dari kata pertamanya**, supaya orang baru langsung paham. Kalau mata pembicaranya tidak terbuka di situ, tutup dengan b-roll dari detik 0 (1,2 detik), orang di b-roll itu matanya juga terbuka |
 | SFX b-roll | Wajib dua kali: wus waktu masuk ke b-roll, tarikan dan pop waktu balik ke pembicara. `"efek_suara": true` |
 | Papan tulis | Harus terang dan kebaca. Bayangan hitam cuma di pinggir kanan dan bawah. Tulisan bawaan yang menutupi papan dihapus dulu dengan `alat/bersih.py` |
-| Detik-detik terakhir | Pertanyaan pendek ke penonton, isian `pancing`. **Jangan menulis "Part 2" atau "lanjut"** (pemilik menolak, 27 Des 2026) |
+| Detik-detik terakhir | Biarkan orang fokus ke kalimat penutup. Pertanyaan ke penonton ditaruh di **caption**. Isian `pancing` hanya kalau pembicaranya sudah selesai bicara, supaya tidak ada dua tulisan sekaligus. **Jangan menulis "Part 2" atau "lanjut"** (pemilik menolak, 27 Des 2026) |
 | Garis | Tidak ada garis hijau di tepi gambar. Tepi memudar ke latar gelap. Hijau hanya untuk stabilo di belakang tulisan |
 | Dekat akhir | Perbandingan singkat, kalau isi klipnya memang membandingkan dua hal |
 | Penutup | Hitam, langsung setelah kata terakhir |
@@ -97,6 +98,7 @@ Semua waktu memakai detik **video mentah**.
 | `sub_y`, `hook_y` | tinggi tulisan, hanya kalau letak otomatisnya kurang pas |
 | `efek_suara` | `true`, wajib kalau ada b-roll. Suaranya di `alat/sfx/`, bebas pakai (CC0) |
 | `susun` | `[["kecil atas", "besar", "kecil bawah"], ...]`. Semua kata yang diucapkan harus masuk, berurutan. Baris boleh `""`. Tidak bisa bersama `besar` atau isi `kartu`; tulis `"kartu": []`. Contoh utuh: `contoh/susun-isi.json` |
+| `pindah` | `{"masuk": "BokehDissolve", "keluar": "BokehDissolve", "lama": 0.4, "atur": {"threshold": 1.0}}`. Ada 501 efek di `~/.cache/clippo/glt/transitions`. Lihat dulu di gambar aslinya: `$P alat/pindah.py DARI.png KE.png HASIL.png NAMA NAMA`. `atur` = nama `uniform` di berkas efeknya |
 | `pancing` | `{"dari", "teks": ["baris 1", "baris 2"]}`, tampil di tempat hook sampai sebelum layar hitam |
 | `catatan` | alasan kalau ada bagian yang sengaja dikosongkan |
 | `orang_min` | bagian video yang harus memperlihatkan orangnya, 0 sampai 1, kalau brief memintanya. Contoh `0.85`. B-roll `penuh` dan `jauh` menguranginya, `belah` tidak |

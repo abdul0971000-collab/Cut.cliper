@@ -103,7 +103,7 @@ def sidik(C, D):        # tanda pengenal gambar dasar: semua isian selain tulisa
 def jadi(berkas, D, hasil):
     P = sys.executable; C, r, H = cek(berkas, D)
     if not lapor(H): sys.exit('Naskah belum lulus. Belum ada yang dibuat')
-    pas = [k for k, f in r.muka.items() if .5 * float(r.fps) <= k < 1.7 * float(r.fps) and f['pejam'] <= r.pejam - .06]; sampul = C['sampul'] - r.m0 if 'sampul' in C else min(pas, key=lambda k: r.muka[k]['pejam']) / float(r.fps) if pas else 1.2
+    pas = [k for k, f in r.muka.items() if .5 * float(r.fps) <= k < 1.7 * float(r.fps) and f['pejam'] <= r.pejam - .06 and not any(b['a'] <= k / float(r.fps) <= b['z'] for b in r.broll)]; sampul = C['sampul'] - r.m0 if 'sampul' in C else min(pas, key=lambda k: r.muka[k]['pejam']) / float(r.fps) if pas else 1.2
     K = proyek(berkas, D); I = f'{K}/{os.path.basename(berkas)}'; log = f'{K}/log.txt'; open(log, 'w').close(); tanda = sidik(C, D); lama = open(f'{K}/tanda').read() if os.path.exists(f'{K}/tanda') else ''; r = None
     if tanda != lama or not os.path.exists(f'{K}/dasar.mp4'):
         jalan('Halus 60 gambar', P, f'{A}/mulus.py', berkas, D, I, log=log); jalan('Kedip', P, f'{A}/kedip.py', I, D, log=log); jalan('Gambar dasar', P, f'{A}/rakit.py', I, 'jadi', D, f'{K}/dasar.mp4', log=log)
