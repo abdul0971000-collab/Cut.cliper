@@ -2,6 +2,12 @@
 
 Terbaru di atas, simpan 7 hari terakhir saja. Hanya pola: tanpa nama akun pemilik, jumlah view, atau penghasilan. Yang belum terbukti ditulis "dugaan".
 
+**27 Desember 2026, riset siang** (2 pencarian web, hanya judul dan cuplikan yang dibaca, tidak ada video yang ditonton dan tidak ada angka view)
+
+- Topik dan hook: resolusi tahun baru yang dibalik jadi perasaan, contohnya ["bukan new year, new me", tapi tidak membawa kamu ke 2027](https://www.tiktok.com/@ag.styleee/photo/7721615020529847572). Dugaan: cocok untuk ucapan Leo soal meninggalkan kebiasaan lama, kalau memang diucapkan.
+- Caption: panduan akhir tahun menyarankan [3 resolusi yang realistis, bentuk daftar](https://www.tiktok.com/@darmohomestay/video/7722136466716904705). Itu saran akun, bukan bukti view.
+- Video ramai, gaya edit, dan lagu Inggris: tidak ada yang baru. Pakai catatan mingguan di bawah.
+
 **27 Desember 2026, riset mingguan** (2 pencarian TikTok lewat Hermoso, view dan 6 sampul dilihat; videonya tidak ditonton)
 
 - **Klip Leo minggu ini:** hasil pencarian cuma 9, dan dua yang teratas masih klip tips dari akun kecil yang sama, 1.849 pengikut: [fitur TikTok yang bikin konten naik, 473 ribu, 29 detik](https://www.tiktok.com/@getsclipp/video/7721901627040386322) dan [3 detik pertama, 271 ribu, 29 detik](https://www.tiktok.com/@getsclipp/video/7721562625322093831). Akun itu juga: [tips 52 detik, cuma 3.600](https://www.tiktok.com/@getsclipp/video/7722781770994797831). Dugaan: di bawah 30 detik lebih aman.
