@@ -2,6 +2,14 @@
 
 Terbaru di atas, simpan 7 hari terakhir saja. Hanya pola: tanpa nama akun pemilik, jumlah view, atau penghasilan. Yang belum terbukti ditulis "dugaan".
 
+**28 Desember 2026, riset siang** (3 pencarian TikTok minggu ini lewat Firecrawl, 31 video, 4 sampul dilihat; videonya tidak ditonton)
+
+- **Sepi:** 8 klip Leo dari akun clipper kecil (26 sampai 119 pengikut), 19 sampai 38 detik, semuanya mentok di 309 sampai 502 view, dan cuma sekitar 1 suka tiap 100 view. [Video Leo sendiri](https://www.tiktok.com/@leo_giovannii/video/7723536369603104052), 51 detik, 5.021 dalam 2 hari.
+- **Ramai:** video capek dan perasaan dari akun kecil dapat 11 sampai 18 suka tiap 100 view: [22.911, 30 detik](https://www.tiktok.com/@rhmnsptr332/video/7721972549650812161) dari 448 pengikut, [5.463, 17 detik](https://www.tiktok.com/@febsht/video/7723763103904615700) dari 333 pengikut, [4.673 dalam 5 jam, 12 detik](https://www.tiktok.com/@muddd_6/video/7724134628583361812). Cuma captionnya yang terbaca.
+- **Tips yang ramai menunjukkan satu langkah dan buktinya di layar:** [cara cek konten yang menang, 21.724, 13 detik](https://www.tiktok.com/@nadia.bee_/video/7723678297367842049). Dua video tips lain punya suka dan dibagikan yang tidak wajar dibanding view-nya, jangan dicontoh. Teratas bertanda Leo (38.664) isinya joget di panggung, bukan klip bicara.
+- **Dugaan:** yang kurang di klip clipper itu perasaannya, bukan editnya. Orang menonton tapi tidak merasa "ini gue", jadi tidak menekan suka.
+- **Diubah di video berikutnya:** pilih klip yang isinya perasaan orang yang sedang berusaha, bukan tips akun. Calon hook, semuanya diucapkan di klip k4: "UDAH NGERASAIN SEKALI, / MALAH NYARI SENDIRI", "GAK DIPAKSA, / MALAH LARI SENDIRI", "MAU SAMPAI 100? / RASAIN SATU DULU".
+
 **27 Desember 2026 malam, riset dengan angka asli** (3 pencarian TikTok minggu ini lewat Firecrawl, 23 video, 4 sampul dilihat; videonya tidak ditonton)
 
 - **Ramai:** dua klip Leo dari akun kecil 2.081 pengikut masih naik: [fitur TikTok, 514 ribu, 29 detik](https://www.tiktok.com/@getsclipp/video/7721901627040386322) dan [hook, 295 ribu, 29 detik](https://www.tiktok.com/@getsclipp/video/7721562625322093831). Sehari sebelumnya yang pertama 444 ribu.
