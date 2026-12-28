@@ -17,5 +17,6 @@ for u in sys.argv[1:]:
         with yt_dlp.YoutubeDL({'quiet': True, 'no_warnings': True, 'skip_download': True, 'ignore_no_formats_error': True, 'noplaylist': True, 'cachedir': False}) as y: I, P = R.extract_with_replay(y, u)
     except yt_dlp.utils.DownloadError as e: print(f'{u}: tidak bisa dibuka. {str(e)[:200]}'); continue
     print(f"{I.get('title')} ({jam(I.get('duration') or 0)}), {I.get('view_count') or '?'} kali ditonton")
-    if not P: print('  Belum ada grafiknya. Pilih momen dari isi bicaranya.')
+    if not P and not I.get('duration'): print('  YouTube tidak membuka video ini penuh (minta login), jadi grafiknya tidak terbaca. Bukan berarti tidak ada: minta screenshot grafiknya dari pemilik. Jangan diakali.')
+    elif not P: print('  Belum ada grafiknya. Pilih momen dari isi bicaranya.')
     for n, p in enumerate(P, 1): print(f"  {n}. {jam(p['start'])} - {jam(p['end'])}  ramai {p['score'] * 100:.0f}%{'  PALING SERING DIULANG' if p['marked'] else ''}")
