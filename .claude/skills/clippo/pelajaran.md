@@ -70,7 +70,7 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 
 **26 Desember 2026, hasil riset (lihat `riset.md`).**
 
-- Untuk penulis, mulai video berikutnya: caption **satu kalimat pendek tentang perasaan penonton**, lalu hashtag dan akun wajib. Tidak menjelaskan isi video dan tidak menjual. **Tenang, jangan lebay dan jangan minta perhatian** (28 Desember 2026): tanpa "komen di bawah", "ngaku", "jujur", 👇, 😭, atau pertanyaan pancingan. Orang mau komentar silakan, tidak juga tidak apa-apa. Hook boleh tetap memakai pola di `gaya.md`.
+- Untuk penulis, mulai video berikutnya: caption **sedang, 2 sampai 4 kalimat** (koreksi pemilik, 28 Desember 2026: satu kalimat terlalu pendek, orang tidak paham ceritanya). Isinya: ceritanya tentang apa, kenapa penting, lalu satu kalimat penutup yang tenang. Hanya memakai yang benar-benar diucapkan. Lalu hashtag dan akun wajib. Tidak menjual. **Tenang, jangan lebay dan jangan minta perhatian** (28 Desember 2026): tanpa "komen di bawah", "ngaku", "jujur", 👇, 😭, atau pertanyaan pancingan. Orang mau komentar silakan, tidak juga tidak apa-apa. Hook boleh tetap memakai pola di `gaya.md`.
 - Untuk pemilih klip: utamakan ucapan yang menyentuh perasaan sehari-hari (ketinggalan, capek, ditanya keluarga, merasa kurang). Hindari cara dapat uang dari clipping dan kabar AI.
 - Perasaannya harus benar-benar ada di ucapannya, jangan dibuat-buat. Nilai setelah 5 video, terutama jumlah suka tiap 100 view.
 
