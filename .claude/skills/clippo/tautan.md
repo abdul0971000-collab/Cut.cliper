@@ -16,11 +16,12 @@ Susunan dari pemilik (26 Desember 2026): pemilik = bos, Claude = bos kedua yang 
 **QC berlaku untuk siapa pun yang membuatnya.** Usulan potongan dicek: kalimatnya utuh, menitnya cocok dengan ucapan di video mentah. Video jadi: `periksa.py` dan dilihat sendiri. Belum profesional = balik ke pembuatnya, tidak dikirim ke pemilik.
 
 1. **Jenisnya.** Podcast atau bahan campaign: `momen`. "Edit kayak gini", "contoh": `gaya`. Tidak jelas: `momen`.
-2. `$P alat/tonton.py momen|gaya LINK HASIL.json "catatan"`. Gagal: baca pesannya, jangan diulang terus, dan jangan mengarang isi video yang tidak ditonton.
-3. **`momen`:** cocokkan dengan `pelajaran.md` dan video yang sudah naik, buang yang membandingkan negara atau kelompok, lalu kirim paling banyak 3 ke pemilik: menit, kalimat pertama, hook, alasannya. `skor` itu dugaan Gemini, bukan jumlah view.
-4. **`gaya`:** bandingkan dengan `gaya.md`. Ambil paling banyak 2 hal yang belum kita punya, buat **satu contoh** dulu, baru dipakai setelah pemilik setuju.
-5. Dari halaman: tulis balik ke dokumen yang sama lewat `db_write` `merge`: `{status: "jadi", judul, ringkas, momen}` atau `{…, gaya}`. Gagal: `{status: "gagal", ringkas: sebabnya}`.
-6. **Videonya sendiri tidak diunduh dari YouTube.** Minta mentahannya: dari Clippo, Drive, atau potongan yang ia unggah. Setelah ada, lanjut ke Alur edit. Hanya video yang boleh diklip menurut campaign-nya.
+2. **Lihat dulu bagian yang paling sering diputar ulang:** `bash alat/pasang-cocok.sh`, lalu `~/.cache/clippo/c/bin/python alat/ulang.py LINK`. Itu pilihan penonton sungguhan, jadi didahulukan di atas tebakan. Ditolak YouTube atau belum ada grafiknya: minta pemilik menggeser garis waktu di aplikasi YouTube dan mengirim screenshot grafiknya.
+3. `$P alat/tonton.py momen|gaya LINK HASIL.json "catatan"`. Gagal: baca pesannya, jangan diulang terus, dan jangan mengarang isi video yang tidak ditonton.
+4. **`momen`:** cocokkan dengan `pelajaran.md` dan video yang sudah naik, buang yang membandingkan negara atau kelompok, lalu kirim paling banyak 3 ke pemilik: menit, kalimat pertama, hook, alasannya. `skor` itu dugaan Gemini, bukan jumlah view.
+5. **`gaya`:** bandingkan dengan `gaya.md`. Ambil paling banyak 2 hal yang belum kita punya, buat **satu contoh** dulu, baru dipakai setelah pemilik setuju.
+6. Dari halaman: tulis balik ke dokumen yang sama lewat `db_write` `merge`: `{status: "jadi", judul, ringkas, momen}` atau `{…, gaya}`. Gagal: `{status: "gagal", ringkas: sebabnya}`.
+7. **Videonya sendiri tidak diunduh dari YouTube.** Minta mentahannya: dari Clippo, Drive, atau potongan yang ia unggah. Setelah ada, lanjut ke Alur edit. Hanya video yang boleh diklip menurut campaign-nya.
 
 Jumlah view video orang lain: cari lewat WebSearch, sebut sumbernya. Tidak ketemu = bilang tidak ketemu.
 

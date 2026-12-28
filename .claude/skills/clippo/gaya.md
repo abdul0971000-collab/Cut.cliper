@@ -133,8 +133,9 @@ Semua waktu memakai detik **video mentah**.
 
 1. Cari dengan WebSearch, `allowed_domains: ["pexels.com"]`, kata kunci bahasa Inggris yang **menggambarkan bendanya dan jaraknya**, contoh `pexels video tired man working at desk night wide shot`. Hindari `close up`.
 2. Ambil angka di ujung alamatnya, lalu `$P alat/pexels.py FOLDER ID ID ID`. Lihat gambarnya, pilih yang paling nyambung dan orang atau bendanya terlihat utuh. Gambar yang hanya memperlihatkan jari atau setengah benda ditolak.
-3. Beri jeda beberapa detik di antara dua b-roll, jangan berdempetan.
-4. Tidak ada stok yang cocok: buat ilustrasi bergerak sendiri dan tulis kecil "ilustrasi" di gambarnya. Jangan memakai gambar yang terlihat seperti kejadian asli padahal bukan.
-5. Jangan pakai b-roll yang sama di dua video. Jangan pakai potongan video orang lain.
+3. Calonnya banyak: `bash alat/pasang-cocok.sh` sekali per sesi, lalu `~/.cache/clippo/c/bin/python alat/cocok.py "apa yang terlihat, bahasa Inggris" FOLDER`. Hasilnya urutan video dan detik mulainya. Ini hanya menyaring: yang dipakai tetap dilihat dulu, termasuk isi layar HP atau laptop di dalam gambarnya.
+4. Beri jeda beberapa detik di antara dua b-roll, jangan berdempetan.
+5. Tidak ada stok yang cocok: buat ilustrasi bergerak sendiri dan tulis kecil "ilustrasi" di gambarnya. Jangan memakai gambar yang terlihat seperti kejadian asli padahal bukan.
+6. Jangan pakai b-roll yang sama di dua video. Jangan pakai potongan video orang lain.
 
 Suara dan wajah orangnya tidak diubah.

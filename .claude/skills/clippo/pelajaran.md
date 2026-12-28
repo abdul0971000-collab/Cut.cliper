@@ -43,6 +43,7 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 - Fakta: klip Leo yang ramai dari akun kecil kebanyakan tips TikTok yang menjawab masalah penonton. Nasihat umum kebanyakan sepi.
 - Untuk pemilih klip akun Leo: **tips TikTok dulu**, lalu cerita dengan perasaan yang jelas. Ini menggantikan urutan lama untuk akun Leo. Tetap dihindari: kabar AI dan ajakan ikut clipping.
 - **Panjangnya mengikuti isi, jangan dipendekkan sendiri** (27 Desember 2026: mentah 1 menit 43 detik dijadikan 21 detik, pemilik marah karena pembukaannya hilang dan ceritanya tidak nyambung). Satu pikiran utuh: pembukaan, contoh, kesimpulan. Mentah di atas 1 menit biasanya jadi 45 sampai 60 detik. Yang dibuang hanya jeda kosong dan bagian yang mengulang. Mau di bawah 30 detik? Tanya pemilik dulu.
+- **Yang mengubah isi video diputuskan pemilik** (28 Desember 2026: ia bertanya kenapa b-roll cuma 1 sampai 2 detik padahal tidak pernah ia minta). Panjang video, bagian yang dibuang, dan lamanya b-roll: tanya satu kalimat sebelum mengedit kalau ia belum menyebutnya, dan sebutkan pilihan itu waktu mengirim.
 - **Potongan harus pas:** mulai di kata pertama kalimat, berhenti sesudah kata terakhir habis, dan sambungan di tengah hanya di jeda antarkalimat. Ukur suaranya, jangan menebak.
 - Orang bisa membuka video ini dari profil tanpa melihat video lain. Jadi tiap video harus bisa dipahami sendirian.
 - Dugaan sampai terbukti di akun kita: nilai setelah 3 sampai 5 video.
