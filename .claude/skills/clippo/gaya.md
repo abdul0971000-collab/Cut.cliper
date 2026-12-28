@@ -14,7 +14,7 @@ Gaya milik sendiri. Cirinya: kata yang sedang diucapkan **distabilo hijau-kuning
 | Pembukaan | Kalimat pertama harus **utuh dari kata pertamanya**, supaya orang baru langsung paham. Kalau mata pembicaranya tidak terbuka di situ, tutup dengan b-roll dari detik 0 (1,2 detik), orang di b-roll itu matanya juga terbuka |
 | SFX b-roll | Wajib dua kali: wus waktu masuk ke b-roll, tarikan dan pop waktu balik ke pembicara. `"efek_suara": true` |
 | Papan tulis | Harus terang dan kebaca. Bayangan hitam cuma di pinggir kanan dan bawah. Tulisan bawaan yang menutupi papan dihapus dulu dengan `alat/bersih.py` |
-| Detik-detik terakhir | Biarkan orang fokus ke kalimat penutup. Pertanyaan ke penonton ditaruh di **caption**. Isian `pancing` hanya kalau pembicaranya sudah selesai bicara, supaya tidak ada dua tulisan sekaligus. **Jangan menulis "Part 2" atau "lanjut"** (pemilik menolak, 27 Des 2026) |
+| Detik-detik terakhir | Biarkan orang fokus ke kalimat penutup. Untuk klip Leo tidak ada pertanyaan pancingan, di layar maupun di caption (28 Desember 2026). Isian `pancing` hanya kalau pembicaranya sudah selesai bicara, supaya tidak ada dua tulisan sekaligus. **Jangan menulis "Part 2" atau "lanjut"** (pemilik menolak, 27 Des 2026) |
 | Garis | Tidak ada garis hijau di tepi gambar. Tepi memudar ke latar gelap. Hijau hanya untuk stabilo di belakang tulisan |
 | Dekat akhir | Perbandingan singkat, kalau isi klipnya memang membandingkan dua hal |
 | Penutup | Hitam, langsung setelah kata terakhir |

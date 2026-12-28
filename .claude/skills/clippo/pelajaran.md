@@ -70,7 +70,7 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 
 **26 Desember 2026, hasil riset (lihat `riset.md`).**
 
-- Untuk penulis, mulai video berikutnya: caption **satu kalimat pendek tentang perasaan penonton**, lalu hashtag dan akun wajib. Tidak menjelaskan isi video dan tidak menjual. Hook boleh tetap memakai pola di `gaya.md`.
+- Untuk penulis, mulai video berikutnya: caption **satu kalimat pendek tentang perasaan penonton**, lalu hashtag dan akun wajib. Tidak menjelaskan isi video dan tidak menjual. **Tenang, jangan lebay dan jangan minta perhatian** (28 Desember 2026): tanpa "komen di bawah", "ngaku", "jujur", 👇, 😭, atau pertanyaan pancingan. Orang mau komentar silakan, tidak juga tidak apa-apa. Hook boleh tetap memakai pola di `gaya.md`.
 - Untuk pemilih klip: utamakan ucapan yang menyentuh perasaan sehari-hari (ketinggalan, capek, ditanya keluarga, merasa kurang). Hindari cara dapat uang dari clipping dan kabar AI.
 - Perasaannya harus benar-benar ada di ucapannya, jangan dibuat-buat. Nilai setelah 5 video, terutama jumlah suka tiap 100 view.
 
@@ -131,5 +131,5 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 - Skrip yang mengambil gambar mentah per nomor tidak boleh memakai `round` di angka setengah: gambarnya jadi dobel lalu loncat dan geraknya tersendat. Pakai `floor`. QC "gambar dobel" gagal berarti ukur dulu gerak mentahnya, jangan langsung menganggap mentahnya yang patah.
 - **Jangan pakai "Lanjut Part 2"** di akhir video, dan Part 2-nya tidak dibuat.
 - **Jangan mulai dari tengah kalimat.** Leo bilang "Kalian udah posting 9 video, oke?", potongannya mulai dari "9 video". Pemilik langsung merasa tidak nyambung. Baca lagi 3 detik transkrip mentah sebelum titik mulai, dan mulai dari kata pertama kalimatnya.
-- Pertanyaan ke penonton di layar saat pembicaranya masih bicara membuat dua tulisan berebut perhatian. Pindahkan ke caption.
+- Pertanyaan ke penonton di layar saat pembicaranya masih bicara membuat dua tulisan berebut perhatian. Jangan dipakai; untuk klip Leo jangan juga dipindahkan ke caption.
 - Pemilik minta tahu dulu **detik buka dan detik tutup** sebelum videonya dibuat: pembukaan sampai detik berapa, suara terakhir habis di detik berapa, layar hitam mulai kapan. Ukur dari suaranya, jangan dikira-kira.
