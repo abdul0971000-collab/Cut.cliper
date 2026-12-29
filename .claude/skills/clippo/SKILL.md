@@ -54,7 +54,7 @@ Pemilik mengirim video = kerjakan semuanya sampai siap posting, tanpa menunggu p
 2. **Tentukan campaign dan aplikasi.** Baca `campaign.md`. Aplikasi belum jelas = tanya satu pertanyaan saja.
 3. **Dengarkan:** `$P alat/dengar.py VIDEO kata.json`. Baca hasilnya. Betulkan nama orang dan angka lewat `ganti_kata`.
    Kalau banyak jeda kosong: `$P alat/rapat.py VIDEO kata.json DASAR`. Yang dirapatkan hanya jedanya, tidak ada kata yang dibuang. Selanjutnya pakai `DASAR.mov`, `DASAR.json`, dan isian `sambung` yang dicetaknya. Beri tahu pemilik.
-   QC menemukan `gambar dobel` yang jaraknya teratur (tiap 5 gambar): mentahnya 24 gambar per detik yang dipaksa jadi 30, dan itu terlihat patah. Buang ulangannya sebelum `rapat.py`: `ffmpeg -i VIDEO -vf decimate=cycle=5 -c:v libx264 -crf 12 -c:a copy VIDEO24.mp4`. Waktu katanya tidak berubah.
+   Periksa gambar kembar: `$P alat/patah.py VIDEO`. Banyak mentah dari Drive aslinya 25 atau 24 gambar per detik yang dipaksa jadi 30, dan itu terlihat patah. Kalau ada, `$P alat/patah.py VIDEO BERSIH.mov` sebelum `rapat.py` dan sebelum menulis isian. Pakai letak potongan baru yang dicetaknya untuk `sambung` dan `adegan`.
 4. **Lihat videonya** (ambil beberapa gambar). Catat: sudah ada subtitle atau belum, berapa orang, wajah sedekat apa, resolusi.
 5. **Tulis naskah** menurut `naskah.md`, mulai dari `contoh/naskah-leo.json`. Tiap video wajib punya semua bagian di daftar bawah; arti isian ada di `gaya.md`.
 6. **Cek naskah:** `$P alat/naskah.py cek isian.json FOLDER`. Betulkan sampai `NASKAH LULUS`. Jangan membuat video sebelum itu.

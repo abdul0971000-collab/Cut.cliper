@@ -9,7 +9,7 @@ Isian harus punya "kartu" (boleh kosong: []), artinya semua tulisan digambar gay
 import hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
 A = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, A)
 import numpy as np
-import kartu
+import kartu, patah
 from pembuka import pembuka
 
 HF = os.path.expanduser('~/.cache/clippo/hf'); BIN = f'{HF}/node_modules/.bin/hyperframes'
@@ -33,6 +33,7 @@ def cek(berkas, D):
     except SystemExit as e: catat('Isian bisa dibuat', False, str(e), 'betulkan isiannya'); return C, None, H
     finally: os.unlink(f.name)
     F = float(r.fps); catat('Isian bisa dibuat', True, f'{r.T:.2f} detik')
+    k, tiap = patah.kembar(patah.beda(os.path.join(D, C['sumber']), r.i, r.m0, 10)) if round(F) == 30 else (0, 0); k > .5 and catat('Gambar tidak kembar', False, f'tiap {tiap} gambar ada satu yang kembar', 'bersihkan dulu: patah.py VIDEO KELUAR.mov')
     'sampul' in C and not r.m0 <= C['sampul'] < r.m0 + r.T - .5 and catat('Detik sampul benar', False, f"{C['sampul']:g} di luar video", f'isi antara {r.m0:.2f} dan {r.m0 + r.T - .5:.2f}, dihitung dari video mentah')
     tutup = lambda k: any(b['bentuk'] != 'belah' and (b['a'] + .2) * F <= k <= (b['z'] - .5) * F for b in r.broll)
     sk = np.array([r.zoom[k] * (r.i['w'] / r.bidang(k)[2] if r.bentuk(k)[1] == 'utuh' else 1.8) for k in range(r.N)])
