@@ -75,7 +75,7 @@ Semua waktu memakai detik **video mentah**.
 
 | Isian | Arti |
 |---|---|
-| `hook_inti` | hanya kalau hook memakai kata lain yang artinya sama. Isi kata yang memang diucapkan, misalnya hook "BOCAH", ucapannya "anak kecil" |
+| `hook_inti` | hanya kalau hook memakai kata lain yang artinya sama. Isi kata yang memang diucapkan, misalnya hook "BOCAH", ucapannya "anak kecil". Jangan diisi kata lemah seperti "sambil" atau "tahun" supaya lulus: kata utama hook tetap harus diucapkan sebelum detik 3 |
 | `sambung` | daftar detik dari `rapat.py`. Sambungannya dibuat menyatu, wajahnya tidak terlihat dobel |
 | `sambung_saja` | `true` kalau semua potongan sudah diketahui dan ditulis di `sambung`, atau sudah dirapikan. Tanpa ini alat menebak sendiri, dan gerak tangan yang cepat bisa disangka potongan sehingga tangannya jadi tembus pandang |
 | `platform` | `tiktok`, `shorts`, atau `instagram`. Letak tulisan ikut menyesuaikan |
