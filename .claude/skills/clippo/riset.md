@@ -2,6 +2,12 @@
 
 Terbaru di atas, simpan 7 hari terakhir saja. Hanya pola: tanpa nama akun pemilik, jumlah view, atau penghasilan. Yang belum terbukti ditulis "dugaan".
 
+**29 Desember 2026, jumlah baris subtitle** (permintaan pemilik; 2 pencarian TikTok bulan ini lewat Firecrawl, 11 sampul dilihat, videonya tidak ditonton)
+
+- Subtitle terbaca di 6 klip. **1 baris:** [626 ribu](https://www.tiktok.com/@dvet.id/video/7717192666349423892), [532 ribu](https://www.tiktok.com/@starrynightsss28/video/7721360463983840530), [315 ribu](https://www.tiktok.com/@evclips_20/video/7722517768087620871), dan [klip Leo 58 ribu](https://www.tiktok.com/@fypspecial2/video/7722387270103239942) yang cuma satu kata. **2 baris:** [420 ribu](https://www.tiktok.com/@clip.podcast06/video/7722044328628997384) dan [359 ribu](https://www.tiktok.com/@evclips_20/video/7717933380515433735). Tidak ada yang 3 baris.
+- Isinya 1 sampai 6 kata, putih, paling banyak satu kata yang berwarna. Yang barisnya banyak itu judul, bukan subtitle: 4 baris di [klip Leo 126 ribu](https://www.tiktok.com/@clippo.renntzy/video/7718809467197852946).
+- Satu gambar dari tiap video, jadi ini petunjuk, belum bukti bahwa barisnya yang membuat ramai. Belum mengubah aturan `susun`: menunggu pemilik.
+
 **29 Desember 2026, hook 3 detik** (permintaan pemilik; 3 pencarian web dan 2 halaman diringkas)
 
 - TikTok sendiri menyarankan isi video diperkenalkan dalam 3 detik pertama. Tidak ada aturan resmi berapa lama tulisannya harus tampil; panduan pembuat konten menyebut 2 sampai 3 detik, 5 sampai 8 kata ([Skeepers](https://community.skeepers.io/blog/writing-text-hooks/)).
