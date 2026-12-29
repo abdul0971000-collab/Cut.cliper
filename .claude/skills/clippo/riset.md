@@ -2,6 +2,12 @@
 
 Terbaru di atas, simpan 7 hari terakhir saja. Hanya pola: tanpa nama akun pemilik, jumlah view, atau penghasilan. Yang belum terbukti ditulis "dugaan".
 
+**29 Desember 2026, kenapa akun kecil lain bisa ramai** (permintaan pemilik; 10 video per akun dari 3 akun, videonya tidak ditonton)
+
+- Yang ramai cuma sebagian kecil, sisanya sama sepinya. [getsclipp](https://www.tiktok.com/@getsclipp), 108 video: tiga yang disematkan 671, 389, dan 231 ribu, tapi 7 video terbarunya 165 sampai 412. [clippo.renntzy](https://www.tiktok.com/@clippo.renntzy), 481 video: satu 126 ribu, 7 terbarunya 45 sampai 218. [starrynightsss28](https://www.tiktok.com/@starrynightsss28), 117 video: 532, 471, dan 121 ribu, yang lain ada yang cuma 458 sampai 604.
+- Yang meledak menjawab satu keluhan yang jelas ("masih stuck di 200?") atau menguatkan orang yang lagi susah. Klip untuk yang lagi berjuang: 20 suka dan 5 kali dibagikan tiap 100 view.
+- Jangan membandingkan video kita dengan video terbaik orang lain. Bandingkan dengan video biasa mereka.
+
 **29 Desember 2026, jumlah baris subtitle** (permintaan pemilik; 2 pencarian TikTok bulan ini lewat Firecrawl, 11 sampul dilihat, videonya tidak ditonton)
 
 - Subtitle terbaca di 6 klip. **1 baris:** [626 ribu](https://www.tiktok.com/@dvet.id/video/7717192666349423892), [532 ribu](https://www.tiktok.com/@starrynightsss28/video/7721360463983840530), [315 ribu](https://www.tiktok.com/@evclips_20/video/7722517768087620871), dan [klip Leo 58 ribu](https://www.tiktok.com/@fypspecial2/video/7722387270103239942) yang cuma satu kata. **2 baris:** [420 ribu](https://www.tiktok.com/@clip.podcast06/video/7722044328628997384) dan [359 ribu](https://www.tiktok.com/@evclips_20/video/7717933380515433735). Tidak ada yang 3 baris.
