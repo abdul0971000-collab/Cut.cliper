@@ -142,3 +142,4 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 - Cerita jangan pindah topik di tengah. Di satu klip pendek, penonton paling betah waktu bagian susahnya diceritakan, lalu pergi lagi begitu ceritanya pindah ke tempat lahir.
 - Klip pendek (sekitar 20 detik): satu b-roll 3 detik bentuk `belah`, supaya batas wajah Leo dari brief tetap tercapai walau ada gambar pembawa acaranya.
 - Ucapan yang tertindih tawa dan hasil dengarnya beda-beda: subtitlenya dikosongkan, jangan ditebak.
+- Sesudah mengubah `kartu.py`, jalankan dulu tahap tulisannya sendirian (`kartu.py ISIAN FOLDER HF PANJANG`, hitungan detik) sebelum `jadi`. Pernah satu nama bentrok baru ketahuan setelah 35 menit.

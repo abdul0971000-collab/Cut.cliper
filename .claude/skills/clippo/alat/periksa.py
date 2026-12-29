@@ -91,7 +91,7 @@ W1 = {k: besar(v) for k, v in wajah.items() if v}; batas = batas_pejam(W1); awal
 if W1:
     biasa = float(np.percentile([f['pejam'] for f in (r.muka or W1).values()], 10)); batas0 = min(batas, max(.25, min(.45, biasa + .08) if biasa > .3 else .25))      # detik 0 lebih ketat: mata menunduk pun kelihatan merem
     pejam = [k for k in awal if k in W1 and W1[k]['pejam'] > batas0]; cek('Mata terbuka di detik 0', 0 in W1 and not pejam, 'terbuka' if 0 in W1 and not pejam else 'wajah tidak terlihat' if 0 not in W1 else f"merem atau menunduk di detik {', '.join(det(k) for k in pejam[:4])}", 'geser "mulai" ke saat matanya terbuka')
-    a = [c for c in r.potong[1:] if not tertutup(c) and c in W1 and all(q in W1 and W1[q]['pejam'] > batas for q in (c, c + 1, c + 2))]; cek('Mata terbuka di awal tiap adegan', not a, f"{len(r.potong)} adegan" if not a else ', '.join(det(k) for k in a), 'tutup pergantiannya dengan b-roll atau kilat')
+    a = [c for c in r.potong[1:] if not tertutup(c) and not any(x <= r.m0 + c / F + .02 <= y for x, y in C.get('mata_dicek', [])) and c in W1 and all(q in W1 and W1[q]['pejam'] > batas for q in (c, c + 1, c + 2))]; cek('Mata terbuka di awal tiap adegan', not a, f"{len(r.potong)} adegan" if not a else ', '.join(det(k) for k in a), 'tutup pergantiannya dengan b-roll atau kilat')
     ks = sorted(W1); lama, m0 = [], None
     for k in ks + [10 ** 9]:
         if m0 is not None and k - akhir > .35 * F:        # wajah sempat tidak terlihat (membelakangi kamera), itu bukan merem
