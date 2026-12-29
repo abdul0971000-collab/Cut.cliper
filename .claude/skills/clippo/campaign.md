@@ -74,3 +74,24 @@ Cara mengedit bahan yang **sudah jadi** seperti ini (narasi, banyak potongan, tu
 Nada caption untuk ibu (koreksi pemilik, 26 Desember 2026): isinya **memuji dan menguatkan** ibu. Jangan membandingkan atau membagi ibu jadi kubu ("tim A atau tim B"), jangan menyinggung kekurangan mereka, dan jangan membuat mereka merasa kurang soal ASI. Pertanyaan di akhir mengajak bercerita, bukan menguji.
 
 Caption produk tidak memuat kalimat "tidak dianjurkan" atau peringatan lain (koreksi pemilik, 26 Desember 2026): orang jadi ragu membeli. Nama bahannya tetap ditulis lengkap, termasuk ikan gabus. Kalau ada yang bertanya soal alergi di komentar, jawab jujur sesuai label.
+
+## Campaign ASUS TUF Gaming 16 (FX610)
+
+Dari rekaman layar brief, 29 Desember 2026. Pemilik belum bilang ikut. **Bukan untuk akun khusus Leo.** Belum terlihat di rekaman: bayaran, sisa budget, tanggal selesai, aplikasi yang diterima, tautan bahan.
+
+- Panjang 15 sampai 101 detik. Minimal 1.000 views dan like 0,5% sebelum dikirim. Akun minimal 10 pengikut. Klip dibuat selama masa campaign, tetap ada 180 hari.
+- Wajib: membahas **dan** memperlihatkan ASUS TUF Gaming 16 (FX610); memperlihatkan Pricebook saat membahasnya; ulasan positif; hook di 5 detik pertama.
+- Hanya satu bahan utama yang disediakan, tidak boleh gambar dari luar. Jadi **tanpa b-roll Pexels**.
+- Merek lain tidak dibahas. **Lenovo disensor gambar dan suaranya**, atau potongannya dibuang.
+- Hashtag wajib: `#TUF #LaptopGaming #RekomendasiLaptopGaming #TUFPricebook`. Ajakan di akhir: tidak diminta.
+- Nada: jual halus, tidak terlalu promosi. Yang ditonjolkan: tahan banting, awet, performa, sepadan harganya. Kata kunci caption: laptop gaming paling worth it, mendingan yang pasti tahan banting aja, laptop gaming anti matot, rekomendasi laptop gaming, laptop gaming tahan banting.
+- Saran hook di brief (boleh cari sendiri): jangan salah pilih laptop gaming di 2026; ternyata laptop gaming worth it nggak harus mahal; mau beli laptop gaming? perhatikan ini dulu; laptop gaming yang bagus itu bukan cuma soal spek; laptop gaming buat bertahun-tahun? ini yang perlu dipikirin; baru tahu, ketahanan laptop gaming juga penting.
+- Dilarang: membandingkan atau menyerang orang atau merek lain, membahas kreator lain, hook yang negatif atau tidak jelas, mengambil klip clipper lain, bot, suntik views, iklan.
+
+## Contoh hook dari tutorial Clippo
+
+Dilihat di rekaman yang sama; suaranya tidak terekam, isinya dari subtitle dan gambar.
+
+- Hook gambar: ada yang terjadi di gambarnya pada detik pertama, bukan cuma tulisan. Contohnya orang berjalan masuk, wajah di pantulan spion, menunjuk ke kamera, tulisan besar di belakang kepala.
+- Contoh klip orang bicara: kartu putih di atas berisi judul dua baris dan penjelasan kecil, isinya berganti mengikuti pembicaraan; subtitle satu baris di atas kepala, satu kata diberi kotak merah.
+- Saran keduanya: pilih orang atau topik yang sedang ramai.
