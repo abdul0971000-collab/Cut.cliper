@@ -2,6 +2,14 @@
 
 Terbaru di atas, simpan 7 hari terakhir saja. Hanya pola: tanpa nama akun pemilik, jumlah view, atau penghasilan. Yang belum terbukti ditulis "dugaan".
 
+**29 Desember 2026, riset siang** (3 pencarian TikTok minggu ini lewat Firecrawl, 37 video, 4 sampul dilihat; videonya tidak ditonton)
+
+- **Ramai:** klip podcast perasaan. [124.688, 54 detik](https://www.tiktok.com/@s4antosobagas/video/7722674175202086162), captionnya cuma "semoga suatu hari", tapi akunnya sudah 69 ribu pengikut. [10.105, 51 detik](https://www.tiktok.com/@clipptalkme/video/7722443135665671445) dari 3.130 pengikut, captionnya "Hari ini kamu sedih, masih ada hari esok". Jadi 50 detik pun bisa ramai.
+- **Sepi di topik yang sama:** 263 sampai 546 view. Captionnya kebanyakan nasihat atau perintah: "berjuanglah", "jangan remehkan mimpi", "hidup berubah karena berani memulai".
+- **Klip Leo dari clipper lain:** yang berisi bicara soal konten masih di bawah 450. Dua yang tembus 27 ribu isinya anak kecil lucu dan tren joget, bukan Leo bicara, jadi tidak bisa dicontoh. [Leo sendiri](https://www.tiktok.com/@leo_giovannii/video/7724266358216641844) soal berhenti kebanyakan scroll: 11.162 dalam 21 jam, lebih cepat daripada videonya soal susah FYP kemarin.
+- **Dugaan:** masalah semua orang (sedih, capek, kebanyakan scroll) lebih ramai daripada masalah kreator.
+- **Diubah di video berikutnya, untuk penulis:** kalimat pertama caption berisi perasaan, bukan nasihat atau perintah. Panjangnya tetap 2 sampai 4 kalimat, tetap tenang. Calon hook, semuanya diucapkan di klip k4: "SEKALI NGERASAIN, / LO BAKAL NYARI SENDIRI", "GAK PERLU DIPAKSA, / UDAH OTOMATIS", "DARI SATU KE SERATUS, / NYARI SENDIRI".
+
 **28 Desember 2026, riset siang** (3 pencarian TikTok minggu ini lewat Firecrawl, 31 video, 4 sampul dilihat; videonya tidak ditonton)
 
 - **Sepi:** 8 klip Leo dari akun clipper kecil (26 sampai 119 pengikut), 19 sampai 38 detik, semuanya mentok di 309 sampai 502 view, dan cuma sekitar 1 suka tiap 100 view. [Video Leo sendiri](https://www.tiktok.com/@leo_giovannii/video/7723536369603104052), 51 detik, 5.021 dalam 2 hari.
