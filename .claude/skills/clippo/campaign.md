@@ -20,6 +20,7 @@ Dirangkum 25 Desember 2026 dari hasil pencarian halaman [aturan](https://app.cli
 - [ ] Hashtag dan akun wajib
 - [ ] Logo atau tulisan wajib, dan tidak boleh tertutup
 - [ ] Boleh pakai b-roll dari luar atau hanya bahan yang disediakan
+- [ ] **Ada larangan mengedit dengan AI atau Opus Clip?** Kalau ada, videonya tidak kita kerjakan, dan pemilik diberi tahu sebelum pencet Join
 - [ ] Bayaran, sisa budget, views minimal, tanggal selesai
 
 Brief belum terlihat: minta satu foto halaman campaign, sekali saja.
@@ -32,7 +33,7 @@ Dari foto brief pemilik, 25 Desember 2026. Judul bagiannya terpotong di foto (".
 - Boleh: Leo sebagai **narasumber** podcast, live Leo, jedag-jedug, dan quotes cinematic, asal fokusnya wajah Leo. **Tidak boleh: Leo sebagai host.**
 - Kesan yang dibangun: FYP Specialist, pendiri Clippo, pembuka lapangan kerja untuk clipper. Tidak memilih potongan yang merendahkan clipper atau Leo.
 - Tujuannya orang kenal nama Leo Giovanni. Ajakan di akhir: tidak ada, `ajakan` dikosongkan.
-- Belum diketahui: panjang minimal, views minimal, sisa budget.
+- Belum diketahui: panjang minimal, views minimal, sisa budget. **Tab "Brief Campaign" (daftar Do dan Don't) belum pernah terlihat**, jadi belum tahu apakah ada larangan mengedit dengan AI. Minta fotonya sebelum klip diajukan ke Clippo.
 - Akun khusus Leo hanya diisi klip Leo. Topik umum dicari dari ucapan Leo sendiri (uang, keluarga, kerja, gagal), bukan dari orang lain.
 
 Kata pemilik: Leo Giovanni dan SOHONEY JR hanya untuk TikTok.
@@ -95,3 +96,7 @@ Dilihat di rekaman yang sama; suaranya tidak terekam, isinya dari subtitle dan g
 - Hook gambar: ada yang terjadi di gambarnya pada detik pertama, bukan cuma tulisan. Contohnya orang berjalan masuk, wajah di pantulan spion, menunjuk ke kamera, tulisan besar di belakang kepala.
 - Contoh klip orang bicara: kartu putih di atas berisi judul dua baris dan penjelasan kecil, isinya berganti mengikuti pembicaraan; subtitle satu baris di atas kepala, satu kata diberi kotak merah.
 - Saran keduanya: pilih orang atau topik yang sedang ramai.
+
+## Campaign Emir Parengkuan: tidak kita kerjakan
+
+Dari rekaman layar brief, 29 Desember 2026. Brief-nya menulis **"DILARANG Menggunakan AI/Opus Clip editing software"**, jadi klipnya tidak boleh kita edit. Pemilik diberi tahu, dan tidak ada cara mengakalinya. Kalau pemilik mau ikut, mengeditnya sendiri, atau tanya dulu ke admin Clippo.
