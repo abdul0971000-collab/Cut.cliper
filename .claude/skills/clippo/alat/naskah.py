@@ -33,6 +33,7 @@ def cek(berkas, D):
     except SystemExit as e: catat('Isian bisa dibuat', False, str(e), 'betulkan isiannya'); return C, None, H
     finally: os.unlink(f.name)
     F = float(r.fps); catat('Isian bisa dibuat', True, f'{r.T:.2f} detik')
+    'sampul' in C and not r.m0 <= C['sampul'] < r.m0 + r.T - .5 and catat('Detik sampul benar', False, f"{C['sampul']:g} di luar video", f'isi antara {r.m0:.2f} dan {r.m0 + r.T - .5:.2f}, dihitung dari video mentah')
     tutup = lambda k: any(b['bentuk'] != 'belah' and (b['a'] + .2) * F <= k <= (b['z'] - .5) * F for b in r.broll)
     sk = np.array([r.zoom[k] * (r.i['w'] / r.bidang(k)[2] if r.bentuk(k)[1] == 'utuh' else 1.8) for k in range(r.N)])
     l = [(k, sk[k] / sk[k - 1] - 1) for k in r.potong if 0 < k < r.n0 and r.bentuk(k)[1] == r.bentuk(k - 1)[1] and abs(np.log(sk[k] / sk[k - 1])) > .03 and not tutup(k)]
