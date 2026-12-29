@@ -31,6 +31,7 @@ _f = {}
 def lebar(t, uk):
     if uk not in _f: _f[uk] = ImageFont.truetype(os.path.expanduser('~/.cache/clippo/PlusJakarta.ttf'), uk); _f[uk].set_variation_by_axes([800])
     return _f[uk].getlength(t)
+kecil = lambda h: min(1, 978 / max(lebar(h[0], 70), lebar(h[1], 68) + 52))       # hook yang sedikit kepanjangan hurufnya dikecilkan, paling banyak 12%
 polos = lambda x: re.sub(r'[^0-9a-z-]', '', str(x).lower())
 sela = lambda uk: 1.55 * (lebar('n n', uk) - lebar('nn', uk))
 panjang = lambda ws, uk: sum(lebar(w[2].strip('.,…"'), uk) for w in ws) + sela(uk) * (len(ws) - 1)
@@ -129,7 +130,7 @@ def periksa_kartu(C, folder):       # -> daftar masalah
     for k in ('punya_subtitle', 'banding', 'label', 'ajakan'):
         if C.get(k): salah.append(f'"{k}" belum bisa bersama gaya kartu. Hapus "{k}", atau hapus "kartu" dan pakai rakit.py')
     if C.get('angka'): salah.append('"angka" belum bisa dipakai bersama kartu. Tulis angkanya di "besar"')
-    if C.get('hook') and (len(C['hook']) != 2 or max(lebar(C['hook'][0], 70), lebar(C['hook'][1], 68) + 52) > 980): salah.append('hook: harus dua baris, dan muat di layar')
+    if C.get('hook') and (len(C['hook']) != 2 or kecil(C['hook']) < .88): salah.append('hook: harus dua baris, dan muat di layar')
     return salah
 
 
@@ -201,7 +202,7 @@ def halaman(C, folder, T):
     for n, b in enumerate(x for x in C.get('broll', []) if C.get('hook') and x.get('bentuk', 'penuh') == 'penuh' and x['dari'] - m0 < HOOK - .3):       # b-roll terang di belakang hook: bayangan tipis di atas, ikut hilang bersama hook
         a, z = max(0, b['dari'] - m0), min(b['sampai'] - m0, HOOK); H.append(f'<div class="clip gatas" data-start="{a:.3f}" data-duration="{z - a:.3f}" data-track-index="10"><i id="ga{n}"></i></div>'); J.append(f"tl.to('#ga{n}',{{opacity:1,duration:.2,ease:'none'}},{a + .04:.3f}); tl.to('#ga{n}',{{opacity:0,duration:.25,ease:'none'}},{z - .26:.3f});")
     if C.get('hook'):
-        H.append(f'<div id="hook" class="clip" data-start="0" data-duration="{HOOK:g}" data-track-index="2"><div id="hookb"><div class="h1">{e(C["hook"][0])}</div><div class="h2">{e(C["hook"][1])}<i class="kilau" id="kil"></i></div></div></div>')
+        H.append(f'<div id="hook" class="clip" data-start="0" data-duration="{HOOK:g}" data-track-index="2"><div id="hookb"><div class="h1" style="font-size:{70 * kecil(C["hook"]):.1f}px">{e(C["hook"][0])}</div><div class="h2" style="font-size:{68 * kecil(C["hook"]):.1f}px">{e(C["hook"][1])}<i class="kilau" id="kil"></i></div></div></div>')
         J.append("gsap.set('#kil',{skewX:-18}); tl.fromTo('#kil',{x:0},{x:1250,duration:1.1,ease:'sine.inOut'},.3); tl.to('#hookb',{opacity:0,y:-18,filter:'blur(8px)',duration:.25,ease:'power2.in'},%.2f);" % (HOOK - .26))
     alat = '''const buka=(k,t)=>{tl.fromTo('#i'+k,{'--a':'222px','--b':'110px','--c':'120px'},{'--a':'0px','--b':'0px','--c':'0px',duration:.5,ease:'power3.inOut'},t);tl.fromTo('#y'+k,{opacity:0},{opacity:1,duration:.14,ease:'none'},t);};
 const tutup=(k,t)=>tl.to('#y'+k,{opacity:0,y:20,filter:'drop-shadow(0 14px 26px rgba(0,0,0,.45)) blur(8px)',duration:.24,ease:'power2.in'},t-.24);

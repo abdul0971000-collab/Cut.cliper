@@ -38,6 +38,10 @@ def cek(berkas, D):
     tutup = lambda k: any(b['bentuk'] != 'belah' and (b['a'] + .2) * F <= k <= (b['z'] - .5) * F for b in r.broll)
     sk = np.array([r.zoom[k] * (r.i['w'] / r.bidang(k)[2] if r.bentuk(k)[1] == 'utuh' else 1.8) for k in range(r.N)])
     l = [(k, sk[k] / sk[k - 1] - 1) for k in r.potong if 0 < k < r.n0 and r.bentuk(k)[1] == r.bentuk(k - 1)[1] and abs(np.log(sk[k] / sk[k - 1])) > .03 and not tutup(k)]
+    def kamera_lain(k):      # sama dengan periksa.py: kamera berganti dan wajahnya memang beda ukuran di mentah
+        if k not in r.baca['ganti']: return False
+        s1, s2 = ([r.muka[q]['w'] for q in r.muka if a <= q < b] for a, b in ((k - 1.5 * F, k), (k, k + 1.5 * F))); return bool(s1 and s2) and abs(np.log(np.median(s1) / np.median(s2))) > .25
+    l = [x for x in l if not kamera_lain(x[0])]
     catat('Ukuran orang tidak melompat', not l, ', '.join(f'{k / F:.2f} ({v * 100:+.0f}%)' for k, v in l) or 'rata', 'samakan lebar "area" di semua adegan')
     ks = sorted(r.muka); lama, m0, z0 = [], None, None
     for k in ks + [10 ** 9]:

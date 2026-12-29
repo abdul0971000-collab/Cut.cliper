@@ -206,6 +206,11 @@ class Rakit:
         if not dekat or s.bentuk(k)[1] != 'penuh': return None
         f = s.muka[min(dekat, key=lambda q: abs(q - k))]; x, y, w, h = s.kotak(k); g = lambda v: (v * s.i['h'] - y) / h * H; return g(f['atas']), g(f['mata']), g(f['bawah']), g(f['mulut'])
 
+    def muka_kotak(s, k):       # sama seperti muka_jadi, untuk bentuk utuh: wajahnya ada di dalam kotak, bukan selayar penuh
+        dekat = [q for q in s.muka if abs(q - k) <= 6]
+        if not dekat or s.bentuk(k)[1] != 'utuh': return s.muka_jadi(k)
+        f = s.muka[min(dekat, key=lambda q: abs(q - k))]; _, y, _, h, oh, tengah = s.bidang(k); g = lambda v: tengah - oh / 2 + (v * s.i['h'] - y) / h * oh; return g(f['atas']), g(f['mata']), g(f['bawah']), g(f['mulut'])
+
     def _hook(s):
         s.hook = None
         if 'hook' not in s.C: return
@@ -235,7 +240,7 @@ class Rakit:
             if bt not in ('penuh', 'jauh', 'belah'): sys.exit('bentuk b-roll: penuh, jauh, atau belah')
             if z - a < (.6 if bt == 'belah' else 1.2) - .02: sys.exit('b-roll minimal 1,2 detik (belah 0,6), kurang dari itu terasa kedip')      # .02: selisih pembulatan ke 60 gambar
             if bt == 'belah':       # tinggi panel mengikuti wajah, supaya mulut tidak tertutup subtitle. Kalau tidak muat jadi penuh
-                q = [v for v in (s.muka_jadi(k) for k in range(round(a * F), min(s.n0, round(z * F)), 4)) if v]; bt = 'penuh'
+                q = [v for v in (s.muka_kotak(k) for k in range(round(a * F), min(s.n0, round(z * F)), 4)) if v]; bt = 'penuh'
                 if q: rambut, mulut = min(v[0] - .22 * (v[2] - v[0]) for v in q), max(v[3] for v in q); panel = int(min(780, s.sub_y - 175 - (mulut - rambut))); geser = panel - rambut + 10; bt = 'belah' if panel >= 460 and 0 <= geser <= panel else 'penuh'
             n = round((z - a) * F) + 1; ow, oh = (W, H) if bt == 'penuh' else (W, 1166) if bt == 'jauh' else (W, panel)
             if f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')): g = [cv2.imread(f)]; asli = g[0].shape[1::-1]
