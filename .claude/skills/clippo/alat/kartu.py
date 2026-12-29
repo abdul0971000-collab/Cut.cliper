@@ -142,6 +142,7 @@ GAYA = '''@font-face{font-family:"Jakarta";src:url("assets/fonts/PlusJakarta.ttf
 .st{position:absolute;top:0;left:0;height:100%;width:var(--w);transform:translateX(var(--x));overflow:hidden;background:#d6ff3a;border-radius:16px}
 .ge{color:#0d100a;right:auto;transform:translateX(calc(-1*var(--x)))} .nyata .st{border-radius:34px}
 .glap{position:absolute;left:0;top:1080px;width:1080px;height:520px;z-index:2} .glap i{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse 62% 50% at 50% 50%,rgba(0,0,0,.62),rgba(0,0,0,.38) 45%,rgba(0,0,0,0) 100%)}
+.gatas{position:absolute;left:0;top:0;width:1080px;height:760px;z-index:3} .gatas i{position:absolute;inset:0;opacity:0;background:linear-gradient(to bottom,rgba(0,0,0,.62),rgba(0,0,0,.58) 55%,rgba(0,0,0,0))}
 .tm{position:absolute;inset:0;z-index:3} .tm span{position:absolute;white-space:pre;transform-origin:50% 60%} .tk{color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.65)} .tb{color:#d6ff3a;text-shadow:0 6px 26px rgba(0,0,0,.6),0 2px 5px rgba(0,0,0,.6)}
 .pc{position:absolute;left:0;top:HOOKYpx;width:1080px;z-index:4} #hook{position:absolute;left:0;top:HOOKYpx;width:1080px;z-index:4} #hookb,#pcb{display:flex;flex-direction:column;align-items:center;gap:6px}
 .h1{height:82px;line-height:82px;font-size:70px;color:#fff;white-space:nowrap;text-shadow:0 4px 16px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.7)}
@@ -197,6 +198,8 @@ def halaman(C, folder, T):
         H.append(f'<div id="kt{n}" class="clip kartu" data-start="{a:.3f}" data-duration="{z - a:.3f}" data-track-index="3"><div class="ky" id="y{n}"><div class="ki" id="i{n}">{s}</div></div></div>')
     for n, b in enumerate(x for x in C.get('broll', []) if x.get('bentuk', 'penuh') == 'penuh'):       # b-roll terang: bayangan tipis di belakang subtitle
         a, z = b['dari'] - m0, b['sampai'] - m0; H.append(f'<div class="clip glap" data-start="{a:.3f}" data-duration="{z - a:.3f}" data-track-index="8"><i id="gl{n}"></i></div>'); J.append(f"tl.to('#gl{n}',{{opacity:1,duration:.2,ease:'none'}},{a + .04:.3f}); tl.to('#gl{n}',{{opacity:0,duration:.2,ease:'none'}},{z - .24:.3f});")
+    for n, b in enumerate(x for x in C.get('broll', []) if C.get('hook') and x.get('bentuk', 'penuh') == 'penuh' and x['dari'] - m0 < HOOK - .3):       # b-roll terang di belakang hook: bayangan tipis di atas, ikut hilang bersama hook
+        a, z = max(0, b['dari'] - m0), min(b['sampai'] - m0, HOOK); H.append(f'<div class="clip gatas" data-start="{a:.3f}" data-duration="{z - a:.3f}" data-track-index="10"><i id="ga{n}"></i></div>'); J.append(f"tl.to('#ga{n}',{{opacity:1,duration:.2,ease:'none'}},{a + .04:.3f}); tl.to('#ga{n}',{{opacity:0,duration:.25,ease:'none'}},{z - .26:.3f});")
     if C.get('hook'):
         H.append(f'<div id="hook" class="clip" data-start="0" data-duration="{HOOK:g}" data-track-index="2"><div id="hookb"><div class="h1">{e(C["hook"][0])}</div><div class="h2">{e(C["hook"][1])}<i class="kilau" id="kil"></i></div></div></div>')
         J.append("gsap.set('#kil',{skewX:-18}); tl.fromTo('#kil',{x:0},{x:1250,duration:1.1,ease:'sine.inOut'},.3); tl.to('#hookb',{opacity:0,y:-18,filter:'blur(8px)',duration:.25,ease:'power2.in'},%.2f);" % (HOOK - .26))
