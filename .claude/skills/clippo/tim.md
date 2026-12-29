@@ -8,7 +8,7 @@ Pemilik minta 20 anak buah **dan** token tidak boros (26 Desember 2026). Jadi ad
 |---|---|---|
 | 1 | Pemburu video ramai | 3 video yang sedang ramai di topik kita, view dibanding pengikutnya |
 | 2 | Penonton | Isi video itu per detik: pembuka, tengah, akhir. Hanya lewat alat yang memang bisa menonton; tidak bisa = tulis tidak bisa |
-| 3 | Pemburu hook | Kalimat 2 detik pertamanya dan polanya |
+| 3 | Pemburu hook | Kalimat 3 detik pertamanya dan polanya |
 | 4 | Pemburu topik | Topik yang naik minggu ini |
 | 5 | Pemburu lagu | 1 lagu Inggris yang sedang dipakai orang dan cocok dengan suasana klip |
 | 6 | Pengamat gaya edit | Potongan, zoom, b-roll, subtitle yang mereka pakai |
@@ -22,7 +22,7 @@ Pemilik minta 20 anak buah **dan** token tidak boros (26 Desember 2026). Jadi ad
 | No | Tugas | Agen |
 |---|---|---|
 | 11 | Pemilih klip: didengarkan dulu, topiknya yang terbukti ramai, belum pernah naik | `penulis` |
-| 12 | Penulis hook 2 detik | `penulis` |
+| 12 | Penulis hook 3 detik | `penulis` |
 | 13 | Penulis caption | `penulis` |
 | 14 | Penata potongan dan jeda | `editor` |
 | 15 | Penata zoom: pelan, tidak melompat | `editor` |

@@ -8,7 +8,7 @@ Isian "kartu": [{"dari", "sampai", "jenis": "pilihan"|"batang", "isi": [{"nama",
 import html, json, os, re, sys
 from PIL import ImageFont
 
-Y, UK, YK, UKK, LEBAR, HOOK, YS = 1340, 66, 1138, 60, 790, 2., 1396      # tinggi dan besar huruf: subtitle biasa, subtitle di dalam kartu
+Y, UK, YK, UKK, LEBAR, HOOK, YS = 1340, 66, 1138, 60, 790, 3., 1396      # tinggi dan besar huruf: subtitle biasa, subtitle di dalam kartu
 EKOR = .04                                                        # semua tulisan habis sedikit sebelum layar hitam
 IKON = {
     'film': '<path d="M22 44h56v32a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6z"/><path d="M20 30l55-13 3.4 13.5-55 13z"/><path class="grs" d="M33 27l9 10M50 23l9 10M67 19l9 10"/>',
@@ -199,7 +199,7 @@ def halaman(C, folder, T):
         a, z = b['dari'] - m0, b['sampai'] - m0; H.append(f'<div class="clip glap" data-start="{a:.3f}" data-duration="{z - a:.3f}" data-track-index="8"><i id="gl{n}"></i></div>'); J.append(f"tl.to('#gl{n}',{{opacity:1,duration:.2,ease:'none'}},{a + .04:.3f}); tl.to('#gl{n}',{{opacity:0,duration:.2,ease:'none'}},{z - .24:.3f});")
     if C.get('hook'):
         H.append(f'<div id="hook" class="clip" data-start="0" data-duration="{HOOK:g}" data-track-index="2"><div id="hookb"><div class="h1">{e(C["hook"][0])}</div><div class="h2">{e(C["hook"][1])}<i class="kilau" id="kil"></i></div></div></div>')
-        J.append("gsap.set('#kil',{skewX:-18}); tl.fromTo('#kil',{x:0},{x:1250,duration:1.1,ease:'sine.inOut'},.3); tl.to('#hookb',{opacity:0,y:-18,filter:'blur(8px)',duration:.25,ease:'power2.in'},1.74);")
+        J.append("gsap.set('#kil',{skewX:-18}); tl.fromTo('#kil',{x:0},{x:1250,duration:1.1,ease:'sine.inOut'},.3); tl.to('#hookb',{opacity:0,y:-18,filter:'blur(8px)',duration:.25,ease:'power2.in'},%.2f);" % (HOOK - .26))
     alat = '''const buka=(k,t)=>{tl.fromTo('#i'+k,{'--a':'222px','--b':'110px','--c':'120px'},{'--a':'0px','--b':'0px','--c':'0px',duration:.5,ease:'power3.inOut'},t);tl.fromTo('#y'+k,{opacity:0},{opacity:1,duration:.14,ease:'none'},t);};
 const tutup=(k,t)=>tl.to('#y'+k,{opacity:0,y:20,filter:'drop-shadow(0 14px 26px rgba(0,0,0,.45)) blur(8px)',duration:.24,ease:'power2.in'},t-.24);
 const naik=(q,t)=>tl.fromTo(q,{opacity:0,y:26},{opacity:.5,y:0,duration:.4,ease:'power3.out'},t);

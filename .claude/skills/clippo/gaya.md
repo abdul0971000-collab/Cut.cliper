@@ -25,7 +25,7 @@ Gaya milik sendiri. Cirinya: kata yang sedang diucapkan **distabilo hijau-kuning
 
 Hook bagus tidak menolong klip yang topiknya sepi. Dari 26 klip Leo buatan clipper lain (26 Desember 2026, rinciannya di `riset.md`):
 
-| Urutan | Topik klip | Hook yang dipakai klip ramai | Dijadikan hook 2 detik |
+| Urutan | Topik klip | Hook yang dipakai klip ramai | Dijadikan hook |
 |---|---|---|---|
 | 1 | Masalah penonton di TikTok, dan jawabannya | "TERNYATA! Ini fitur TikTok yang bikin konten naik walau videonya jelek" (444 ribu view, akun 1.744 pengikut) | `VIDEO JELEK` / `MALAH NAIK?` |
 | 2 | Kesalahan yang tidak disadari | "Pantes views kamu mogok, ternyata bagian ini nggak pernah dicek!" (21 ribu view) | `PANTES VIEWS MOGOK,` / `INI GAK DICEK` |
@@ -36,18 +36,22 @@ Nasihat umum ("jangan menyerah", "penolakan bukan gagal") dan ajakan ikut clippi
 
 Isi hook 1 sampai 3: **siapa yang kena + masalahnya + janji jawaban**. Jawabannya wajib ada di klip. Tidak ada jawabannya = jangan pakai pola itu.
 
-### 2 detik pertama
+### 3 detik pertama
+
+Di 3 grafik video kita, 48 sampai 62 dari 100 orang pergi sebelum detik 2, lalu 9 sampai 14 orang lagi di detik 2 ke 3. Jadi tulisan 3 detik membantu, tapi yang menentukan tetap detik pertama.
 
 1. Detik 0 langsung bicara, mata terbuka. Tidak ada salam atau "kalau di case gue".
 2. Kata inti hook diucapkan sebelum detik 1,5.
 3. Kalimat terkuat ada di tengah klip: mulai dari situ, asal arti ucapannya tidak berubah.
-4. Cek **sebelum** mengedit: `$P alat/pembuka.py isian.json FOLDER`. Ada `GAGAL` = betulkan `mulai` atau ganti hook dulu.
+4. Satu perasaan saja, dan sebut hal yang jelas: orangnya, angkanya, atau kejadiannya.
+5. Saran, belum aturan: ada satu gerak atau ganti gambar selama hook tampil. Lamanya b-roll tetap keputusan pemilik.
+6. Cek **sebelum** mengedit: `$P alat/pembuka.py isian.json FOLDER`. Ada `GAGAL` = betulkan `mulai` atau ganti hook dulu.
 
 ### Pola untuk cerita dan perasaan
 
 Pakai pola yang terbukti ramai di Indonesia. Coba dari atas, ambil yang **pertama cocok dengan isi klip**. Yang ditiru polanya, bukan kalimatnya.
 
-| Urutan | Pola | Contoh asli yang ramai | Dijadikan hook 2 detik |
+| Urutan | Pola | Contoh asli yang ramai | Dijadikan hook |
 |---|---|---|---|
 | 1 | Curhatan orang saat kena kejadian tidak enak | "Curhatan host podcast ketika dapet tamu yang gak asik" (sekitar 1,55 juta view) | `CURHATAN [SIAPA]` / `PAS [KEJADIAN]` |
 | 2 | Pertanyaan yang ada di hati banyak orang | "Apakah kita sedang berjalan ke arah yang sama?" (1,45 juta view, 28 ribu kali dibagikan) | `SEBENERNYA KITA` / `[PERTANYAANNYA]?` |
@@ -59,7 +63,7 @@ Sumber: 10 klip podcast teratas TikTok Indonesia, tiga bulan sampai 25 Desember 
 
 Aturan:
 
-- Maksimal 8 kata. Hook asli di atas lebih panjang karena tampil lama; punya kita hilang di detik 2, jadi harus terbaca sekali lihat.
+- Maksimal 8 kata. Hook asli di atas lebih panjang karena tampil lama; punya kita hilang di detik 3, jadi harus terbaca dua kali dalam 3 detik.
 - Isinya benar-benar ada di klip. Jangan mengarang nama, sifat, atau angka.
 - Tidak menyalin kalimat pertama subtitle. Setelah hook hilang, tidak ada judul lain yang mengulang subtitle.
 - Kalimat pertama yang diucapkan juga harus kuat: beberapa klip teratas langsung dibuka dengan ucapan, tanpa judul.
@@ -91,7 +95,7 @@ Semua waktu memakai detik **video mentah**.
 | `banding` | `{"dari", "kiri": [JUDUL, besar, kecil, uang], "kanan": [...]}`. Dua kartu di atas orangnya, yang kanan distabilo. Taruh saat orangnya mulai menyimpulkan. Angkanya harus dari ucapan di klip |
 | `tutup` | `"hitam"` otomatis. `"asli"` hanya kalau pemilik minta |
 | `mata_dicek` | `[[dari, sampai]]`, bagian yang ditandai merem oleh mesin padahal matanya terbuka (wajah kecil atau menyamping). Hanya diisi sesudah **setiap** gambar di bagian itu diperbesar dan dilihat, dan matanya tertutup kurang dari 0,3 detik |
-| `sampul` | detik untuk gambar sampul (di dalam 2 detik pertama), kalau yang otomatis tulisannya setengah pudar |
+| `sampul` | detik untuk gambar sampul (di dalam 3 detik pertama), kalau yang otomatis tulisannya setengah pudar |
 | `transisi` | `[{"saat", "jenis"}]`. `kilat` = cahaya, `sapu` = geser cepat, paling banyak 3. Boleh kosong: zoom keluar b-roll dan sambungan lembut sudah otomatis. Untuk pembicara tenang, kosongkan |
 | `warna` | `bersih` (umum), `hangat` (cerita, podcast), `sinema` (serius), `asli` |
 | `fokus` | 0 sampai 1, kosong = mati. Orangnya sedikit lebih terang, latarnya lebih gelap dan lembut. Aturan di `capcut.md` |
@@ -100,7 +104,7 @@ Semua waktu memakai detik **video mentah**.
 | `efek_suara` | `true`, wajib kalau ada b-roll. Suaranya di `alat/sfx/`, bebas pakai (CC0) |
 | `susun` | `[["kecil atas", "besar", "kecil bawah"], ...]`. Semua kata yang diucapkan harus masuk, berurutan. Baris boleh `""`. Tidak bisa bersama `besar` atau isi `kartu`; tulis `"kartu": []`. Contoh utuh: `contoh/susun-isi.json` |
 | `pindah` | `{"masuk": "BokehDissolve", "keluar": "BokehDissolve", "lama": 0.4, "atur": {"threshold": 1.0}}`. Ada 501 efek di `~/.cache/clippo/glt/transitions`. Lihat dulu di gambar aslinya: `$P alat/pindah.py DARI.png KE.png HASIL.png NAMA NAMA`. `atur` = nama `uniform` di berkas efeknya |
-| `kalimat_utuh` | `true` kalau pembukaannya sengaja dimulai dari awal kalimat, misalnya "seperti yang kita tahu, ...". Inti hook boleh diucapkan sampai detik 2, sebelum hook hilang |
+| `kalimat_utuh` | `true` kalau pembukaannya sengaja dimulai dari awal kalimat, misalnya "seperti yang kita tahu, ...". Inti hook boleh diucapkan sampai detik 2 |
 | `pancing` | `{"dari", "teks": ["baris 1", "baris 2"]}`, tampil di tempat hook sampai sebelum layar hitam |
 | `catatan` | alasan kalau ada bagian yang sengaja dikosongkan |
 | `orang_min` | bagian video yang harus memperlihatkan orangnya, 0 sampai 1, kalau brief memintanya. Contoh `0.85`. B-roll `penuh` dan `jauh` menguranginya, `belah` tidak |
@@ -109,7 +113,7 @@ Semua waktu memakai detik **video mentah**.
 
 - `penuh`: memenuhi layar, kamera mengikuti wajah. Pilihan utama.
 - `utuh`: kotak di tengah dengan latar buram. Untuk video yang sudah ada subtitlenya, atau wajah yang terlalu dekat. Tambah `{"area": [x, y, lebar, tinggi]}` kalau subtitle bawaannya terpotong. Pakai area sesempit mungkin supaya gambarnya besar.
-- `dua`: dua orang, atas dan bawah. `{"tengah": [0.25, 0.75], "y": 0.4}` = letak wajahnya. Baru boleh setelah detik 2.
+- `dua`: dua orang, atas dan bawah. `{"tengah": [0.25, 0.75], "y": 0.4}` = letak wajahnya. Baru boleh setelah detik 3.
 
 ### Podcast lebar tanpa subtitle
 

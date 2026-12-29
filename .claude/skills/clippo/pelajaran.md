@@ -20,7 +20,7 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 - B-roll wajib, harus video dan bukan foto, tapi jangan terlalu dekat.
 - Habis b-roll, zoom halus masuk ke orang yang bicara. Harus elegan dan tidak patah.
 - Perbandingan paling pas ditaruh saat orangnya sendiri sedang membandingkan, bukan selalu di detik terakhir.
-- Hook hilang tepat 2 detik. Tidak ada judul yang mengulang subtitle.
+- Hook hilang tepat **3 detik** (diubah pemilik dari 2 detik, 29 Desember 2026). Tidak ada judul yang mengulang subtitle.
 - Mata terbuka sejak detik 0. Menunduk atau melihat ke bawah juga dianggap merem: geser `mulai` ke awal kalimat berikutnya yang matanya terbuka.
 - Subtitle bawaan video jangan dihapus, cukup dirapikan.
 - Suara orangnya jangan diubah.

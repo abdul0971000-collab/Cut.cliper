@@ -68,7 +68,7 @@ def tabel(C, r, D):        # naskah yang enak dibaca: satu baris per kalimat
     for a, z, teks in sorted(baris):
         kena = lambda x, y: x < z - .05 and y > a + .05
         lihat = ['b-roll ' + b.get('isi', b['file'].split('/')[-1]) for b in C.get('broll', []) if kena(b['dari'] - m, b['sampai'] - m)] or ['orangnya']
-        tulis = (['hook'] if a < 2 and C.get('hook') else []) + [f"kartu {q['jenis']}: {', '.join(i['nama'] for i in q['isi'])}" for q in C['kartu'] if kena(q['dari'] - m, q['sampai'] - m)] + (['KATA BESAR'] if any(abs(b['a'] - a) < .001 and teks == ' '.join(t for _, t in b['isi']) for b in besar) else ['subtitle'])
+        tulis = (['hook'] if a < kartu.HOOK and C.get('hook') else []) + [f"kartu {q['jenis']}: {', '.join(i['nama'] for i in q['isi'])}" for q in C['kartu'] if kena(q['dari'] - m, q['sampai'] - m)] + (['KATA BESAR'] if any(abs(b['a'] - a) < .001 and teks == ' '.join(t for _, t in b['isi']) for b in besar) else ['subtitle'])
         L.append(f"| {a:.1f}-{z:.1f} | {teks} | {', '.join(lihat)} | {', '.join(tulis)} |")
     return f"Hook: {' / '.join(C.get('hook', []))}\n\n" + '\n'.join(L) + '\n'
 

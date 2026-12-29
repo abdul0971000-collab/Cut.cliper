@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from inti import ALAT, H, W, batas_pejam, beda, info, pembaca, periksa_mentah, utama
 from pindah import SAMPING, Pindah
 
-HOOK, R = 2.0, 48000                                    # hook hilang tepat di detik 2
+HOOK, R = 3.0, 48000                                    # hook hilang tepat di detik 3 (samakan dengan kartu.py)
 STABILO, HITAM, PUTIH = (214, 255, 58), (13, 16, 10), (255, 255, 255)
 # tempat aman tiap aplikasi: hook & subtitle (titik tengah), batas atas-bawah yang tidak tertutup tombol
 ZONA = {'tiktok': dict(hook=330, sub=1330, atas=150, bawah=1490), 'shorts': dict(hook=350, sub=1310, atas=170, bawah=1450), 'instagram': dict(hook=390, sub=1140, atas=270, bawah=1240)}
@@ -116,8 +116,8 @@ class Rakit:
         daftar = s.C.get('adegan') or [[s.m0, 'utuh' if wide and (s.C.get('punya_subtitle') or s.lebar > .6) else 'penuh']]      # wajah yang sudah sangat dekat jangan dipotong tegak
         s.adegan = [(round(s.det(a[0]) * F), a[1], a[2] if len(a) > 2 else {}) for a in daftar]; s.adegan[0] = (0, *s.adegan[0][1:])
         if any(a[1] not in ('penuh', 'utuh', 'dua') for a in s.adegan) or [a[0] for a in s.adegan] != sorted({a[0] for a in s.adegan}): sys.exit('adegan: [detik, "penuh"|"utuh"|"dua"], urut waktu')
-        if s.adegan[0][1] == 'dua' and 'hook' in s.C: sys.exit('Jangan buka dengan "dua": hook akan menutup wajah. Mulai "penuh" pada yang bicara, baru "dua" setelah detik 2')
-        if any(a[1] == 'dua' and a[0] < HOOK * F for a in s.adegan) and 'hook' in s.C: sys.exit('"dua" baru boleh setelah detik 2')
+        if s.adegan[0][1] == 'dua' and 'hook' in s.C: sys.exit('Jangan buka dengan "dua": hook akan menutup wajah. Mulai "penuh" pada yang bicara, baru "dua" setelah detik 3')
+        if any(a[1] == 'dua' and a[0] < HOOK * F for a in s.adegan) and 'hook' in s.C: sys.exit('"dua" baru boleh setelah detik 3')
         s.potong = sorted(set(s.baca['ganti']) | {a[0] for a in s.adegan if not a[2].get('lama')}); s.utuhkan = min(W0, H0 * op_lebar(s.C))
         s.fx, s.fy, s.ux = np.full(s.n0, W0 / 2.), np.full(s.n0, .36), np.full(s.n0, W0 / 2.)
         for a, b in zip(s.potong, s.potong[1:] + [s.n0]):
@@ -477,7 +477,7 @@ def jalan():
     if not 0 <= float(r.C.get('fokus') or 0) <= 1: sys.exit('fokus: 0 sampai 1')
     perlu = lambda k: r.C.get('fokus') or any(b['a'] - .2 <= k / F < b['z'] for b in blk)
     if sys.argv[2] == 'uji':
-        saat = {0, .3, 1., 1.95, 2.05, r.T - .1} | {x for a in r.potong for x in (a / F, a / F + .5)} | {f['a'] + (f['z'] - f['a']) * .6 for f in r.frasa} | {x for b in r.broll + r.besar for x in (b['a'] + .1, (b['a'] + b['z']) / 2, b['z'] - .1)} | {m / F for m, _ in r.tr}
+        saat = {0, .3, 1., HOOK - .05, HOOK + .05, r.T - .1} | {x for a in r.potong for x in (a / F, a / F + .5)} | {f['a'] + (f['z'] - f['a']) * .6 for f in r.frasa} | {x for b in r.broll + r.besar for x in (b['a'] + .1, (b['a'] + b['z']) / 2, b['z'] - .1)} | {m / F for m, _ in r.tr}
         lihat = sorted({min(r.N - 1, max(0, round(x * F))) for x in saat}); kol = 8; w, h = 270, 480; L = np.zeros((-(-len(lihat) // kol) * h, kol * w, 3), np.uint8)
         for k, src in enumerate(r.mentah()):
             m = topeng(r.susun(k, src), k in pindah or any(0 <= k - m < r.nlembut for m in r.sambung)) if topeng and perlu(k) else None

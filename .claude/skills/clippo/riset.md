@@ -2,6 +2,12 @@
 
 Terbaru di atas, simpan 7 hari terakhir saja. Hanya pola: tanpa nama akun pemilik, jumlah view, atau penghasilan. Yang belum terbukti ditulis "dugaan".
 
+**29 Desember 2026, hook 3 detik** (permintaan pemilik; 3 pencarian web dan 2 halaman diringkas)
+
+- TikTok sendiri menyarankan isi video diperkenalkan dalam 3 detik pertama. Tidak ada aturan resmi berapa lama tulisannya harus tampil; panduan pembuat konten menyebut 2 sampai 3 detik, 5 sampai 8 kata ([Skeepers](https://community.skeepers.io/blog/writing-text-hooks/)).
+- [OpusClip, dari 34.635 TikTok viral](https://www.opus.pro/blog/viral-tiktoks-first-3-seconds-2026): gambar pertama langsung menunjukkan isinya, satu perasaan saja, ada gerak di detik pertama, kata yang jelas (angka, tempat), dan ada janji. Mereka menjual alatnya, jadi ini petunjuk.
+- Pendapat sebaliknya: [Autoclip](https://autoclip.dev/blog/why-3-second-hooks-are-overrated) bilang hook saja tidak cukup, ceritanya juga harus dibangun. Baru cuplikannya yang dibaca.
+
 **29 Desember 2026, riset siang** (3 pencarian TikTok minggu ini lewat Firecrawl, 37 video, 4 sampul dilihat; videonya tidak ditonton)
 
 - **Ramai:** klip podcast perasaan. [124.688, 54 detik](https://www.tiktok.com/@s4antosobagas/video/7722674175202086162), captionnya cuma "semoga suatu hari", tapi akunnya sudah 69 ribu pengikut. [10.105, 51 detik](https://www.tiktok.com/@clipptalkme/video/7722443135665671445) dari 3.130 pengikut, captionnya "Hari ini kamu sedih, masih ada hari esok". Jadi 50 detik pun bisa ramai.

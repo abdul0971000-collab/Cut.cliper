@@ -68,7 +68,7 @@ Video yang **sudah punya subtitle** tidak memakai naskah kartu. Mulai dari `cont
 
 | Bagian | Isian |
 |---|---|
-| Hook 2 baris, hilang tepat di detik 2 | `hook` |
+| Hook 2 baris, hilang tepat di detik 3 | `hook` |
 | Zoom halus | otomatis, atau `zoom` |
 | Subtitle stabilo per kata | `kata`, `penting` |
 | B-roll **video** yang cocok dengan ucapan, tidak terlalu dekat | `broll` |
