@@ -2,6 +2,14 @@
 
 Terbaru di atas, simpan 7 hari terakhir saja. Hanya pola: tanpa nama akun pemilik, jumlah view, atau penghasilan. Yang belum terbukti ditulis "dugaan".
 
+**29 Desember 2026 malam, kenapa view mentok di ratusan** (permintaan pemilik; angka publik lewat Firecrawl, 20 sampul dan 95 komentar dibaca, videonya tidak ditonton)
+
+- **Ratusan view itu jatah uji yang biasa.** Klip Leo dari akun kecil lain di hasil pencarian: tengahnya sekitar 300, paling tinggi 618. Akun dengan 2.900 pengikut pun video terbarunya 177 sampai 577.
+- **Pengikut bukan penentunya.** Akun 32 pengikut ([elzz951](https://www.tiktok.com/@elzz951), klip bayi lucu) punya video 34 ribu, 12 ribu, dan 7 ribu. Di akun yang sama, video dengan 24 suka dan 2,4 kali dibagikan tiap 100 view tembus ribuan; yang sukanya di bawah 16 berhenti di 113 sampai 308.
+- **Yang tembus dari Leo menjawab masalah penontonnya sendiri**, bukan bercerita tentang Leo: "Ternyata! Ini fitur TikTok yang bikin konten naik walau videonya jelek" ([684 ribu, 29 detik](https://www.tiktok.com/@getsclipp/video/7721901627040386322)), "Rahasia di balik view yang stuck di angka 200" ([235 ribu, 52 detik](https://www.tiktok.com/@getsclipp/video/7720045235560074514)). Komentarnya ribuan pemula yang view-nya juga sepi.
+- **Dibantah data:** gambar gelap (yang 684 ribu gelap), topik dunia konten (tiga yang paling ramai semuanya dunia konten), dan gaya edit (akun yang sama, gaya yang sama, video lain cuma 325). Yang beda janjinya: satu jawaban yang jelas untuk satu masalah.
+- Keberuntungan tetap besar: tiga yang meledak dari 108 video.
+
 **29 Desember 2026, kenapa akun kecil lain bisa ramai** (permintaan pemilik; 10 video per akun dari 3 akun, videonya tidak ditonton)
 
 - Yang ramai cuma sebagian kecil, sisanya sama sepinya. [getsclipp](https://www.tiktok.com/@getsclipp), 108 video: tiga yang disematkan 671, 389, dan 231 ribu, tapi 7 video terbarunya 165 sampai 412. [clippo.renntzy](https://www.tiktok.com/@clippo.renntzy), 481 video: satu 126 ribu, 7 terbarunya 45 sampai 218. [starrynightsss28](https://www.tiktok.com/@starrynightsss28), 117 video: 532, 471, dan 121 ribu, yang lain ada yang cuma 458 sampai 604.
