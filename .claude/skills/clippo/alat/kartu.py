@@ -37,17 +37,27 @@ sela = lambda uk: 1.55 * (lebar('n n', uk) - lebar('nn', uk))
 panjang = lambda ws, uk: sum(lebar(w[2].strip('.,…"'), uk) for w in ws) + sela(uk) * (len(ws) - 1)
 
 
+def letak(C):       # "sub_y" 1340 sampai 1420: subtitle bertumpuk turun, untuk wajah dekat yang dagunya rendah
+    global Y, YS
+    Y = C.get('sub_y', 1340) if C.get('susun') else 1340; YS = Y + 56
+
+
 def kata_isian(C, folder):      # [mulai, selesai, kata] dalam detik video jadi, ejaan sudah dibetulkan
-    m0 = C.get('mulai', 0); k = C.get('kata', []); k = json.load(open(os.path.join(folder, k), encoding='utf-8')) if isinstance(k, str) else k; g = {a.lower(): b for a, b in C.get('ganti_kata', {}).items()}
+    letak(C); m0 = C.get('mulai', 0); k = C.get('kata', []); k = json.load(open(os.path.join(folder, k), encoding='utf-8')) if isinstance(k, str) else k; g = {a.lower(): b for a, b in C.get('ganti_kata', {}).items()}
     return [[max(0, a - m0), b - m0, g.get(x.strip('.,!?…"').lower(), x)] for a, b, x in sorted(k) if m0 - .05 <= a < (C.get('selesai') or 1e9) and g.get(x.strip('.,!?…"').lower(), x)]
 
 
 def tumpuk(C, folder, T):
-    """Subtitle bertumpuk: kecil, BESAR, kecil. "susun": [["kecil di atas", "BESAR", "kecil di bawah"], ...] berurutan, semua kata yang diucapkan harus masuk."""
+    """Subtitle bertumpuk: kecil, BESAR, kecil. "susun": [["kecil di atas", "BESAR", "kecil di bawah"], ...] berurutan, semua kata yang diucapkan harus masuk.
+    "=Nama" di baris atas = keterangan yang menetap selama barisnya berganti, tidak perlu diucapkan lagi (nama barang di daftar)."""
     K = kata_isian(C, folder); habis = T - C.get('ekor', .5) - EKOR; n = 0; out = []
     for tiga in C['susun']:
         B = []
         for j, teks in enumerate(tiga):
+            if teks.startswith('='):
+                uk = 58
+                while lebar(teks[1:], uk) > LEBAR: uk -= 2
+                B.append(dict(j=j, uk=uk, tetap=True, kata=[(0, teks[1:])])); continue
             ws = teks.split()
             for w in ws:
                 if n >= len(K) or polos(K[n][2]) != polos(w): sys.exit(f'susun: "{w}" tidak cocok dengan ucapan "{K[n][2] if n < len(K) else "(habis)"}"')
@@ -56,9 +66,9 @@ def tumpuk(C, folder, T):
                 uk = 124 if j == 1 else 58; isi = [w.upper() if j == 1 else w for w in ws]
                 while sum(lebar(w.strip('.,'), uk) for w in isi) + sela(uk) * (len(isi) - 1) > LEBAR: uk -= 2
                 B.append(dict(j=j, uk=uk, kata=[(K[n - len(ws) + i][0] - .04, w.strip('.,')) for i, w in enumerate(isi)]))
-        out.append(dict(a=max(0, B[0]['kata'][0][0]), isi=B, u=K[n - 1][1], kata=K[n - sum(len(b['kata']) for b in B):n], kartu=None))
+        ucap = [b for b in B if not b.get('tetap')]; out.append(dict(a=max(0, ucap[0]['kata'][0][0]), isi=B, u=K[n - 1][1], kata=K[n - sum(len(b['kata']) for b in ucap):n], kartu=None, tetap=next((b['kata'][0][1] for b in B if b.get('tetap')), None)))
     if n < len(K): sys.exit(f'susun: belum memuat "{" ".join(k[2] for k in K[n:])}"')
-    for i, b in enumerate(out): b['z'] = min(habis, out[i + 1]['a'] if i + 1 < len(out) else habis, b['u'] + .7)
+    for i, b in enumerate(out): b['z'] = min(habis, out[i + 1]['a'] if i + 1 < len(out) else habis, b['u'] + (1.2 if b['tetap'] and i + 1 < len(out) and out[i + 1]['tetap'] == b['tetap'] else .7))
     return out
 
 
@@ -126,7 +136,7 @@ def periksa_kartu(C, folder):       # -> daftar masalah
             if q.get('jenis') == 'pilihan' and i.get('ikon') not in IKON: salah.append(f"{nama}: ikon \"{i.get('ikon')}\" tidak ada. Pilih: {', '.join(IKON)}")
             if lebar(i.get('nama', ''), 38) > (330 if len(isi) < 3 else 236): salah.append(f"{nama}: nama \"{i.get('nama')}\" kepanjangan")
     if C.get('susun') and (C.get('besar') or C.get('kartu')): salah.append('"susun" tidak bisa bersama "besar" atau "kartu"')
-    if C.get('sub_y', Y) != Y: salah.append(f'sub_y harus {Y} untuk gaya kartu')
+    if not 1340 <= C.get('sub_y', 1340) <= (1420 if C.get('susun') else 1340): salah.append('sub_y harus 1340 untuk gaya kartu. Dengan "susun" boleh sampai 1420')
     for k in ('punya_subtitle', 'banding', 'label', 'ajakan'):
         if C.get(k): salah.append(f'"{k}" belum bisa bersama gaya kartu. Hapus "{k}", atau hapus "kartu" dan pakai rakit.py')
     if C.get('angka'): salah.append('"angka" belum bisa dipakai bersama kartu. Tulis angkanya di "besar"')
@@ -170,14 +180,16 @@ def halaman(C, folder, T):
             t = max(a, S[j]); d = max(.04, min(.17, S[j + 1] - t - .004)) if j + 1 < len(S) else .17
             if j or masuk: J.append(f"tl.to('#{id}s',{{'--x':'{q - pad:.1f}px','--w':'{l + 2 * pad:.1f}px',duration:{d:.3f},ease:'power2.inOut'}},{t:.3f});")
         J.append(f"tl.to('#{id}i',{{opacity:0,duration:.09,ease:'power1.in'}},{z - .09:.3f});")
-    for n, b in enumerate(tumpuk(C, folder, T) if C.get('susun') else []):       # kecil, BESAR, kecil. Yang besar selalu di tinggi yang sama
-        s = ''; tb = next((q['uk'] for q in b['isi'] if q['j'] == 1), 100)
+    TP = tumpuk(C, folder, T) if C.get('susun') else []
+    for n, b in enumerate(TP):       # kecil, BESAR, kecil. Yang besar selalu di tinggi yang sama
+        s = ''; tt = b['tetap']; lanjut = bool(tt) and n and TP[n - 1]['tetap'] == tt; terus = bool(tt) and n + 1 < len(TP) and TP[n + 1]['tetap'] == tt; tb = 124 if tt else next((q['uk'] for q in b['isi'] if q['j'] == 1), 100)
         for q in b['isi']:
             sp = sela(q['uk']); L = [lebar(w, q['uk']) for _, w in q['kata']]; x = 540 - (sum(L) + sp * (len(L) - 1)) / 2; y = YS + (0 if q['j'] == 1 else (q['j'] - 1) * (tb * .5 + 47)); h = round(q['uk'] * 1.3)
             for i, ((t, w), l) in enumerate(zip(q['kata'], L)):
-                d = f"t{n}{q['j']}{i}"; s += f'<span id="{d}" class="{"tb" if q["j"] == 1 else "tk"}" style="left:{x:.1f}px;top:{y - h / 2:.1f}px;height:{h}px;line-height:{h}px;font-size:{q["uk"]}px">{e(w)}</span>'; x += l + sp
-                J.append(f"tl.fromTo('#{d}',{{opacity:0,{'scale:.78' if q['j'] == 1 else 'y:12'}}},{{opacity:1,{'scale:1' if q['j'] == 1 else 'y:0'},duration:{.26 if q['j'] == 1 else .16},ease:'{'back.out(1.7)' if q['j'] == 1 else 'power2.out'}'}},{max(b['a'], t):.3f});")
-        H.append(f'<div class="clip tm" data-start="{b["a"]:.3f}" data-duration="{b["z"] - b["a"]:.3f}" data-track-index="4"><div id="tm{n}">{s}</div></div>'); J.append(f"tl.to('#tm{n}',{{opacity:0,duration:.09,ease:'power1.in'}},{b['z'] - .09:.3f});")
+                d = f"t{n}{q['j']}{i}"; diam = q.get('tetap') and lanjut; s += f'<span id="{d}" class="{"tb" if q["j"] == 1 else "tk"}" style="left:{x:.1f}px;top:{y - h / 2:.1f}px;height:{h}px;line-height:{h}px;font-size:{q["uk"]}px">{e(w)}</span>'; x += l + sp
+                if terus and not q.get('tetap'): J.append(f"tl.to('#{d}',{{opacity:0,duration:.09,ease:'power1.in'}},{b['z'] - .09:.3f});")
+                if not diam: J.append(f"tl.fromTo('#{d}',{{opacity:0,{'scale:.78' if q['j'] == 1 else 'y:12'}}},{{opacity:1,{'scale:1' if q['j'] == 1 else 'y:0'},duration:{.26 if q['j'] == 1 else .16},ease:'{'back.out(1.7)' if q['j'] == 1 else 'power2.out'}'}},{max(b['a'], t):.3f});")
+        H.append(f'<div class="clip tm" data-start="{b["a"]:.3f}" data-duration="{b["z"] - b["a"]:.3f}" data-track-index="4"><div id="tm{n}">{s}</div></div>'); J.append('' if terus else f"tl.to('#tm{n}',{{opacity:0,duration:.09,ease:'power1.in'}},{b['z'] - .09:.3f});")
     if C.get('pancing'):       # ajakan penasaran di detik-detik terakhir, di tempat hook
         a = C['pancing']['dari'] - m0; z = T - C.get('ekor', .5) - EKOR; t1, t2 = C['pancing']['teks']
         H.append(f'<div class="clip pc" data-start="{a:.3f}" data-duration="{z - a:.3f}" data-track-index="9"><div id="pcb"><div class="h1">{e(t1)}</div><div class="h2">{e(t2)}</div></div></div>'); J.append(f"tl.fromTo('#pcb',{{opacity:0,y:26}},{{opacity:1,y:0,duration:.35,ease:'power3.out'}},{a:.3f}); tl.to('#pcb',{{opacity:0,duration:.1,ease:'power1.in'}},{z - .1:.3f});")

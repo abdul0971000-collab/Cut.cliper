@@ -51,7 +51,7 @@ def cek(berkas, D):
             m0 = None
         if merem: m0 = k if m0 is None else m0; z0 = k
     catat('Mata terbuka', not lama, ', '.join(f'{a / F:.2f}-{b / F:.2f}' for a, b in lama) or 'hanya kedip biasa', 'tutup dengan b-roll atau jangan pakai bagian itu')
-    lihat = 1 - sum(b['z'] - b['a'] for b in r.broll if b['bentuk'] != 'belah') / r.T; catat('Orangnya cukup terlihat', lihat >= C.get('orang_min', .8), f'{lihat:.0%}', f"minimal {C.get('orang_min', .8):.0%}, kurangi b-roll"); catat('Ada b-roll', bool(r.broll), f'{len(r.broll)} potong', 'b-roll wajib, berupa video')
+    lihat = 1 - sum(b['z'] - b['a'] for b in r.broll if b['bentuk'] != 'belah') / r.T; catat('Orangnya cukup terlihat', lihat >= C.get('orang_min', .8), f'{lihat:.0%}', f"minimal {C.get('orang_min', .8):.0%}, kurangi b-roll"); catat('Ada b-roll', bool(r.broll) or 'broll' in C.get('catatan', ''), f'{len(r.broll)} potong', 'b-roll wajib, berupa video. Kalau pemilik atau brief tidak mau, tulis alasannya di "catatan" dengan kata broll')
     s = kartu.baris(C, D, r.T); p = [f"{' '.join(w[2] for w in q['kata'])} ({q['z'] - q['a']:.2f})" for q in s if q['z'] - q['a'] < .3]; catat('Subtitle sempat dibaca', not p, f'{len(s)} baris', '; '.join(p) + '. Buang tanda baca supaya menyatu dengan baris sebelah')
     m = C.get('mulai', 0); hilang = []
     for b in C.get('besar', []): ada = {kartu.polos(x) for x in b['teks'].split()}; hilang += [w[2] for w in kartu.kata_isian(C, D) if b['dari'] - m - .06 <= w[0] < b['sampai'] - m - .06 and kartu.polos(w[2]) not in ada]

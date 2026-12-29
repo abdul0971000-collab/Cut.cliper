@@ -110,8 +110,8 @@ Dari rekaman layar brief, 29 Desember 2026. Akunnya **CLIPER.DAVID** (isinya mem
 | Panjang | 15 sampai 60 detik |
 | Isi | hanya Leo membahas parfum: ulasan, campur parfum, rekomendasi. Pakai bahan yang disediakan |
 | Hook | hanya di 5 detik pertama |
-| Tag | akun Leo Giovanni **dan** akun Leo racunin skincare |
-| Hashtag | yang wajib ada di tab "Sumber dan Bahan Video" (belum terlihat). Hashtag campaign lain **tidak boleh**, termasuk punya Leo umum. Hashtag topik dan FYP boleh |
+| Tag | `@leo_giovannii` **dan** `@racuninskincare` |
+| Hashtag | `#RacuninSkincare #LeoRacuninSkincare #RekomendasiParfumLeo` (terlihat di sekitar 10 klip peserta lain; daftar resminya di tab "Sumber dan Bahan Video" belum terlihat, jadi minta pemilik mencocokkan). Hashtag campaign lain **tidak boleh**, termasuk punya Leo umum. Hashtag topik dan FYP boleh |
 | Syarat ajukan | minimal 1.000 view, suka 0,5%, akun minimal 10 pengikut, dibuat selama masa campaign |
 | Sesudah tayang | video dan hashtag tidak diubah atau dihapus 180 hari |
 | Ajakan di akhir | tidak diminta |
@@ -120,4 +120,8 @@ Dari rekaman layar brief, 29 Desember 2026. Akunnya **CLIPER.DAVID** (isinya mem
 
 Kesan yang dibangun: Leo paham aroma, bisa menjelaskan karakternya, dan menyarankan sesuai kebutuhan orang.
 
-Bahannya sudah tegak 1080x1920, 60 gambar per detik, bersih tanpa tulisan, dan sudah dipotong-potong dari sananya.
+Bahannya sudah tegak 1080x1920, 60 gambar per detik, bersih tanpa tulisan, dan sudah dipotong-potong dari sananya. Jadi catat setiap potongan bawaan di `adegan` (`[detik, "penuh"]`), `"sambung": []`, `"sambung_saja": true`; kalau tidak, kameranya bisa bergeser ke samping.
+
+**Memilih bahan:** semua bahan pernah tayang di akun Leo. Lihat dulu mana yang aslinya paling ramai dan paling banyak disimpan (Firecrawl `tiktok/user-videos`), lalu cari apakah sudah ada peserta yang memotongnya. Klip peserta yang paling meledak justru **cerita**, bukan ulasan. Buang bagian "tunggu part 2" di akhir.
+
+**Daftar barang** (satu parfum, tiga kata): dengarkan ulang tiap barang satu per satu. Alat pendengar pernah melewatkan satu kata, padahal jarinya jelas menghitung sampai tiga.
