@@ -100,3 +100,24 @@ Dilihat di rekaman yang sama; suaranya tidak terekam, isinya dari subtitle dan g
 ## Campaign Emir Parengkuan: tidak kita kerjakan
 
 Dari rekaman layar brief, 29 Desember 2026. Brief-nya menulis **"DILARANG Menggunakan AI/Opus Clip editing software"**, jadi klipnya tidak boleh kita edit. Pemilik diberi tahu, dan tidak ada cara mengakalinya. Kalau pemilik mau ikut, mengeditnya sendiri, atau tanya dulu ke admin Clippo.
+
+## Campaign Leo Giovanni Parfum
+
+Dari rekaman layar brief, 29 Desember 2026. Akunnya **CLIPER.DAVID** (isinya memang hanya Leo). Tidak ada larangan AI di Do dan Don't.
+
+| Hal | Ketentuan |
+|---|---|
+| Panjang | 15 sampai 60 detik |
+| Isi | hanya Leo membahas parfum: ulasan, campur parfum, rekomendasi. Pakai bahan yang disediakan |
+| Hook | hanya di 5 detik pertama |
+| Tag | akun Leo Giovanni **dan** akun Leo racunin skincare |
+| Hashtag | yang wajib ada di tab "Sumber dan Bahan Video" (belum terlihat). Hashtag campaign lain **tidak boleh**, termasuk punya Leo umum. Hashtag topik dan FYP boleh |
+| Syarat ajukan | minimal 1.000 view, suka 0,5%, akun minimal 10 pengikut, dibuat selama masa campaign |
+| Sesudah tayang | video dan hashtag tidak diubah atau dihapus 180 hari |
+| Ajakan di akhir | tidak diminta |
+
+**Jangan:** membuat Leo terlihat buruk, hook menyerang, membandingkan atau menjatuhkan orang atau merek lain, isu negatif, SARA, bot, video clipper lain, edukator affiliate lain, keluar dari topik parfum. Jadi bagian "pilih satu buang satu", "wangi aneh", dan "dijauhin teman" tidak dipakai.
+
+Kesan yang dibangun: Leo paham aroma, bisa menjelaskan karakternya, dan menyarankan sesuai kebutuhan orang.
+
+Bahannya sudah tegak 1080x1920, 60 gambar per detik, bersih tanpa tulisan, dan sudah dipotong-potong dari sananya.
