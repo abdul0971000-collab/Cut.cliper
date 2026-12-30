@@ -2,6 +2,13 @@
 
 Terbaru di atas, simpan 7 hari terakhir saja. Hanya pola: tanpa nama akun pemilik, jumlah view, atau penghasilan. Yang belum terbukti ditulis "dugaan".
 
+**30 Desember 2026, suara di animasi TikTok Indonesia** (permintaan pemilik; tanpa pencarian TikTok baru, lewat WebSearch dan daftar video akun; suara 5 video diukur dan 3 disalin sebagian jadi teks oleh program, tidak didengar telinga)
+
+- **Contoh utama:** animasi 3D [Kacaurus](https://www.tiktok.com/@kacaurus), [24 juta view](https://www.tiktok.com/@kacaurus/video/7708648614410669318). Yang bercerita tokohnya sendiri, pakai "gue", bukan narator dari luar. Tokoh lain (ibu kantin, kakak) punya suara masing-masing. Tokoh utama 66 sampai 80 persen bicara, suara berganti tiap 7 sampai 19 detik.
+- **Mulainya:** suara masuk di 0,03 sampai 0,3 detik, kalimat pertama langsung kejadian: "Gue lagi buka pintu kamar gue sendiri, pas ada yang bilang dari dalem".
+- **Ukuran suara:** 2,3 sampai 2,7 kata per detik, jeda sekitar setengah detik. Cowok 126 sampai 134 Hz, cewek 240 sampai 290 Hz. Nada naik-turun 8 sampai 12 setengah nada; di bawah 6 terdengar seperti membaca (dugaan).
+- **Jangan ditiru:** suara, tokoh, dan cerita mereka. Yang diambil cuma cara bercerita.
+
 **30 Desember 2026, klip parfum Leo** (jatah 3 pencarian TikTok hari ini sudah dipakai dini hari untuk topik parfum, jadi tidak dicari ulang; caption, angka, dan sebagian sampul dibaca, videonya tidak ditonton)
 
 - **Ramai:** satu klip cerita Leo soal awal mula membuat parfum, [159.668, 80 detik](https://www.tiktok.com/@king.f.cliping/video/7703236830459727105) dari 65 pengikut, sekitar 6,5 suka tiap 100 view. **Sepi:** 6 klip campaign yang sama di satu pencarian, dari akun 17 sampai 175 pengikut, 386 sampai 2.172 view, captionnya menawarkan rekomendasi atau cuma hashtag.
