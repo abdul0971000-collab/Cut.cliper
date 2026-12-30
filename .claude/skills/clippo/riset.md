@@ -4,7 +4,7 @@ Terbaru di atas, simpan 7 hari terakhir saja. Hanya pola: tanpa nama akun pemili
 
 **30 Desember 2026, klip parfum Leo** (jatah 3 pencarian TikTok hari ini sudah dipakai dini hari untuk topik parfum, jadi tidak dicari ulang; caption, angka, dan sebagian sampul dibaca, videonya tidak ditonton)
 
-- **Ramai:** satu klip cerita Leo soal awal mula membuat parfum, [159.668, 80 detik](https://www.tiktok.com/@king.f.cliping/video/7703236830459727105) dari 65 pengikut, sekitar 6,5 suka tiap 100 view. **Sepi:** 7 klip campaign yang sama dari akun 17 sampai 175 pengikut, 386 sampai 2.172 view, captionnya menawarkan rekomendasi atau cuma hashtag.
+- **Ramai:** satu klip cerita Leo soal awal mula membuat parfum, [159.668, 80 detik](https://www.tiktok.com/@king.f.cliping/video/7703236830459727105) dari 65 pengikut, sekitar 6,5 suka tiap 100 view. **Sepi:** 6 klip campaign yang sama di satu pencarian, dari akun 17 sampai 175 pengikut, 386 sampai 2.172 view, captionnya menawarkan rekomendasi atau cuma hashtag.
 - **Di akun asalnya**, video parfum yang paling banyak disimpan memberi penonton cara gampang memilih: [satu parfum tiga kata, 308.867](https://www.tiktok.com/@racuninskincare/video/7690543217670212885), 1.899 disimpan. Dua video 1,1 dan 1,2 juta sukanya cuma 0,2 tiap 100 view; dugaan: dibantu iklan, jangan dicontoh.
 - **Dugaan:** cerita dan perasaan mengalahkan ulasan barang. Baru satu klip yang meledak, jadi belum terbukti.
 - **Diubah di video berikutnya, untuk pemilih klip:** pilih bagian Leo bercerita tentang hidupnya lewat parfum, bukan daftar produk. Calon hook, isinya diucapkan di klip Proust Effect: "KENAPA WANGI PARFUM / BIKIN KEINGET MASA LALU?", "CIUM INI, / LANGSUNG INGET BANGKOK", "SATU PARFUM, / SATU FASE HIDUP".
