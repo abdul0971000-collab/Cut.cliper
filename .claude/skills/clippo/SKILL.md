@@ -19,6 +19,7 @@ Bicara ke pemilik: bahasa Indonesia, pendek, tanpa istilah teknis. Ia hanya puny
 | Alat CapCut, "bikin lebih halus" | `capcut.md` |
 | Meja edit, website editing, tambah efek atau template di situ | `meja.md` |
 | HyperFrames, efek kartu dan daftar untuk video produk | `hyperframes.md` |
+| Animasi 3D, tokoh 3D, dengar bunyi, bersihkan suara | `animasi.md` |
 | Cek view harian, jadwal harian | `harian.md` |
 | Foto statistik, "riset", "mana yang rame", jadwal mingguan | `mingguan.md` |
 | Jadwal riset siang | `tim.md` nomor 1 sampai 9, catat di `riset.md` |
