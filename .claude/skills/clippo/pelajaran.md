@@ -38,6 +38,13 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 
 ## Hari ke hari
 
+**31 Desember 2026, klip parfum pertama dinilai (umur 30 jam).**
+
+- Fakta: sepi, setara klip tips TikTok, di bawah klip soal kerja, uang, dan perasaan. Sukanya sekitar 3 tiap 100 view, belum ada yang membagikan atau menyimpan.
+- Fakta: isinya daftar. Sejak detik 7 sampai habis Leo menyebut nama parfum satu per satu dengan tiga kata sifat, tanpa cerita. Grafik per detiknya belum ada, jadi detik orang pergi belum diketahui.
+- Dugaan: daftar barang tidak membuat orang merasa diwakili. Ini cocok dengan catatan riset 30 Desember: klip parfum yang meledak adalah cerita, enam klip rekomendasi dari campaign yang sama sepi. Baru satu video kita, jadi belum terbukti.
+- **Tidak ada perubahan baru.** Belum ada video lain yang tayang sesudah urutan topik diubah, jadi perubahan 30 Desember belum bisa dinilai. Klip parfum berikutnya tetap memakai aturan yang sudah ada di `riset.md`: Leo bercerita, bukan membaca daftar.
+
 **30 Desember 2026, urutan topik dinilai (18 video sejak awal Desember).**
 
 - Fakta: tiga klip tips TikTok yang tayang sesudah aturan "tips TikTok dulu" semuanya sepi. View rata-ratanya sekitar sepertiga dari klip soal kerja, uang, dan perasaan di akun yang sama.
