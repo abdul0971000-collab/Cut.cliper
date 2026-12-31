@@ -214,18 +214,18 @@ class Rakit:
     def _hook(s):
         s.hook = None
         if 'hook' not in s.C: return
-        *a, b = s.C['hook']; a = a[0] if a else ''; L = 900; u1, u2 = 74 if a else 0, 104       # satu baris = hanya baris yang distabilo
-        while a and huruf(u1).getlength(a) > L: u1 -= 2
+        *a, b = s.C['hook']; L = 900; u1, u2 = 74 if a else 0, 104       # baris terakhir distabilo, yang lain polos. Empat baris: baris 2 kuning
+        while a and max(huruf(u1).getlength(x) for x in a) > L: u1 -= 2
         while huruf(u2).getlength(b) > L - u2 * .5: u2 -= 2
-        s.hook_h = u1 * 1.35 + u2 * 1.45; m = [q for q in (s.muka_jadi(k) for k in range(0, min(s.n0, round(HOOK * float(s.fps))), 6)) if q]; y = s.C.get('hook_y')
+        s.hook_h = u1 * 1.35 * len(a) + u2 * 1.45; m = [q for q in (s.muka_jadi(k) for k in range(0, min(s.n0, round(HOOK * float(s.fps))), 6)) if q]; y = s.C.get('hook_y')
         if y is None:           # di atas rambut kalau muat, kalau tidak di dahi. Tidak pernah menutup mata
             y = s.z['hook']
             if s.bentuk(0)[1] == 'utuh': y = s.z['atas'] + s.hook_h / 2      # tepat di atas kotak video
             elif m:
                 rambut, mata = min(q[0] for q in m) - 50, min(q[1] for q in m) - 75; t0, h2 = s.z['atas'], s.hook_h / 2
                 y = min(y, rambut - h2) if rambut - t0 >= s.hook_h else mata - h2 if mata - t0 >= s.hook_h - 40 else s.sub_y - 170 - h2
-        s.hook_y = float(y); p1 = tulis(a, u1, PUTIH)[0] if a else Image.new('RGBA', (2, 2)); f = huruf(u2); w = int(f.getlength(b) + u2 * .5); p2 = coret(w, int(u2 * 1.32), benih=3); ImageDraw.Draw(p2).text((w / 2, p2.height / 2), b, font=f, fill=HITAM + (255,), anchor='mm')
-        s.hook = (pra(p1), s.hook_y - s.hook_h / 2 + u1 * .68, pra(p2), s.hook_y + s.hook_h / 2 - u2 * .72)
+        s.hook_y = float(y); P = [tulis(x, u1, STABILO if len(a) == 3 and n == 1 else PUTIH)[0] for n, x in enumerate(a)]; j = round(u1 * 1.35); p1 = P[0] if len(P) == 1 else Image.new('RGBA', (max([x.width for x in P] or [2]), max([x.height for x in P] or [2]) + j * max(0, len(P) - 1))); [p1.alpha_composite(x, ((p1.width - x.width) // 2, n * j)) for n, x in enumerate(P) if len(P) > 1]; f = huruf(u2); w = int(f.getlength(b) + u2 * .5); p2 = coret(w, int(u2 * 1.32), benih=3); ImageDraw.Draw(p2).text((w / 2, p2.height / 2), b, font=f, fill=HITAM + (255,), anchor='mm')
+        s.hook = (pra(p1), s.hook_y - s.hook_h / 2 + u1 * .68 + j * max(0, len(a) - 1) / 2, pra(p2), s.hook_y + s.hook_h / 2 - u2 * .72)
 
     # --- b-roll dan transisi ---
     def _sisipan(s):

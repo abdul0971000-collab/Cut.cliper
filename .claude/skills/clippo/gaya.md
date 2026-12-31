@@ -7,7 +7,7 @@ Gaya milik sendiri. Cirinya: kata yang sedang diucapkan **distabilo hijau-kuning
 | Warna ciri | Stabilo `#D6FF3A`, tulisan hitam di atasnya. Tidak memakai merah |
 | Huruf | Plus Jakarta Sans tebal |
 | Subtitle | Bertumpuk rapi di tengah bawah: baris atas **kecil**, tengah **BESAR** warna stabilo, bawah **kecil**. Yang besar selalu di tinggi yang sama. Isian `susun` |
-| Hook | KAPITAL, **satu baris** distabilo, 3 sampai 5 kata. Dua baris (baris 1 putih) hanya kalau tidak muat; maksimal 8 kata |
+| Hook | KAPITAL, **3 atau 4 baris pendek**, 2 sampai 4 kata per baris, paling banyak 12 kata. Baris terakhir distabilo; kalau 4 baris, baris 2 kuning |
 | Zoom | Maju pelan **satu arah**, 2% per detik. Tidak pernah mundur lagi, tidak menyentak, **tidak bergeser ke samping**. Ulang dari awal hanya di balik b-roll (otomatis) |
 | B-roll | Wajib **video, bukan foto**. 1,5 sampai 3 detik, tepat saat bendanya disebut, gambarnya **diambil dari jauh** |
 | Masuk dan keluar b-roll | Efek dari GL Transitions, isian `pindah`. Bawaan: `BokehDissolve` (memburam lalu tajam lagi, seperti kamera mencari fokus). **Tidak boleh yang menggeser, menyapu, atau menggoyang gambar ke samping** (otomatis ditolak) |
@@ -63,8 +63,9 @@ Sumber: 10 klip podcast teratas TikTok Indonesia, tiga bulan sampai 25 Desember 
 
 Aturan:
 
-- **Utamakan satu baris** (permintaan pemilik, 31 Desember 2026: jangan dua baris terus, jadi kurang jelas). Pola dua baris di atas dipadatkan jadi satu kalimat pendek.
-- Maksimal 8 kata. Hook asli di atas lebih panjang karena tampil lama; punya kita hilang di detik 3, jadi harus terbaca dua kali dalam 3 detik.
+- **Pakai 3 atau 4 baris** (permintaan pemilik, 1 Januari 2027). Jangan selalu dua baris. Pola dua baris di atas dipanjangkan: dua baris pertama keadaan yang dikenal penonton, dua baris terakhir hal yang tidak disangka, tanpa membocorkan jawabannya.
+- Contoh yang ramai: [PANTES STUCK DI / 200 VIEW / TERNYATA GA PERNAH / NGECEK BAGIAN INI](https://www.tiktok.com/@clippo.renntzy/video/7718809467197852946), 136 ribu view. Satu contoh, jadi petunjuk, bukan jaminan.
+- Paling banyak 12 kata, supaya terbaca sekali dalam 3 detik. Sebelum menulis hook, lihat dulu hook klip yang sedang ramai, lalu beri pemilik satu pilihan utama dan satu cadangan.
 - Isinya benar-benar ada di klip. Jangan mengarang nama, sifat, atau angka.
 - Tidak menyalin kalimat pertama subtitle. Setelah hook hilang, tidak ada judul lain yang mengulang subtitle.
 - Kalimat pertama yang diucapkan juga harus kuat: beberapa klip teratas langsung dibuka dengan ucapan, tanpa judul.

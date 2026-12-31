@@ -140,7 +140,7 @@ def periksa_kartu(C, folder):       # -> daftar masalah
     for k in ('punya_subtitle', 'banding', 'label', 'ajakan'):
         if C.get(k): salah.append(f'"{k}" belum bisa bersama gaya kartu. Hapus "{k}", atau hapus "kartu" dan pakai rakit.py')
     if C.get('angka'): salah.append('"angka" belum bisa dipakai bersama kartu. Tulis angkanya di "besar"')
-    if C.get('hook') and (len(C['hook']) not in (1, 2) or muat_hook(C["hook"]) < .88): salah.append('hook: satu baris (dua hanya kalau tidak muat), dan muat di layar')
+    if C.get('hook') and (not 1 <= len(C['hook']) <= 4 or muat_hook(C["hook"]) < .88): salah.append('hook: 3 atau 4 baris pendek (paling banyak 4), dan muat di layar')
     return salah
 
 
@@ -214,7 +214,7 @@ def halaman(C, folder, T):
     for n, b in enumerate(x for x in C.get('broll', []) if C.get('hook') and x.get('bentuk', 'penuh') == 'penuh' and x['dari'] - m0 < HOOK - .3):       # b-roll terang di belakang hook: bayangan tipis di atas, ikut hilang bersama hook
         a, z = max(0, b['dari'] - m0), min(b['sampai'] - m0, HOOK); H.append(f'<div class="clip gatas" data-start="{a:.3f}" data-duration="{z - a:.3f}" data-track-index="10"><i id="ga{n}"></i></div>'); J.append(f"tl.to('#ga{n}',{{opacity:1,duration:.2,ease:'none'}},{a + .04:.3f}); tl.to('#ga{n}',{{opacity:0,duration:.25,ease:'none'}},{z - .26:.3f});")
     if C.get('hook'):
-        H.append(f'<div id="hook" class="clip" data-start="0" data-duration="{HOOK:g}" data-track-index="2"><div id="hookb">{"".join(f'<div class="h1" style="font-size:{70 * muat_hook(C["hook"]):.1f}px">{e(x)}</div>' for x in C["hook"][:-1])}<div class="h2" style="font-size:{68 * muat_hook(C["hook"]):.1f}px">{e(C["hook"][-1])}<i class="kilau" id="kil"></i></div></div></div>')
+        H.append(f'<div id="hook" class="clip" data-start="0" data-duration="{HOOK:g}" data-track-index="2"><div id="hookb">{"".join(f'<div class="h1" style="font-size:{70 * muat_hook(C["hook"]):.1f}px{";color:#d6ff3a" if len(C["hook"]) == 4 and n == 1 else ""}">{e(x)}</div>' for n, x in enumerate(C["hook"][:-1]))}<div class="h2" style="font-size:{68 * muat_hook(C["hook"]):.1f}px">{e(C["hook"][-1])}<i class="kilau" id="kil"></i></div></div></div>')
         J.append("gsap.set('#kil',{skewX:-18}); tl.fromTo('#kil',{x:0},{x:1250,duration:1.1,ease:'sine.inOut'},.3); tl.to('#hookb',{opacity:0,y:-18,filter:'blur(8px)',duration:.25,ease:'power2.in'},%.2f);" % (HOOK - .26))
     alat = '''const buka=(k,t)=>{tl.fromTo('#i'+k,{'--a':'222px','--b':'110px','--c':'120px'},{'--a':'0px','--b':'0px','--c':'0px',duration:.5,ease:'power3.inOut'},t);tl.fromTo('#y'+k,{opacity:0},{opacity:1,duration:.14,ease:'none'},t);};
 const tutup=(k,t)=>tl.to('#y'+k,{opacity:0,y:20,filter:'drop-shadow(0 14px 26px rgba(0,0,0,.45)) blur(8px)',duration:.24,ease:'power2.in'},t-.24);
