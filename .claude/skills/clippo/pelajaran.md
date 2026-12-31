@@ -158,3 +158,4 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 - Klip pendek (sekitar 20 detik): satu b-roll 3 detik bentuk `belah`, supaya batas wajah Leo dari brief tetap tercapai walau ada gambar pembawa acaranya.
 - Ucapan yang tertindih tawa dan hasil dengarnya beda-beda: subtitlenya dikosongkan, jangan ditebak.
 - Sesudah mengubah `kartu.py`, jalankan dulu tahap tulisannya sendirian (`kartu.py ISIAN FOLDER HF PANJANG`, hitungan detik) sebelum `jadi`. Pernah satu nama bentrok baru ketahuan setelah 35 menit.
+- **Hook harus masuk akal buat orang yang belum kenal siapa-siapa di videonya.** Urutannya: kejadiannya, gara-gara apa, sebabnya. Contoh: PACAR SAMPAI CEMBURU / GARA-GARA GTA 6 / SIBUK MAIN GAME / LUPA NGABARIN 😂. Yang ditolak pemilik: nama pembicara ("KATA ..."), kata "dia" yang tidak jelas siapa, dan nama tokoh yang cuma dikenal sebagian orang. Jangan menulis apa pun soal cantik atau badan seseorang.
