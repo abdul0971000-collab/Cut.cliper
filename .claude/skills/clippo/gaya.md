@@ -7,7 +7,7 @@ Gaya milik sendiri. Cirinya: kata yang sedang diucapkan **distabilo hijau-kuning
 | Warna ciri | Stabilo `#D6FF3A`, tulisan hitam di atasnya. Tidak memakai merah |
 | Huruf | Plus Jakarta Sans tebal |
 | Subtitle | Bertumpuk rapi di tengah bawah: baris atas **kecil**, tengah **BESAR** warna stabilo, bawah **kecil**. Yang besar selalu di tinggi yang sama. Isian `susun` |
-| Hook | KAPITAL, baris 1 putih, baris 2 distabilo, maksimal 8 kata |
+| Hook | KAPITAL, **satu baris** distabilo, 3 sampai 5 kata. Dua baris (baris 1 putih) hanya kalau tidak muat; maksimal 8 kata |
 | Zoom | Maju pelan **satu arah**, 2% per detik. Tidak pernah mundur lagi, tidak menyentak, **tidak bergeser ke samping**. Ulang dari awal hanya di balik b-roll (otomatis) |
 | B-roll | Wajib **video, bukan foto**. 1,5 sampai 3 detik, tepat saat bendanya disebut, gambarnya **diambil dari jauh** |
 | Masuk dan keluar b-roll | Efek dari GL Transitions, isian `pindah`. Bawaan: `BokehDissolve` (memburam lalu tajam lagi, seperti kamera mencari fokus). **Tidak boleh yang menggeser, menyapu, atau menggoyang gambar ke samping** (otomatis ditolak) |
@@ -63,6 +63,7 @@ Sumber: 10 klip podcast teratas TikTok Indonesia, tiga bulan sampai 25 Desember 
 
 Aturan:
 
+- **Utamakan satu baris** (permintaan pemilik, 31 Desember 2026: jangan dua baris terus, jadi kurang jelas). Pola dua baris di atas dipadatkan jadi satu kalimat pendek.
 - Maksimal 8 kata. Hook asli di atas lebih panjang karena tampil lama; punya kita hilang di detik 3, jadi harus terbaca dua kali dalam 3 detik.
 - Isinya benar-benar ada di klip. Jangan mengarang nama, sifat, atau angka.
 - Tidak menyalin kalimat pertama subtitle. Setelah hook hilang, tidak ada judul lain yang mengulang subtitle.

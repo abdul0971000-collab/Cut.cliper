@@ -8,7 +8,7 @@ Pemilik cukup mengirim video. Yang lain dikerjakan di sini tanpa bertanya: hook,
 
 1. **Dengarkan** seluruh ucapan, lalu tulis satu kalimat: *apa yang bikin orang mau menonton ini sampai habis?* Tidak ketemu, atau isinya kembar dengan yang sudah tayang: jangan diedit, bilang ke pemilik.
 2. **Awal.** Mulai dari kalimat yang memuat inti hook, sebelum detik 1,5. Pengantar dibuang, artinya tetap.
-3. **Hook** dua baris dari kata yang memang diucapkan (`gaya.md`).
+3. **Hook** satu baris (dua hanya kalau tidak muat) dari kata yang memang diucapkan (`gaya.md`).
 4. **Gambar.** Tandai tiap 2 sampai 4 detik: orangnya, b-roll, atau kartu. Tidak ada bagian sepi lebih dari 5 detik, dan orangnya tetap terlihat minimal 80 sampai 85%.
 5. **Kata besar** satu saja, di kalimat terkuat dekat akhir.
 6. **Akhir.** Kata terakhir selesai dulu, baru hitam.

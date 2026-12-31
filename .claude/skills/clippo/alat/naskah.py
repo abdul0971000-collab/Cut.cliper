@@ -22,7 +22,7 @@ def cek(berkas, D):
     C = baca(berkas); H = []; catat = lambda nama, ok, ket, saran='': H.append(('LULUS' if ok else 'GAGAL', nama, ket, '' if ok else saran))
     if 'kartu' not in C: sys.exit('Isian belum punya "kartu". Isi [] kalau tidak ada kartu')
     salah = kartu.periksa_kartu(C, D); catat('Kartu dan hook benar', not salah, f"{len(C['kartu'])} kartu" if not salah else '; '.join(salah), 'betulkan isiannya')
-    hk = C.get('hook', []); catat('Hook pendek', 0 < sum(len(x.split()) for x in hk) <= 8, f"{sum(len(x.split()) for x in hk)} kata", 'dua baris, paling banyak 8 kata')
+    hk = C.get('hook', []); catat('Hook pendek', 0 < sum(len(x.split()) for x in hk) <= 8, f"{sum(len(x.split()) for x in hk)} kata", 'satu baris (dua hanya kalau tidak muat), paling banyak 8 kata')
     for x in pembuka(C, D): catat(*x)
     S = dict(C); S['broll'] = [{k: v for k, v in b.items() if k != 'lambat'} for b in C.get('broll', [])]
     for b, q in zip(S['broll'], C.get('broll', [])): b['ambil'] = b.get('ambil', 0); q['sampai'] - q['dari'] < 1.2 and catat(f"B-roll {q['dari']:g} cukup lama", False, f"{q['sampai'] - q['dari']:.2f} detik", 'minimal 1,2 detik')
