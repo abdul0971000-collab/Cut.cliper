@@ -2,6 +2,14 @@
 
 Terbaru di atas, simpan 7 hari terakhir saja. Hanya pola: tanpa nama akun pemilik, jumlah view, atau penghasilan. Yang belum terbukti ditulis "dugaan".
 
+**31 Desember 2026, riset siang** (3 pencarian TikTok minggu ini lewat Firecrawl, 30 video, 4 sampul dilihat; videonya tidak ditonton)
+
+- **Ramai, dari akun kecil:** pengakuan orang pertama. [85.287, 38 detik](https://www.tiktok.com/@something7450/video/7724270234911182100) dari 212 pengikut, "Aku adalah rumah, tapi di mana rumahku?"; [168.115, 21 detik](https://www.tiktok.com/@ruangjeda.5/video/7722873334538587412) dari 2.773 pengikut, "gua happy dengan se-simpel dianggap ada". 14 sampai 17 suka tiap 100 view. Capek akhir tahun juga ramai.
+- **Sepi di topik yang sama:** susah cari kerja yang menyalahkan atau menyuruh: ["teriak minta kerja tapi gak punya skill", 554](https://www.tiktok.com/@astrotheory.id/video/7722770321912253716) dari 81 ribu pengikut, ["gak usah malu cari kerja apa pun", 206](https://www.tiktok.com/@nikensari_widhiasih/video/7725027920234024199). Yang ramai menunjuk keadaannya: [perusahaan berhenti merekrut, 80.209, 30 detik](https://www.tiktok.com/@thinkfast1__/video/7722947196378729735) dari 3.167 pengikut.
+- **Klip Leo:** kebanyakan 167 sampai 534. Yang lebih tinggi dari akun 62 pengikut: [kesalahan yang bikin videomu di-skip, 2.365, 58 detik](https://www.tiktok.com/@marlinaclipper/video/7723459076960652564), 3,7 kali dibagikan tiap 100 view.
+- **Dugaan:** orang berhenti kalau merasa diwakili, dan lewat kalau merasa disalahkan. Dua sampul klip perasaan yang ramai bersih: wajah besar, paling banyak dua kata. Satu yang sepi (545) ditutup kotak judul merah di tengah.
+- **Diubah di video berikutnya, untuk penulis:** hook berbunyi seperti isi hati orangnya sendiri, tidak menyalahkan dan tidak menyuruh. Calon, semuanya diucapkan di klip utang: "5 TAHUN LAGI / JADI APA?", "UTANG BANYAK, / MINGGU DEPAN DITAGIH", "NGANGGUR, / GAK PUNYA PEMASUKAN".
+
 **30 Desember 2026, suara di animasi TikTok Indonesia** (permintaan pemilik; tanpa pencarian TikTok baru, lewat WebSearch dan daftar video akun; suara 5 video diukur dan 3 disalin sebagian jadi teks oleh program, tidak didengar telinga)
 
 - **Contoh utama:** animasi 3D [Kacaurus](https://www.tiktok.com/@kacaurus), [24 juta view](https://www.tiktok.com/@kacaurus/video/7708648614410669318). Yang bercerita tokohnya sendiri, pakai "gue", bukan narator dari luar. Tokoh lain (ibu kantin, kakak) punya suara masing-masing. Tokoh utama 66 sampai 80 persen bicara, suara berganti tiap 7 sampai 19 detik.
