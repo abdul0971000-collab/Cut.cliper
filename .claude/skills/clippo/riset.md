@@ -2,6 +2,13 @@
 
 Terbaru di atas, simpan 7 hari terakhir saja. Hanya pola: tanpa nama akun pemilik, jumlah view, atau penghasilan. Yang belum terbukti ditulis "dugaan".
 
+**1 Januari 2027, riset siang** (1 pencarian TikTok minggu ini lewat Firecrawl karena 2 jatah lain sudah dipakai dini hari, 10 video, 3 sampul diambil dan 2 terbaca; videonya tidak ditonton)
+
+- **Ramai dari akun kecil:** [alasan maraton seorang streamer belum lanjut: sponsornya belum dapat, 10.316, 48 detik](https://www.tiktok.com/@wang.merry7/video/7725612845806750977) dari 753 pengikut. Captionnya menyebut kejadiannya dan sebabnya. Sukanya cuma 1,5 tiap 100 view dan dibagikan sekali, jadi belum tentu orang betah.
+- **Sepi di topik yang sama:** judul umum soal clipper, ["mau berkembang jadi clipper? ini yang perlu kamu pahami", 75](https://www.tiktok.com/@zhavclipp/video/7724957407364812084) dan ["clipper bisa cair 44 juta", 177](https://www.tiktok.com/@voidnice_/video/7723492715165404437). Kartu judul di sampul yang 75 menutup dada orangnya dan tidak menyebut satu kejadian pun.
+- **Dugaan:** kejadian yang jelas ditambah sebabnya mengalahkan judul umum. Baru satu contoh.
+- **Diubah di video berikutnya, untuk penulis:** baris pertama hook adalah kejadiannya, baris berikutnya gara-gara apa, semuanya diucapkan di klipnya. Calon dari klip utang: "MINGGU DEPAN DITAGIH / GARA-GARA PAYLATER / GAK PUNYA PEMASUKAN", "NGANGGUR / UTANG BANYAK / MINGGU DEPAN DITAGIH", "UTANG PAYLATER / UDAH MAU DITAGIH / 5 TAHUN LAGI JADI APA?".
+
 **31 Desember 2026, riset siang** (3 pencarian TikTok minggu ini lewat Firecrawl, 30 video, 4 sampul dilihat; videonya tidak ditonton)
 
 - **Ramai, dari akun kecil:** pengakuan orang pertama. [85.287, 38 detik](https://www.tiktok.com/@something7450/video/7724270234911182100) dari 212 pengikut, "Aku adalah rumah, tapi di mana rumahku?"; [168.115, 21 detik](https://www.tiktok.com/@ruangjeda.5/video/7722873334538587412) dari 2.773 pengikut, "gua happy dengan se-simpel dianggap ada". 14 sampai 17 suka tiap 100 view. Capek akhir tahun juga ramai.
