@@ -38,6 +38,12 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 
 ## Hari ke hari
 
+**1 Januari 2027, tidak ada video baru.**
+
+- Fakta: view semua video sama persis dengan kemarin. Tiga klip terakhir berhenti naik sebelum umurnya 2 hari, jadi hampir semua penonton datang di hari pertama. Nilai video cukup sekali, di umur sekitar 30 jam.
+- Sebab view diam: dua hari ini belum ada video yang tayang di akun ini, bukan karena ada yang salah di video lama.
+- **Tidak ada perubahan baru.** Urutan topik (30 Desember) dan hook kejadian lalu sebabnya (1 Januari, `riset.md`) belum bisa dinilai sampai ada video yang memakainya.
+
 **31 Desember 2026, klip parfum pertama dinilai (umur 30 jam).**
 
 - Fakta: sepi, setara klip tips TikTok, di bawah klip soal kerja, uang, dan perasaan. Sukanya sekitar 3 tiap 100 view, belum ada yang membagikan atau menyimpan.
