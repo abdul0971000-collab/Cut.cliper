@@ -2,6 +2,14 @@
 
 Terbaru di atas, simpan 7 hari terakhir saja. Hanya pola: tanpa nama akun pemilik, jumlah view, atau penghasilan. Yang belum terbukti ditulis "dugaan".
 
+**2 Januari 2027, riset siang** (3 pencarian TikTok minggu ini lewat Firecrawl, 30 video, 4 sampul diambil dan 3 terbaca; videonya tidak ditonton)
+
+- **Utang, ramai:** [149.277, 80 detik](https://www.tiktok.com/@debtpodcast/video/7724344107220389127), sampulnya satu kejadian dan satu pertanyaan: "Jadi siapa yang akan menanggung hutang? Bank tak pandang surat cerai anda!". Akunnya sudah 75 ribu pengikut. **Sepi:** dua potongan podcast pinjol yang sama, [473](https://www.tiktok.com/@heyklipzo/video/7725096677513743634) dan [385](https://www.tiktok.com/@up1percentdaily.id/video/7725349694452354311); sampul yang 473 cuma kalimat bijak, "Utang itu ngambil dari masa depan".
+- **Perasaan tahun baru:** empat video "belum jadi apa-apa" dari akun berbeda semuanya sepi, 174 sampai 532. Yang meledak malah bercanda: [458.476, 15 detik](https://www.tiktok.com/@aditiyopp_/video/7725453349343989044), "Tdr aj tdr", 16 suka dan 6 kali dibagikan tiap 100 view, dari 45 ribu pengikut.
+- **Klip Leo** minggu ini lebih ramai dari biasanya: [4.861, 74 detik](https://www.tiktok.com/@bundaazifi/video/7725372446349495559) dari 402 pengikut dan [3.350 dalam 12 jam, 90 detik](https://www.tiktok.com/@bangkitdansukses2/video/7725888528529362183). Yang isinya ajakan atau pertanyaan soal dunia clipper tetap sepi (51 dan 107, umurnya belum sehari dan satu hari).
+- **Dugaan:** kejadian yang bisa menimpa penonton besok mengalahkan kalimat bijak, dan "belum jadi apa-apa" sudah terlalu banyak dipakai. Contohnya masih sedikit.
+- **Diubah di video berikutnya, untuk penulis:** hook memakai satu akibat yang sudah dekat, bukan kalimat bijak; calon "5 TAHUN LAGI JADI APA?" dari 31 Desember dan 1 Januari dicoret. Calon baru, semuanya diucapkan di klip utang: "UTANG PAYLATER / MINGGU DEPAN DITAGIH / GAK PUNYA PEMASUKAN", "NGANGGUR / UTANG PAYLATER / MINGGU DEPAN DITAGIH", "MINGGU DEPAN DITAGIH / UTANG PAYLATER / DIBAYAR DULU, WOY!".
+
 **1 Januari 2027, riset siang** (1 pencarian TikTok minggu ini lewat Firecrawl karena 2 jatah lain sudah dipakai dini hari, 10 video, 3 sampul diambil dan 2 terbaca; videonya tidak ditonton)
 
 - **Ramai dari akun kecil:** [alasan maraton seorang streamer belum lanjut: sponsornya belum dapat, 10.316, 48 detik](https://www.tiktok.com/@wang.merry7/video/7725612845806750977) dari 753 pengikut. Captionnya menyebut kejadiannya dan sebabnya. Sukanya cuma 1,5 tiap 100 view dan dibagikan sekali, jadi belum tentu orang betah.
