@@ -38,6 +38,11 @@ Dibaca sebelum mengedit. Yang terbaru di atas. Tanpa nama akun, jumlah view, ata
 
 ## Hari ke hari
 
+**2 Januari 2027, masih tidak ada video baru.**
+
+- Fakta: view hampir diam, hanya klip terbaru yang bergerak sedikit di hari ketiga. Menilai video di umur 2 hari tetap pas.
+- Sebabnya sama dengan kemarin: tiga hari tidak ada video yang tayang. **Tidak ada perubahan baru**; hook kejadian yang sudah dekat (2 Januari, `riset.md`) menunggu video berikutnya.
+
 **1 Januari 2027, tidak ada video baru.**
 
 - Fakta: view semua video sama persis dengan kemarin. Klip-klip terakhir berhenti naik di umur sekitar 2 hari. Satu klip masih naik di hari kedua, jadi nilai video di umur 2 hari, jangan di 24 jam.
